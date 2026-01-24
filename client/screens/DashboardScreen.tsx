@@ -1,10 +1,13 @@
-import React, { useContext } from "react";
-import { ScrollView, View, StyleSheet } from "react-native";
+import React, { useContext, useLayoutEffect } from "react";
+import { ScrollView, View, StyleSheet, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { Feather } from "@expo/vector-icons";
+import { HeaderButton } from "@react-navigation/elements";
+import * as Haptics from "expo-haptics";
 
 import { ThemedText } from "@/components/ThemedText";
 import { ProgressRing } from "@/components/ProgressRing";
@@ -13,7 +16,7 @@ import { ChallengeCard } from "@/components/ChallengeCard";
 import { EmptyState } from "@/components/EmptyState";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius } from "@/constants/theme";
+import { Spacing, BorderRadius, Shadows } from "@/constants/theme";
 import { AppDataContext } from "@/context/AppDataContext";
 import { getCompletedDaysCount, getDaysRemaining } from "@/lib/storage";
 import { RootStackParamList } from "@/navigation/RootStackNavigator";
@@ -27,6 +30,21 @@ export default function DashboardScreen() {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp>();
   const { data, loading } = useContext(AppDataContext);
+
+  const handleAddChallenge = () => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    navigation.navigate("ChallengeEditor", {});
+  };
+
+  useLayoutEffect(() => {
+    navigation.getParent()?.setOptions({
+      headerRight: () => (
+        <HeaderButton onPress={handleAddChallenge}>
+          <Feather name="plus" size={24} color={theme.primary} />
+        </HeaderButton>
+      ),
+    });
+  }, [navigation, theme]);
 
   if (loading || !data) {
     return <LoadingScreen />;
@@ -58,17 +76,18 @@ export default function DashboardScreen() {
   }
 
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: theme.backgroundRoot }}
-      contentContainerStyle={{
-        paddingTop: headerHeight + Spacing.xl,
-        paddingBottom: tabBarHeight + Spacing.xl,
-        paddingHorizontal: Spacing.lg,
-      }}
-      scrollIndicatorInsets={{ bottom: insets.bottom }}
-      showsVerticalScrollIndicator={false}
-    >
-      <View style={styles.heroCard}>
+    <View style={[styles.container, { backgroundColor: theme.backgroundRoot }]}>
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={{
+          paddingTop: headerHeight + Spacing.xl,
+          paddingBottom: tabBarHeight + Spacing.xl + 80,
+          paddingHorizontal: Spacing.lg,
+        }}
+        scrollIndicatorInsets={{ bottom: insets.bottom }}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.heroCard}>
         <ProgressRing progress={progress} daysCompleted={completedDays} />
       </View>
 
@@ -105,9 +124,18 @@ export default function DashboardScreen() {
       <QuoteCard />
 
       <View style={styles.section}>
-        <ThemedText type="h4" style={styles.sectionTitle}>
-          Your Challenges
-        </ThemedText>
+        <View style={styles.sectionHeader}>
+          <ThemedText type="h4">Your Challenges</ThemedText>
+          <Pressable
+            onPress={handleAddChallenge}
+            style={[styles.addButton, { backgroundColor: theme.primary + "15" }]}
+          >
+            <Feather name="plus" size={18} color={theme.primary} />
+            <ThemedText type="small" style={{ color: theme.primary, fontWeight: "600" }}>
+              Add
+            </ThemedText>
+          </Pressable>
+        </View>
         <View style={styles.challengesList}>
           {challenges.map((challenge) => (
             <ChallengeCard
@@ -121,11 +149,29 @@ export default function DashboardScreen() {
           ))}
         </View>
       </View>
-    </ScrollView>
+      </ScrollView>
+
+      <Pressable
+        onPress={handleAddChallenge}
+        style={[
+          styles.fab,
+          {
+            backgroundColor: theme.primary,
+            bottom: tabBarHeight + Spacing.xl,
+          },
+          Shadows.floatingButton,
+        ]}
+      >
+        <Feather name="plus" size={24} color="#FFFFFF" />
+      </Pressable>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
   emptyContainer: {
     flex: 1,
   },
@@ -158,10 +204,30 @@ const styles = StyleSheet.create({
   section: {
     marginTop: Spacing.xl,
   },
-  sectionTitle: {
+  sectionHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: Spacing.lg,
+  },
+  addButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.xs,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
+    borderRadius: BorderRadius.full,
   },
   challengesList: {
     gap: Spacing.md,
+  },
+  fab: {
+    position: "absolute",
+    right: Spacing.lg,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
