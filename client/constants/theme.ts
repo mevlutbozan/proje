@@ -1,30 +1,48 @@
 import { Platform } from "react-native";
 
-const tintColorLight = "#007AFF";
-const tintColorDark = "#0A84FF";
+const primaryLight = "#8B7EC8";
+const primaryDark = "#9B8ED8";
+const accentLight = "#FFB6C1";
+const accentDark = "#FFB6C1";
+const successLight = "#6FCF97";
+const successDark = "#6FCF97";
 
 export const Colors = {
   light: {
-    text: "#11181C",
+    text: "#1A1A1A",
+    textSecondary: "#6B6B6B",
     buttonText: "#FFFFFF",
     tabIconDefault: "#687076",
-    tabIconSelected: tintColorLight,
-    link: "#007AFF",
-    backgroundRoot: "#FFFFFF", // Elevation 0
-    backgroundDefault: "#F2F2F2", // Elevation 1
-    backgroundSecondary: "#E6E6E6", // Elevation 2
-    backgroundTertiary: "#D9D9D9", // Elevation 3
+    tabIconSelected: primaryLight,
+    link: primaryLight,
+    primary: primaryLight,
+    accent: accentLight,
+    success: successLight,
+    backgroundRoot: "#FAFAFA",
+    backgroundDefault: "#FFFFFF",
+    backgroundSecondary: "#F5F5F5",
+    backgroundTertiary: "#EFEFEF",
+    cardBorder: "rgba(139, 126, 200, 0.1)",
+    progressTrack: "#E8E4F4",
+    checkboxBorder: "#D1D1D1",
   },
   dark: {
-    text: "#ECEDEE",
+    text: "#F5F5F5",
+    textSecondary: "#ABABAB",
     buttonText: "#FFFFFF",
     tabIconDefault: "#9BA1A6",
-    tabIconSelected: tintColorDark,
-    link: "#0A84FF",
-    backgroundRoot: "#1F2123", // Elevation 0
-    backgroundDefault: "#2A2C2E", // Elevation 1
-    backgroundSecondary: "#353739", // Elevation 2
-    backgroundTertiary: "#404244", // Elevation 3
+    tabIconSelected: primaryDark,
+    link: primaryDark,
+    primary: primaryDark,
+    accent: accentDark,
+    success: successDark,
+    backgroundRoot: "#1C1C1E",
+    backgroundDefault: "#2C2C2E",
+    backgroundSecondary: "#3A3A3C",
+    backgroundTertiary: "#48484A",
+    cardBorder: "rgba(155, 142, 216, 0.15)",
+    progressTrack: "#3A3A3C",
+    checkboxBorder: "#5A5A5C",
   },
 };
 
@@ -45,7 +63,7 @@ export const Spacing = {
 export const BorderRadius = {
   xs: 8,
   sm: 12,
-  md: 18,
+  md: 16,
   lg: 24,
   xl: 30,
   "2xl": 40,
@@ -89,17 +107,23 @@ export const Typography = {
     lineHeight: 24,
     fontWeight: "400" as const,
   },
+  caption: {
+    fontSize: 12,
+    lineHeight: 16,
+    fontWeight: "400" as const,
+  },
+  display: {
+    fontSize: 40,
+    lineHeight: 48,
+    fontWeight: "700" as const,
+  },
 };
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
     sans: "system-ui",
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
     serif: "ui-serif",
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
     rounded: "ui-rounded",
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
     mono: "ui-monospace",
   },
   default: {
@@ -116,3 +140,38 @@ export const Fonts = Platform.select({
     mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
   },
 });
+
+export const Shadows = {
+  card: {
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+  floatingButton: {
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+};
+
+export const MOTIVATIONAL_QUOTES = [
+  "Small steps every day lead to big changes.",
+  "Progress, not perfection.",
+  "You are stronger than you think.",
+  "Every day is a fresh start.",
+  "Believe in yourself and all that you are.",
+  "The only bad workout is the one that didn't happen.",
+  "Consistency is the key to success.",
+  "Your future self will thank you.",
+  "One day at a time.",
+  "You've got this!",
+  "Stay committed to your decisions, but flexible in your approach.",
+  "The journey of a thousand miles begins with a single step.",
+  "Don't watch the clock; do what it does. Keep going.",
+  "Success is the sum of small efforts, repeated day in and day out.",
+  "Your only limit is you.",
+];
