@@ -10,6 +10,7 @@ import { HeaderButton } from "@react-navigation/elements";
 import * as Haptics from "expo-haptics";
 
 import { ThemedText } from "@/components/ThemedText";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ProgressRing } from "@/components/ProgressRing";
 import { QuoteCard } from "@/components/QuoteCard";
 import { ChallengeCard } from "@/components/ChallengeCard";
@@ -97,9 +98,12 @@ export default function DashboardScreen() {
   useLayoutEffect(() => {
     navigation.getParent()?.setOptions({
       headerRight: () => (
-        <HeaderButton onPress={handleAddChallenge}>
-          <Feather name="plus" size={24} color={theme.primary} />
-        </HeaderButton>
+        <View style={{ flexDirection: "row", alignItems: "center" }}>
+          <HeaderButton onPress={handleAddChallenge}>
+            <Feather name="plus" size={24} color={theme.primary} />
+          </HeaderButton>
+          <LanguageSwitcher />
+        </View>
       ),
     });
   }, [navigation, theme]);
