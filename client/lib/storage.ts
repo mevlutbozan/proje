@@ -331,3 +331,58 @@ export const getWeeklyStats = (dailyLogs: DailyLog[], challenges: Challenge[]): 
 
   return { thisWeekCompleted, lastWeekCompleted, trend };
 };
+
+export const getChallengeStreak = (dailyLogs: DailyLog[], challengeId: string): number => {
+  const sortedLogs = [...dailyLogs]
+    .filter((log) => log.completedChallenges.includes(challengeId))
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+  if (sortedLogs.length === 0) return 0;
+
+  let streak = 0;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  for (let i = 0; i < 75; i++) {
+    const checkDate = new Date(today);
+    checkDate.setDate(checkDate.getDate() - i);
+    const dateStr = checkDate.toISOString().split("T")[0];
+
+    const log = sortedLogs.find((l) => l.date === dateStr);
+    if (log) {
+      streak++;
+    } else if (i > 0) {
+      break;
+    }
+  }
+
+  return streak;
+};
+
+export interface ChallengeBadge {
+  challengeId: string;
+  challengeName: string;
+  streak: number;
+  milestone: number;
+}
+
+export const getChallengeStreakBadges = (dailyLogs: DailyLog[], challenges: Challenge[]): ChallengeBadge[] => {
+  const milestones = [7, 14, 21, 30, 45, 60, 75];
+  const badges: ChallengeBadge[] = [];
+
+  for (const challenge of challenges) {
+    const streak = getChallengeStreak(dailyLogs, challenge.id);
+    const milestone = milestones.filter((m) => streak >= m).pop() || 0;
+    
+    if (milestone > 0) {
+      badges.push({
+        challengeId: challenge.id,
+        challengeName: challenge.name,
+        streak,
+        milestone,
+      });
+    }
+  }
+
+  return badges.sort((a, b) => b.streak - a.streak);
+};

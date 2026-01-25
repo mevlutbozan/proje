@@ -1,4 +1,4 @@
-import React, { useContext, useLayoutEffect } from "react";
+import React, { useContext, useLayoutEffect, useMemo } from "react";
 import { ScrollView, View, StyleSheet, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHeaderHeight } from "@react-navigation/elements";
@@ -19,8 +19,9 @@ import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, Shadows } from "@/constants/theme";
 import { AppDataContext } from "@/context/AppDataContext";
 import { LanguageContext } from "@/context/LanguageContext";
-import { getCompletedDaysCount, getDaysRemaining, getChallengeCompletedDays as getChallengeDaysCount } from "@/lib/storage";
+import { getCompletedDaysCount, getDaysRemaining, getChallengeCompletedDays as getChallengeDaysCount, getChallengeStreakBadges } from "@/lib/storage";
 import { RootStackParamList } from "@/navigation/RootStackNavigator";
+import { DEFAULT_CHALLENGES } from "@/types/challenge";
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
@@ -30,13 +31,43 @@ export default function DashboardScreen() {
   const tabBarHeight = useBottomTabBarHeight();
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp>();
-  const { data, loading } = useContext(AppDataContext);
+  const { data, loading, addChallenge } = useContext(AppDataContext);
   const { t } = useContext(LanguageContext);
 
   const handleAddChallenge = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     navigation.navigate("ChallengeEditor", {});
   };
+
+  const handleAdd75SoftPreset = async () => {
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    const today = new Date().toISOString().split("T")[0];
+    
+    const challengeConfigs = [
+      { ...t.defaultChallenges.workout, type: "workout" as const, targetValue: 45, unit: "dk" },
+      { ...t.defaultChallenges.water, type: "water" as const, targetValue: 3000, unit: "ml" },
+      { ...t.defaultChallenges.reading, type: "reading" as const, targetValue: 10, unit: "sayfa" },
+      { ...t.defaultChallenges.diet, type: "checkbox" as const },
+      { ...t.defaultChallenges.alcohol, type: "checkbox" as const },
+    ];
+
+    for (const config of challengeConfigs) {
+      await addChallenge({
+        name: config.name,
+        description: config.description,
+        reward: config.reward,
+        startDate: today,
+        type: config.type,
+        targetValue: config.targetValue,
+        unit: config.unit,
+      });
+    }
+  };
+
+  const streakBadges = useMemo(() => {
+    if (!data) return [];
+    return getChallengeStreakBadges(data.dailyLogs, data.challenges);
+  }, [data]);
 
   useLayoutEffect(() => {
     navigation.getParent()?.setOptions({
@@ -70,9 +101,18 @@ export default function DashboardScreen() {
           image={require("../../assets/images/empty-dashboard.png")}
           title={t.dashboard.startYourJourney}
           description={t.dashboard.addFirstChallenge}
-          actionLabel={t.dashboard.addChallenge}
-          onAction={() => navigation.navigate("ChallengeEditor", {})}
+          actionLabel="75 Soft Preset"
+          onAction={handleAdd75SoftPreset}
         />
+        <Pressable
+          onPress={handleAddChallenge}
+          style={[styles.customChallengeButton, { backgroundColor: theme.backgroundDefault, borderColor: theme.cardBorder }]}
+        >
+          <Feather name="plus" size={20} color={theme.primary} />
+          <ThemedText type="body" style={{ color: theme.primary }}>
+            {t.dashboard.addChallenge}
+          </ThemedText>
+        </Pressable>
       </View>
     );
   }
@@ -124,6 +164,30 @@ export default function DashboardScreen() {
       </View>
 
       <QuoteCard />
+
+      {streakBadges.length > 0 ? (
+        <View style={styles.badgesSection}>
+          <ThemedText type="h4" style={{ marginBottom: Spacing.md }}>
+            {t.progress.currentStreak}
+          </ThemedText>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.badgesScroll}>
+            {streakBadges.map((badge) => (
+              <View
+                key={badge.challengeId}
+                style={[styles.badge, { backgroundColor: theme.primary + "20", borderColor: theme.primary + "40" }]}
+              >
+                <Feather name="zap" size={16} color={theme.primary} />
+                <ThemedText type="small" style={{ color: theme.primary, fontWeight: "600" }}>
+                  {badge.streak} {t.progress.days}
+                </ThemedText>
+                <ThemedText type="small" numberOfLines={1} style={{ color: theme.textSecondary, maxWidth: 80 }}>
+                  {badge.challengeName}
+                </ThemedText>
+              </View>
+            ))}
+          </ScrollView>
+        </View>
+      ) : null}
 
       <View style={styles.section}>
         <View style={styles.sectionHeader}>
@@ -231,5 +295,34 @@ const styles = StyleSheet.create({
     borderRadius: 28,
     alignItems: "center",
     justifyContent: "center",
+  },
+  customChallengeButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: Spacing.sm,
+    paddingVertical: Spacing.lg,
+    paddingHorizontal: Spacing.xl,
+    marginHorizontal: Spacing.xl,
+    marginTop: Spacing.md,
+    borderRadius: BorderRadius.md,
+    borderWidth: 1,
+  },
+  badgesSection: {
+    marginTop: Spacing.lg,
+  },
+  badgesScroll: {
+    marginHorizontal: -Spacing.lg,
+    paddingHorizontal: Spacing.lg,
+  },
+  badge: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.xs,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
+    borderRadius: BorderRadius.full,
+    borderWidth: 1,
+    marginRight: Spacing.sm,
   },
 });
