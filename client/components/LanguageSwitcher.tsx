@@ -147,8 +147,6 @@ export function LanguageSwitcher() {
 const styles = StyleSheet.create({
   button: {
     padding: Spacing.sm,
-    marginRight: Spacing.sm,
-    marginTop: Spacing.lg,
   },
   modalRoot: {
     flex: 1,

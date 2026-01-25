@@ -1,4 +1,4 @@
-import React, { useContext, useLayoutEffect, useMemo } from "react";
+import React, { useContext, useMemo } from "react";
 import { ScrollView, View, StyleSheet, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHeaderHeight } from "@react-navigation/elements";
@@ -6,11 +6,9 @@ import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Feather } from "@expo/vector-icons";
-import { HeaderButton } from "@react-navigation/elements";
 import * as Haptics from "expo-haptics";
 
 import { ThemedText } from "@/components/ThemedText";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ProgressRing } from "@/components/ProgressRing";
 import { QuoteCard } from "@/components/QuoteCard";
 import { ChallengeCard } from "@/components/ChallengeCard";
@@ -95,18 +93,6 @@ export default function DashboardScreen() {
     return getChallengeStreakBadges(data.dailyLogs, data.challenges);
   }, [data]);
 
-  useLayoutEffect(() => {
-    navigation.getParent()?.setOptions({
-      headerRight: () => (
-        <View style={{ flexDirection: "row", alignItems: "center" }}>
-          <HeaderButton onPress={handleAddChallenge}>
-            <Feather name="plus" size={24} color={theme.primary} />
-          </HeaderButton>
-          <LanguageSwitcher />
-        </View>
-      ),
-    });
-  }, [navigation, theme]);
 
   if (loading || !data) {
     return <LoadingScreen />;

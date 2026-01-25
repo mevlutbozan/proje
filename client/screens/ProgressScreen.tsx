@@ -22,7 +22,7 @@ import {
   getWeakestChallenge,
   getWeeklyStats,
 } from "@/lib/storage";
-import { DailyLog } from "@/types/challenge";
+import { Challenge, DailyLog } from "@/types/challenge";
 
 export default function ProgressScreen() {
   const insets = useSafeAreaInsets();
@@ -63,6 +63,20 @@ export default function ProgressScreen() {
     if (!data) return null;
     return getWeakestChallenge(data.dailyLogs, data.challenges);
   }, [data]);
+
+  const getTranslatedName = (challenge: Challenge): string => {
+    if (challenge.type === "workout") return t.defaultChallenges.workout.name;
+    if (challenge.type === "water") return t.defaultChallenges.water.name;
+    if (challenge.type === "reading") return t.defaultChallenges.reading.name;
+    if (challenge.type === "checkbox") {
+      const dietKeywords = ["diet", "diyet", "eating", "food", "yemek", "follow"];
+      const alcoholKeywords = ["alcohol", "alkol", "no alcohol"];
+      const nameLower = challenge.name.toLowerCase();
+      if (dietKeywords.some((kw) => nameLower.includes(kw))) return t.defaultChallenges.diet.name;
+      if (alcoholKeywords.some((kw) => nameLower.includes(kw))) return t.defaultChallenges.alcohol.name;
+    }
+    return challenge.name;
+  };
 
   if (loading || !data) {
     return <LoadingScreen />;
@@ -203,7 +217,7 @@ export default function ProgressScreen() {
               </ThemedText>
             </View>
             <ThemedText type="body" style={{ color: theme.textSecondary }}>
-              {weakestChallenge.name}
+              {getTranslatedName(weakestChallenge)}
             </ThemedText>
             <ThemedText type="small" style={{ color: theme.textSecondary, marginTop: Spacing.xs }}>
               {t.progress.mostMissed}
@@ -257,7 +271,7 @@ export default function ProgressScreen() {
                 >
                   <View style={styles.challengeHeader}>
                     <ThemedText type="body" numberOfLines={1} style={styles.challengeName}>
-                      {challenge.name}
+                      {getTranslatedName(challenge)}
                     </ThemedText>
                     <ThemedText type="small" style={{ color: theme.textSecondary }}>
                       {completedCount}/75
@@ -322,7 +336,7 @@ export default function ProgressScreen() {
                               textDecorationLine: isCompleted ? "none" : "line-through",
                             }}
                           >
-                            {challenge.name}
+                            {getTranslatedName(challenge)}
                           </ThemedText>
                         </View>
                       );
