@@ -6,6 +6,16 @@ A 75-day wellness tracker mobile application built with React Native and Expo. T
 
 ## Recent Changes (January 2026)
 
+- **Multi-language support**: Added full internationalization (i18n) with 50 languages
+  - Language switcher in header (globe icon on Dashboard)
+  - Languages displayed with native names (e.g., "Türkçe", "日本語", "العربية")
+  - Language preference persisted with AsyncStorage
+- **Per-challenge 75-day timelines**: Each challenge now has its own independent start date and 75-day period
+  - New utility functions: `getChallengeCompletedDays`, `getChallengeDaysRemaining`, `getChallengeCurrentDay`, `isDateInChallengeRange`
+- **Challenge reset functionality**: Users can reset individual challenge counters from the edit screen
+  - Resets start date to today and clears all progress for that challenge
+- **Date navigation in Today screen**: Users can browse previous/future dates with arrow buttons
+  - Locale-aware date formatting based on selected language
 - Implemented full 75 Soft Challenge tracker with 4-tab navigation
 - Added custom challenge creation, editing, and deletion
 - Built progress ring with animated SVG
@@ -85,6 +95,7 @@ client/
 │   ├── EmptyState.tsx         # Empty state with illustration
 │   ├── ErrorBoundary.tsx      # Error handling
 │   ├── HeaderTitle.tsx        # App title with icon
+│   ├── LanguageSwitcher.tsx   # Language selection modal
 │   ├── LoadingScreen.tsx      # Loading spinner
 │   ├── ProgressRing.tsx       # Animated circular progress
 │   ├── QuoteCard.tsx          # Motivational quote display
@@ -93,13 +104,15 @@ client/
 ├── constants/
 │   └── theme.ts               # Colors, spacing, typography
 ├── context/
-│   └── AppDataContext.tsx     # Global state provider
+│   ├── AppDataContext.tsx     # Global state provider
+│   └── LanguageContext.tsx    # i18n context with language switching
 ├── hooks/
 │   ├── useAppData.ts          # Data management hook
 │   ├── useTheme.ts            # Theme access hook
 │   └── useScreenOptions.ts    # Navigation options
 ├── lib/
-│   └── storage.ts             # AsyncStorage utilities
+│   ├── storage.ts             # AsyncStorage utilities and challenge functions
+│   └── i18n.ts                # Translations for 50 languages
 ├── navigation/
 │   ├── RootStackNavigator.tsx # Root navigation
 │   ├── MainTabNavigator.tsx   # Tab bar navigation
