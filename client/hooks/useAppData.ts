@@ -110,6 +110,60 @@ export function useAppData() {
     await reload();
   }, [reload]);
 
+  const updateChallengeProgress = useCallback(
+    async (date: string, challengeId: string, value: number, targetValue: number) => {
+      await Storage.updateChallengeProgress(date, challengeId, value, targetValue);
+      setData((prev) => {
+        if (!prev) return prev;
+
+        const existingLogIndex = prev.dailyLogs.findIndex((l) => l.date === date);
+        const completed = value >= targetValue;
+
+        if (existingLogIndex === -1) {
+          return {
+            ...prev,
+            dailyLogs: [
+              ...prev.dailyLogs,
+              {
+                date,
+                completedChallenges: completed ? [challengeId] : [],
+                progress: [{ challengeId, completed, currentValue: value }],
+              },
+            ],
+          };
+        }
+
+        const newLogs = prev.dailyLogs.map((log, i) => {
+          if (i !== existingLogIndex) return log;
+          
+          const existingProgress = log.progress || [];
+          const progressIndex = existingProgress.findIndex((p) => p.challengeId === challengeId);
+          
+          let newProgress;
+          if (progressIndex === -1) {
+            newProgress = [...existingProgress, { challengeId, completed, currentValue: value }];
+          } else {
+            newProgress = existingProgress.map((p, j) =>
+              j === progressIndex ? { ...p, currentValue: value, completed } : p
+            );
+          }
+
+          let newCompletedChallenges = log.completedChallenges;
+          if (completed && !log.completedChallenges.includes(challengeId)) {
+            newCompletedChallenges = [...log.completedChallenges, challengeId];
+          } else if (!completed) {
+            newCompletedChallenges = log.completedChallenges.filter((id) => id !== challengeId);
+          }
+
+          return { ...log, progress: newProgress, completedChallenges: newCompletedChallenges };
+        });
+
+        return { ...prev, dailyLogs: newLogs };
+      });
+    },
+    []
+  );
+
   return {
     data,
     loading,
@@ -119,6 +173,7 @@ export function useAppData() {
     updateChallenge,
     deleteChallenge,
     toggleChallengeCompletion,
+    updateChallengeProgress,
     updateProfile,
     resetAllData,
   };

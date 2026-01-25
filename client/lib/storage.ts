@@ -1,5 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { AppData, Challenge, DailyLog, UserProfile, DEFAULT_CHALLENGES } from "@/types/challenge";
+import { AppData, Challenge, DailyLog, UserProfile, DEFAULT_CHALLENGES, ChallengeProgress } from "@/types/challenge";
 
 const STORAGE_KEY = "@75soft_data";
 
@@ -243,4 +243,91 @@ export const getEndDate = (startDate: string): string => {
   const start = new Date(startDate);
   start.setDate(start.getDate() + 74);
   return start.toISOString().split("T")[0];
+};
+
+export const updateChallengeProgress = async (
+  date: string, 
+  challengeId: string, 
+  value: number, 
+  targetValue: number
+): Promise<void> => {
+  const data = await loadData();
+  let log = data.dailyLogs.find((l) => l.date === date);
+
+  if (!log) {
+    log = { date, completedChallenges: [], progress: [] };
+    data.dailyLogs.push(log);
+  }
+
+  if (!log.progress) {
+    log.progress = [];
+  }
+
+  let progress = log.progress.find((p) => p.challengeId === challengeId);
+  if (!progress) {
+    progress = { challengeId, completed: false, currentValue: 0 };
+    log.progress.push(progress);
+  }
+
+  progress.currentValue = value;
+  progress.completed = value >= targetValue;
+
+  if (progress.completed && !log.completedChallenges.includes(challengeId)) {
+    log.completedChallenges.push(challengeId);
+  } else if (!progress.completed) {
+    log.completedChallenges = log.completedChallenges.filter((id) => id !== challengeId);
+  }
+
+  await saveData(data);
+};
+
+export const getChallengeProgressValue = (dailyLog: DailyLog | undefined, challengeId: string): number => {
+  if (!dailyLog?.progress) return 0;
+  const progress = dailyLog.progress.find((p) => p.challengeId === challengeId);
+  return progress?.currentValue || 0;
+};
+
+export const getWeakestChallenge = (dailyLogs: DailyLog[], challenges: Challenge[]): Challenge | null => {
+  if (challenges.length === 0) return null;
+
+  const completionCounts = challenges.map((challenge) => ({
+    challenge,
+    count: dailyLogs.filter((log) => log.completedChallenges.includes(challenge.id)).length,
+  }));
+
+  completionCounts.sort((a, b) => a.count - b.count);
+  return completionCounts[0]?.challenge || null;
+};
+
+export const getWeeklyStats = (dailyLogs: DailyLog[], challenges: Challenge[]): {
+  thisWeekCompleted: number;
+  lastWeekCompleted: number;
+  trend: "improvement" | "decline" | "steady";
+} => {
+  const today = new Date();
+  const thisWeekStart = new Date(today);
+  thisWeekStart.setDate(today.getDate() - today.getDay());
+  thisWeekStart.setHours(0, 0, 0, 0);
+  
+  const lastWeekStart = new Date(thisWeekStart);
+  lastWeekStart.setDate(lastWeekStart.getDate() - 7);
+  
+  const lastWeekEnd = new Date(thisWeekStart);
+  lastWeekEnd.setDate(lastWeekEnd.getDate() - 1);
+
+  const thisWeekCompleted = dailyLogs.filter((log) => {
+    const logDate = new Date(log.date);
+    return logDate >= thisWeekStart && log.completedChallenges.length === challenges.length;
+  }).length;
+
+  const lastWeekCompleted = dailyLogs.filter((log) => {
+    const logDate = new Date(log.date);
+    return logDate >= lastWeekStart && logDate <= lastWeekEnd && log.completedChallenges.length === challenges.length;
+  }).length;
+
+  let trend: "improvement" | "decline" | "steady" = "steady";
+  if (thisWeekCompleted > lastWeekCompleted) trend = "improvement";
+  else if (thisWeekCompleted < lastWeekCompleted) trend = "decline";
+
+  return { thisWeekCompleted, lastWeekCompleted, trend };
 };
