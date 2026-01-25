@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext, useMemo } from "react";
 import { View, StyleSheet, Pressable } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import Animated, {
@@ -12,6 +12,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, Shadows } from "@/constants/theme";
 import { Challenge } from "@/types/challenge";
+import { LanguageContext } from "@/context/LanguageContext";
 
 interface ChallengeCardProps {
   challenge: Challenge;
@@ -29,8 +30,64 @@ export function ChallengeCard({
   onPress,
 }: ChallengeCardProps) {
   const { theme } = useTheme();
+  const { t } = useContext(LanguageContext);
   const scale = useSharedValue(1);
   const progress = completedDays / totalDays;
+
+  const translatedChallenge = useMemo(() => {
+    if (challenge.type === "workout") {
+      return {
+        name: t.defaultChallenges.workout.name,
+        description: t.defaultChallenges.workout.description,
+        reward: t.defaultChallenges.workout.reward,
+      };
+    }
+    
+    if (challenge.type === "water") {
+      return {
+        name: t.defaultChallenges.water.name,
+        description: t.defaultChallenges.water.description,
+        reward: t.defaultChallenges.water.reward,
+      };
+    }
+    
+    if (challenge.type === "reading") {
+      return {
+        name: t.defaultChallenges.reading.name,
+        description: t.defaultChallenges.reading.description,
+        reward: t.defaultChallenges.reading.reward,
+      };
+    }
+
+    if (challenge.type === "checkbox") {
+      const dietKeywords = ["diet", "diyet", "eating", "food", "yemek", "follow"];
+      const alcoholKeywords = ["alcohol", "alkol", "no alcohol"];
+      
+      const nameLower = challenge.name.toLowerCase();
+      
+      if (dietKeywords.some((kw) => nameLower.includes(kw))) {
+        return {
+          name: t.defaultChallenges.diet.name,
+          description: t.defaultChallenges.diet.description,
+          reward: t.defaultChallenges.diet.reward,
+        };
+      }
+      
+      if (alcoholKeywords.some((kw) => nameLower.includes(kw))) {
+        return {
+          name: t.defaultChallenges.alcohol.name,
+          description: t.defaultChallenges.alcohol.description,
+          reward: t.defaultChallenges.alcohol.reward,
+        };
+      }
+    }
+
+    return {
+      name: challenge.name,
+      description: challenge.description,
+      reward: challenge.reward,
+    };
+  }, [challenge, t]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
@@ -66,7 +123,7 @@ export function ChallengeCard({
       <View style={styles.header}>
         <View style={styles.titleRow}>
           <ThemedText type="h4" numberOfLines={1} style={styles.title}>
-            {challenge.name}
+            {translatedChallenge.name}
           </ThemedText>
           <Feather name="chevron-right" size={20} color={theme.textSecondary} />
         </View>
@@ -75,7 +132,7 @@ export function ChallengeCard({
           numberOfLines={2}
           style={{ color: theme.textSecondary }}
         >
-          {challenge.description}
+          {translatedChallenge.description}
         </ThemedText>
       </View>
 
@@ -94,15 +151,15 @@ export function ChallengeCard({
           />
         </View>
         <ThemedText type="small" style={{ color: theme.textSecondary }}>
-          {completedDays} / {totalDays} days
+          {completedDays} / {totalDays} {t.common.days.toLowerCase()}
         </ThemedText>
       </View>
 
-      {challenge.reward ? (
+      {translatedChallenge.reward ? (
         <View style={[styles.rewardTag, { backgroundColor: theme.accent + "20" }]}>
           <Feather name="gift" size={14} color={theme.accent} />
           <ThemedText type="small" style={{ color: theme.accent }}>
-            {challenge.reward}
+            {translatedChallenge.reward}
           </ThemedText>
         </View>
       ) : null}

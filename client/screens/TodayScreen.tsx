@@ -28,9 +28,11 @@ interface ChallengeItemProps {
   isCompleted: boolean;
   onToggle: () => void;
   theme: any;
+  translatedName: string;
+  translatedDescription: string;
 }
 
-function ChallengeItem({ challenge, isCompleted, onToggle, theme }: ChallengeItemProps) {
+function ChallengeItem({ challenge, isCompleted, onToggle, theme, translatedName, translatedDescription }: ChallengeItemProps) {
   const scale = useSharedValue(1);
 
   const containerStyle = useAnimatedStyle(() => ({
@@ -83,10 +85,10 @@ function ChallengeItem({ challenge, isCompleted, onToggle, theme }: ChallengeIte
               isCompleted && { textDecorationLine: "line-through", opacity: 0.6 },
             ]}
           >
-            {challenge.name}
+            {translatedName}
           </ThemedText>
           <ThemedText type="small" style={{ color: theme.textSecondary }}>
-            {challenge.description}
+            {translatedDescription}
           </ThemedText>
         </View>
       </View>
@@ -141,6 +143,49 @@ export default function TodayScreen() {
     if (!data || data.challenges.length === 0) return false;
     return completedChallenges.length === data.challenges.length;
   }, [data, completedChallenges]);
+
+  const getTranslatedChallenge = (challenge: Challenge) => {
+    if (challenge.type === "workout") {
+      return {
+        name: t.defaultChallenges.workout.name,
+        description: t.defaultChallenges.workout.description,
+      };
+    }
+    if (challenge.type === "water") {
+      return {
+        name: t.defaultChallenges.water.name,
+        description: t.defaultChallenges.water.description,
+      };
+    }
+    if (challenge.type === "reading") {
+      return {
+        name: t.defaultChallenges.reading.name,
+        description: t.defaultChallenges.reading.description,
+      };
+    }
+    if (challenge.type === "checkbox") {
+      const dietKeywords = ["diet", "diyet", "eating", "food", "yemek", "follow"];
+      const alcoholKeywords = ["alcohol", "alkol", "no alcohol"];
+      const nameLower = challenge.name.toLowerCase();
+      
+      if (dietKeywords.some((kw) => nameLower.includes(kw))) {
+        return {
+          name: t.defaultChallenges.diet.name,
+          description: t.defaultChallenges.diet.description,
+        };
+      }
+      if (alcoholKeywords.some((kw) => nameLower.includes(kw))) {
+        return {
+          name: t.defaultChallenges.alcohol.name,
+          description: t.defaultChallenges.alcohol.description,
+        };
+      }
+    }
+    return {
+      name: challenge.name,
+      description: challenge.description,
+    };
+  };
 
   const handleToggle = async (challengeId: string) => {
     await toggleChallengeCompletion(selectedDate, challengeId);
@@ -232,15 +277,20 @@ export default function TodayScreen() {
         </View>
 
         <View style={styles.challengeList}>
-          {challenges.map((challenge) => (
-            <ChallengeItem
-              key={challenge.id}
-              challenge={challenge}
-              isCompleted={completedChallenges.includes(challenge.id)}
-              onToggle={() => handleToggle(challenge.id)}
-              theme={theme}
-            />
-          ))}
+          {challenges.map((challenge) => {
+            const translated = getTranslatedChallenge(challenge);
+            return (
+              <ChallengeItem
+                key={challenge.id}
+                challenge={challenge}
+                isCompleted={completedChallenges.includes(challenge.id)}
+                onToggle={() => handleToggle(challenge.id)}
+                theme={theme}
+                translatedName={translated.name}
+                translatedDescription={translated.description}
+              />
+            );
+          })}
         </View>
       </ScrollView>
 
