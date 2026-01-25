@@ -66,25 +66,34 @@ export function LanguageSwitcher() {
 
       <Modal
         visible={modalVisible}
-        animationType="slide"
-        presentationStyle="pageSheet"
+        animationType="fade"
+        transparent
         onRequestClose={() => setModalVisible(false)}
       >
-        <View style={[styles.modalContainer, { backgroundColor: theme.backgroundRoot }]}>
-          <View style={[styles.modalHeader, { borderBottomColor: theme.cardBorder }]}>
-            <ThemedText type="h3">{t.profile.selectLanguage}</ThemedText>
-            <Pressable onPress={() => setModalVisible(false)}>
-              <Feather name="x" size={24} color={theme.text} />
-            </Pressable>
+        <Pressable 
+          style={styles.modalOverlay} 
+          onPress={() => setModalVisible(false)}
+        >
+          <View 
+            style={[styles.modalContainer, { backgroundColor: theme.backgroundRoot }]}
+            onStartShouldSetResponder={() => true}
+          >
+            <View style={[styles.modalHeader, { borderBottomColor: theme.cardBorder }]}>
+              <ThemedText type="h3">{t.profile.selectLanguage}</ThemedText>
+              <Pressable onPress={() => setModalVisible(false)}>
+                <Feather name="x" size={24} color={theme.text} />
+              </Pressable>
+            </View>
+            <FlatList
+              data={languages}
+              renderItem={renderLanguageItem}
+              keyExtractor={(item) => item.code}
+              contentContainerStyle={styles.listContent}
+              showsVerticalScrollIndicator={false}
+              style={{ maxHeight: 400 }}
+            />
           </View>
-          <FlatList
-            data={languages}
-            renderItem={renderLanguageItem}
-            keyExtractor={(item) => item.code}
-            contentContainerStyle={styles.listContent}
-            showsVerticalScrollIndicator={false}
-          />
-        </View>
+        </Pressable>
       </Modal>
     </>
   );
@@ -96,8 +105,18 @@ const styles = StyleSheet.create({
     marginRight: Spacing.sm,
     marginTop: Spacing.lg,
   },
-  modalContainer: {
+  modalOverlay: {
     flex: 1,
+    backgroundColor: "rgba(0,0,0,0.5)",
+    justifyContent: "center",
+    alignItems: "center",
+    padding: Spacing.xl,
+  },
+  modalContainer: {
+    width: "100%",
+    maxWidth: 360,
+    borderRadius: BorderRadius.lg,
+    maxHeight: "80%",
   },
   modalHeader: {
     flexDirection: "row",

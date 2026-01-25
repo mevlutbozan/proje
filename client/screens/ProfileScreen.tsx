@@ -1,5 +1,5 @@
 import React, { useContext, useState } from "react";
-import { View, StyleSheet, Image, Pressable, TextInput, Alert } from "react-native";
+import { View, StyleSheet, Image, Pressable, TextInput, Alert, Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
@@ -7,6 +7,7 @@ import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Feather } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
+import * as ImagePicker from "expo-image-picker";
 
 import { KeyboardAwareScrollViewCompat } from "@/components/KeyboardAwareScrollViewCompat";
 import { ThemedText } from "@/components/ThemedText";
@@ -126,6 +127,32 @@ export default function ProfileScreen() {
     );
   };
 
+  const handlePickImage = async () => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    
+    const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    
+    if (!permissionResult.granted) {
+      Alert.alert(
+        "Permission Required",
+        "Please allow access to your photo library to change your profile photo."
+      );
+      return;
+    }
+
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ["images"],
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.8,
+    });
+
+    if (!result.canceled && result.assets[0]) {
+      await updateProfile({ avatarUri: result.assets[0].uri });
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    }
+  };
+
   return (
     <KeyboardAwareScrollViewCompat
       style={{ flex: 1, backgroundColor: theme.backgroundRoot }}
@@ -137,10 +164,19 @@ export default function ProfileScreen() {
       scrollIndicatorInsets={{ bottom: insets.bottom }}
     >
       <View style={styles.profileSection}>
-        <Image
-          source={require("../../assets/images/avatar-default.png")}
-          style={styles.avatar}
-        />
+        <Pressable onPress={handlePickImage} style={styles.avatarContainer}>
+          <Image
+            source={
+              data.profile.avatarUri 
+                ? { uri: data.profile.avatarUri } 
+                : require("../../assets/images/avatar-default.png")
+            }
+            style={styles.avatar}
+          />
+          <View style={[styles.avatarEditBadge, { backgroundColor: theme.primary }]}>
+            <Feather name="camera" size={14} color="#FFFFFF" />
+          </View>
+        </Pressable>
         {isEditing ? (
           <View style={styles.editNameRow}>
             <TextInput
@@ -226,10 +262,25 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing["2xl"],
     gap: Spacing.md,
   },
+  avatarContainer: {
+    position: "relative",
+  },
   avatar: {
     width: 100,
     height: 100,
     borderRadius: 50,
+  },
+  avatarEditBadge: {
+    position: "absolute",
+    bottom: 0,
+    right: 0,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 3,
+    borderColor: "#FFFFFF",
   },
   nameRow: {
     flexDirection: "row",
