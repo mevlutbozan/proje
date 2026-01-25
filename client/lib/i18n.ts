@@ -145,6 +145,14 @@ export interface Translations {
     twoMonths: string;
     complete: string;
   };
+  quotes: string[];
+  defaultChallenges: {
+    workout: { name: string; description: string; reward: string };
+    water: { name: string; description: string; reward: string };
+    reading: { name: string; description: string; reward: string };
+    diet: { name: string; description: string; reward: string };
+    alcohol: { name: string; description: string; reward: string };
+  };
 }
 
 const translations: Record<LanguageCode, Translations> = {
@@ -157,7 +165,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profile", milestones: "Milestones", settings: "Settings", addNewChallenge: "Add New Challenge", resetProgress: "Reset Progress", changeLanguage: "Change Language", selectLanguage: "Select Language", cancel: "Cancel", yourName: "Your name" },
     challenge: { newChallenge: "New Challenge", editChallenge: "Edit Challenge", challengeName: "Challenge Name", description: "Description", reward: "Reward", startDate: "Start Date", save: "Save", cancel: "Cancel", delete: "Delete Challenge", deleteConfirm: "Are you sure you want to delete this challenge?", resetConfirm: "Are you sure you want to reset this challenge? All progress will be lost.", reset: "Reset", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Day", days: "Days", of: "of", completed: "Completed", remaining: "Remaining" },
-    milestones: { firstWeek: "First Week", twoWeeks: "Two Weeks", oneMonth: "One Month", halfway: "Halfway There", twoMonths: "Two Months", complete: "Challenge Complete" }
+    milestones: { firstWeek: "First Week", twoWeeks: "Two Weeks", oneMonth: "One Month", halfway: "Halfway There", twoMonths: "Two Months", complete: "Challenge Complete" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   tr: {
     appName: "75 Soft",
@@ -168,7 +184,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profil", milestones: "Başarılar", settings: "Ayarlar", addNewChallenge: "Yeni Görev Ekle", resetProgress: "İlerlemeyi Sıfırla", changeLanguage: "Dil Değiştir", selectLanguage: "Dil Seç", cancel: "İptal", yourName: "Adınız" },
     challenge: { newChallenge: "Yeni Görev", editChallenge: "Görevi Düzenle", challengeName: "Görev Adı", description: "Açıklama", reward: "Ödül", startDate: "Başlangıç Tarihi", save: "Kaydet", cancel: "İptal", delete: "Görevi Sil", deleteConfirm: "Bu görevi silmek istediğinden emin misin?", resetConfirm: "Bu görevi sıfırlamak istediğinden emin misin? Tüm ilerleme kaybolacak.", reset: "Sıfırla", namePlaceholder: "örn., 45 dakika egzersiz", descriptionPlaceholder: "Bu görev neyi içeriyor?", rewardPlaceholder: "Kendinize ne ikram edeceksiniz?" },
     common: { day: "Gün", days: "Gün", of: "/", completed: "Tamamlandı", remaining: "Kaldı" },
-    milestones: { firstWeek: "İlk Hafta", twoWeeks: "İki Hafta", oneMonth: "Bir Ay", halfway: "Yarı Yol", twoMonths: "İki Ay", complete: "Görev Tamamlandı" }
+    milestones: { firstWeek: "İlk Hafta", twoWeeks: "İki Hafta", oneMonth: "Bir Ay", halfway: "Yarı Yol", twoMonths: "İki Ay", complete: "Görev Tamamlandı" },
+    quotes: ["Her gün küçük adımlar büyük değişimlere yol açar.", "Mükemmellik değil, ilerleme.", "Düşündüğünden daha güçlüsün.", "Her gün yeni bir başlangıç.", "Kendine ve olduğun her şeye inan.", "Tek kötü antrenman yapılmayan antrenmandır.", "Tutarlılık başarının anahtarıdır.", "Gelecekteki sen sana teşekkür edecek.", "Günü gününe.", "Yapabilirsin!"],
+    defaultChallenges: {
+      workout: { name: "45 dakika egzersiz", description: "Her gün 45 dakikalık egzersiz yap", reward: "Yeni spor kıyafeti" },
+      water: { name: "3 litre su iç", description: "Günde en az 3 litre su içerek hidrate kal", reward: "Spa günü" },
+      reading: { name: "10 sayfa oku", description: "Kişisel gelişim kitabından en az 10 sayfa oku", reward: "Yeni kitap" },
+      diet: { name: "Diyete uy", description: "Seçtiğin sağlıklı beslenme planına sadık kal", reward: "Favori restoranda akşam yemeği" },
+      alcohol: { name: "Alkol yok", description: "Alkollü içeceklerden kaçın (haftada 1 gün izin)", reward: "Hafta sonu tatili" }
+    }
   },
   es: {
     appName: "75 Soft",
@@ -179,7 +203,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Perfil", milestones: "Logros", settings: "Configuración", addNewChallenge: "Añadir Nuevo Desafío", resetProgress: "Reiniciar Progreso", changeLanguage: "Cambiar Idioma", selectLanguage: "Seleccionar Idioma", cancel: "Cancelar", yourName: "Tu nombre" },
     challenge: { newChallenge: "Nuevo Desafío", editChallenge: "Editar Desafío", challengeName: "Nombre del Desafío", description: "Descripción", reward: "Recompensa", startDate: "Fecha de Inicio", save: "Guardar", cancel: "Cancelar", delete: "Eliminar Desafío", deleteConfirm: "¿Estás seguro de que quieres eliminar este desafío?", resetConfirm: "¿Estás seguro de que quieres reiniciar este desafío? Todo el progreso se perderá.", reset: "Reiniciar", namePlaceholder: "ej., 45 minutos de ejercicio", descriptionPlaceholder: "¿Qué implica este desafío?", rewardPlaceholder: "¿Con qué te vas a premiar?" },
     common: { day: "Día", days: "Días", of: "de", completed: "Completado", remaining: "Restante" },
-    milestones: { firstWeek: "Primera Semana", twoWeeks: "Dos Semanas", oneMonth: "Un Mes", halfway: "A Mitad de Camino", twoMonths: "Dos Meses", complete: "Desafío Completado" }
+    milestones: { firstWeek: "Primera Semana", twoWeeks: "Dos Semanas", oneMonth: "Un Mes", halfway: "A Mitad de Camino", twoMonths: "Dos Meses", complete: "Desafío Completado" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   fr: {
     appName: "75 Soft",
@@ -190,7 +222,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profil", milestones: "Jalons", settings: "Paramètres", addNewChallenge: "Ajouter un Nouveau Défi", resetProgress: "Réinitialiser le Progrès", changeLanguage: "Changer de Langue", selectLanguage: "Sélectionner la Langue", cancel: "Annuler", yourName: "Votre nom" },
     challenge: { newChallenge: "Nouveau Défi", editChallenge: "Modifier le Défi", challengeName: "Nom du Défi", description: "Description", reward: "Récompense", startDate: "Date de Début", save: "Enregistrer", cancel: "Annuler", delete: "Supprimer le Défi", deleteConfirm: "Êtes-vous sûr de vouloir supprimer ce défi?", resetConfirm: "Êtes-vous sûr de vouloir réinitialiser ce défi? Tout le progrès sera perdu.", reset: "Réinitialiser", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Jour", days: "Jours", of: "sur", completed: "Terminé", remaining: "Restant" },
-    milestones: { firstWeek: "Première Semaine", twoWeeks: "Deux Semaines", oneMonth: "Un Mois", halfway: "À Mi-Chemin", twoMonths: "Deux Mois", complete: "Défi Terminé" }
+    milestones: { firstWeek: "Première Semaine", twoWeeks: "Deux Semaines", oneMonth: "Un Mois", halfway: "À Mi-Chemin", twoMonths: "Deux Mois", complete: "Défi Terminé" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   de: {
     appName: "75 Soft",
@@ -201,7 +241,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profil", milestones: "Meilensteine", settings: "Einstellungen", addNewChallenge: "Neue Herausforderung", resetProgress: "Fortschritt Zurücksetzen", changeLanguage: "Sprache Ändern", selectLanguage: "Sprache Auswählen", cancel: "Abbrechen", yourName: "Dein Name" },
     challenge: { newChallenge: "Neue Herausforderung", editChallenge: "Herausforderung Bearbeiten", challengeName: "Name der Herausforderung", description: "Beschreibung", reward: "Belohnung", startDate: "Startdatum", save: "Speichern", cancel: "Abbrechen", delete: "Herausforderung Löschen", deleteConfirm: "Bist du sicher, dass du diese Herausforderung löschen möchtest?", resetConfirm: "Bist du sicher, dass du diese Herausforderung zurücksetzen möchtest? Aller Fortschritt geht verloren.", reset: "Zurücksetzen", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Tag", days: "Tage", of: "von", completed: "Abgeschlossen", remaining: "Übrig" },
-    milestones: { firstWeek: "Erste Woche", twoWeeks: "Zwei Wochen", oneMonth: "Ein Monat", halfway: "Halbzeit", twoMonths: "Zwei Monate", complete: "Herausforderung Abgeschlossen" }
+    milestones: { firstWeek: "Erste Woche", twoWeeks: "Zwei Wochen", oneMonth: "Ein Monat", halfway: "Halbzeit", twoMonths: "Zwei Monate", complete: "Herausforderung Abgeschlossen" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   it: {
     appName: "75 Soft",
@@ -212,7 +260,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profilo", milestones: "Traguardi", settings: "Impostazioni", addNewChallenge: "Aggiungi Nuova Sfida", resetProgress: "Reimposta Progressi", changeLanguage: "Cambia Lingua", selectLanguage: "Seleziona Lingua", cancel: "Annulla", yourName: "Il tuo nome" },
     challenge: { newChallenge: "Nuova Sfida", editChallenge: "Modifica Sfida", challengeName: "Nome Sfida", description: "Descrizione", reward: "Ricompensa", startDate: "Data di Inizio", save: "Salva", cancel: "Annulla", delete: "Elimina Sfida", deleteConfirm: "Sei sicuro di voler eliminare questa sfida?", resetConfirm: "Sei sicuro di voler reimpostare questa sfida? Tutti i progressi andranno persi.", reset: "Reimposta", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Giorno", days: "Giorni", of: "di", completed: "Completato", remaining: "Rimanente" },
-    milestones: { firstWeek: "Prima Settimana", twoWeeks: "Due Settimane", oneMonth: "Un Mese", halfway: "A Metà Strada", twoMonths: "Due Mesi", complete: "Sfida Completata" }
+    milestones: { firstWeek: "Prima Settimana", twoWeeks: "Due Settimane", oneMonth: "Un Mese", halfway: "A Metà Strada", twoMonths: "Due Mesi", complete: "Sfida Completata" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   pt: {
     appName: "75 Soft",
@@ -223,7 +279,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Perfil", milestones: "Conquistas", settings: "Configurações", addNewChallenge: "Adicionar Novo Desafio", resetProgress: "Redefinir Progresso", changeLanguage: "Mudar Idioma", selectLanguage: "Selecionar Idioma", cancel: "Cancelar", yourName: "Your name" },
     challenge: { newChallenge: "Novo Desafio", editChallenge: "Editar Desafio", challengeName: "Nome do Desafio", description: "Descrição", reward: "Recompensa", startDate: "Data de Início", save: "Salvar", cancel: "Cancelar", delete: "Excluir Desafio", deleteConfirm: "Tem certeza de que deseja excluir este desafio?", resetConfirm: "Tem certeza de que deseja redefinir este desafio? Todo o progresso será perdido.", reset: "Redefinir", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Dia", days: "Dias", of: "de", completed: "Concluído", remaining: "Restante" },
-    milestones: { firstWeek: "Primeira Semana", twoWeeks: "Duas Semanas", oneMonth: "Um Mês", halfway: "Metade do Caminho", twoMonths: "Dois Meses", complete: "Desafio Concluído" }
+    milestones: { firstWeek: "Primeira Semana", twoWeeks: "Duas Semanas", oneMonth: "Um Mês", halfway: "Metade do Caminho", twoMonths: "Dois Meses", complete: "Desafio Concluído" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   ru: {
     appName: "75 Soft",
@@ -234,7 +298,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Профиль", milestones: "Достижения", settings: "Настройки", addNewChallenge: "Добавить Испытание", resetProgress: "Сбросить Прогресс", changeLanguage: "Изменить Язык", selectLanguage: "Выбрать Язык", cancel: "Отмена", yourName: "Your name" },
     challenge: { newChallenge: "Новое Испытание", editChallenge: "Редактировать Испытание", challengeName: "Название Испытания", description: "Описание", reward: "Награда", startDate: "Дата Начала", save: "Сохранить", cancel: "Отмена", delete: "Удалить Испытание", deleteConfirm: "Вы уверены, что хотите удалить это испытание?", resetConfirm: "Вы уверены, что хотите сбросить это испытание? Весь прогресс будет потерян.", reset: "Сбросить", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "День", days: "Дней", of: "из", completed: "Завершено", remaining: "Осталось" },
-    milestones: { firstWeek: "Первая Неделя", twoWeeks: "Две Недели", oneMonth: "Один Месяц", halfway: "Половина Пути", twoMonths: "Два Месяца", complete: "Испытание Завершено" }
+    milestones: { firstWeek: "Первая Неделя", twoWeeks: "Две Недели", oneMonth: "Один Месяц", halfway: "Половина Пути", twoMonths: "Два Месяца", complete: "Испытание Завершено" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   zh: {
     appName: "75 Soft",
@@ -245,7 +317,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "个人资料", milestones: "里程碑", settings: "设置", addNewChallenge: "添加新挑战", resetProgress: "重置进度", changeLanguage: "更改语言", selectLanguage: "选择语言", cancel: "取消", yourName: "Your name" },
     challenge: { newChallenge: "新挑战", editChallenge: "编辑挑战", challengeName: "挑战名称", description: "描述", reward: "奖励", startDate: "开始日期", save: "保存", cancel: "取消", delete: "删除挑战", deleteConfirm: "确定要删除这个挑战吗？", resetConfirm: "确定要重置这个挑战吗？所有进度都将丢失。", reset: "重置", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "天", days: "天", of: "/", completed: "已完成", remaining: "剩余" },
-    milestones: { firstWeek: "第一周", twoWeeks: "两周", oneMonth: "一个月", halfway: "过半", twoMonths: "两个月", complete: "挑战完成" }
+    milestones: { firstWeek: "第一周", twoWeeks: "两周", oneMonth: "一个月", halfway: "过半", twoMonths: "两个月", complete: "挑战完成" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   ja: {
     appName: "75 Soft",
@@ -256,7 +336,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "プロフィール", milestones: "マイルストーン", settings: "設定", addNewChallenge: "新しいチャレンジを追加", resetProgress: "進捗をリセット", changeLanguage: "言語を変更", selectLanguage: "言語を選択", cancel: "キャンセル", yourName: "Your name" },
     challenge: { newChallenge: "新しいチャレンジ", editChallenge: "チャレンジを編集", challengeName: "チャレンジ名", description: "説明", reward: "報酬", startDate: "開始日", save: "保存", cancel: "キャンセル", delete: "チャレンジを削除", deleteConfirm: "このチャレンジを削除しますか？", resetConfirm: "このチャレンジをリセットしますか？すべての進捗が失われます。", reset: "リセット", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "日", days: "日", of: "/", completed: "完了", remaining: "残り" },
-    milestones: { firstWeek: "1週間", twoWeeks: "2週間", oneMonth: "1ヶ月", halfway: "折り返し", twoMonths: "2ヶ月", complete: "チャレンジ完了" }
+    milestones: { firstWeek: "1週間", twoWeeks: "2週間", oneMonth: "1ヶ月", halfway: "折り返し", twoMonths: "2ヶ月", complete: "チャレンジ完了" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   ko: {
     appName: "75 Soft",
@@ -267,7 +355,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "프로필", milestones: "이정표", settings: "설정", addNewChallenge: "새 챌린지 추가", resetProgress: "진행 초기화", changeLanguage: "언어 변경", selectLanguage: "언어 선택", cancel: "취소", yourName: "Your name" },
     challenge: { newChallenge: "새 챌린지", editChallenge: "챌린지 편집", challengeName: "챌린지 이름", description: "설명", reward: "보상", startDate: "시작일", save: "저장", cancel: "취소", delete: "챌린지 삭제", deleteConfirm: "이 챌린지를 삭제하시겠어요?", resetConfirm: "이 챌린지를 초기화하시겠어요? 모든 진행이 사라집니다.", reset: "초기화", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "일", days: "일", of: "/", completed: "완료", remaining: "남음" },
-    milestones: { firstWeek: "첫 주", twoWeeks: "2주", oneMonth: "1개월", halfway: "절반", twoMonths: "2개월", complete: "챌린지 완료" }
+    milestones: { firstWeek: "첫 주", twoWeeks: "2주", oneMonth: "1개월", halfway: "절반", twoMonths: "2개월", complete: "챌린지 완료" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   ar: {
     appName: "75 Soft",
@@ -278,7 +374,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "الملف الشخصي", milestones: "الإنجازات", settings: "الإعدادات", addNewChallenge: "إضافة تحدي جديد", resetProgress: "إعادة تعيين التقدم", changeLanguage: "تغيير اللغة", selectLanguage: "اختر اللغة", cancel: "إلغاء", yourName: "Your name" },
     challenge: { newChallenge: "تحدي جديد", editChallenge: "تعديل التحدي", challengeName: "اسم التحدي", description: "الوصف", reward: "المكافأة", startDate: "تاريخ البدء", save: "حفظ", cancel: "إلغاء", delete: "حذف التحدي", deleteConfirm: "هل أنت متأكد من حذف هذا التحدي؟", resetConfirm: "هل أنت متأكد من إعادة تعيين هذا التحدي؟ سيتم فقدان كل التقدم.", reset: "إعادة تعيين", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "يوم", days: "أيام", of: "من", completed: "مكتمل", remaining: "متبقي" },
-    milestones: { firstWeek: "الأسبوع الأول", twoWeeks: "أسبوعان", oneMonth: "شهر واحد", halfway: "نصف الطريق", twoMonths: "شهران", complete: "التحدي مكتمل" }
+    milestones: { firstWeek: "الأسبوع الأول", twoWeeks: "أسبوعان", oneMonth: "شهر واحد", halfway: "نصف الطريق", twoMonths: "شهران", complete: "التحدي مكتمل" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   hi: {
     appName: "75 Soft",
@@ -289,7 +393,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "प्रोफाइल", milestones: "उपलब्धियाँ", settings: "सेटिंग्स", addNewChallenge: "नई चुनौती जोड़ें", resetProgress: "प्रगति रीसेट करें", changeLanguage: "भाषा बदलें", selectLanguage: "भाषा चुनें", cancel: "रद्द करें", yourName: "Your name" },
     challenge: { newChallenge: "नई चुनौती", editChallenge: "चुनौती संपादित करें", challengeName: "चुनौती का नाम", description: "विवरण", reward: "पुरस्कार", startDate: "प्रारंभ तिथि", save: "सहेजें", cancel: "रद्द करें", delete: "चुनौती हटाएं", deleteConfirm: "क्या आप इस चुनौती को हटाना चाहते हैं?", resetConfirm: "क्या आप इस चुनौती को रीसेट करना चाहते हैं? सारी प्रगति खो जाएगी।", reset: "रीसेट", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "दिन", days: "दिन", of: "/", completed: "पूर्ण", remaining: "शेष" },
-    milestones: { firstWeek: "पहला सप्ताह", twoWeeks: "दो सप्ताह", oneMonth: "एक महीना", halfway: "आधा रास्ता", twoMonths: "दो महीने", complete: "चुनौती पूर्ण" }
+    milestones: { firstWeek: "पहला सप्ताह", twoWeeks: "दो सप्ताह", oneMonth: "एक महीना", halfway: "आधा रास्ता", twoMonths: "दो महीने", complete: "चुनौती पूर्ण" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   bn: {
     appName: "75 Soft",
@@ -300,7 +412,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "প্রোফাইল", milestones: "মাইলফলক", settings: "সেটিংস", addNewChallenge: "নতুন চ্যালেঞ্জ যোগ করুন", resetProgress: "অগ্রগতি রিসেট করুন", changeLanguage: "ভাষা পরিবর্তন করুন", selectLanguage: "ভাষা নির্বাচন করুন", cancel: "বাতিল", yourName: "Your name" },
     challenge: { newChallenge: "নতুন চ্যালেঞ্জ", editChallenge: "চ্যালেঞ্জ সম্পাদনা করুন", challengeName: "চ্যালেঞ্জের নাম", description: "বিবরণ", reward: "পুরস্কার", startDate: "শুরুর তারিখ", save: "সংরক্ষণ করুন", cancel: "বাতিল", delete: "চ্যালেঞ্জ মুছুন", deleteConfirm: "আপনি কি এই চ্যালেঞ্জ মুছতে চান?", resetConfirm: "আপনি কি এই চ্যালেঞ্জ রিসেট করতে চান? সব অগ্রগতি হারিয়ে যাবে।", reset: "রিসেট", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "দিন", days: "দিন", of: "/", completed: "সম্পন্ন", remaining: "বাকি" },
-    milestones: { firstWeek: "প্রথম সপ্তাহ", twoWeeks: "দুই সপ্তাহ", oneMonth: "এক মাস", halfway: "অর্ধেক পথ", twoMonths: "দুই মাস", complete: "চ্যালেঞ্জ সম্পন্ন" }
+    milestones: { firstWeek: "প্রথম সপ্তাহ", twoWeeks: "দুই সপ্তাহ", oneMonth: "এক মাস", halfway: "অর্ধেক পথ", twoMonths: "দুই মাস", complete: "চ্যালেঞ্জ সম্পন্ন" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   pa: {
     appName: "75 Soft",
@@ -311,7 +431,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "ਪ੍ਰੋਫਾਈਲ", milestones: "ਮੀਲਪੱਥਰ", settings: "ਸੈਟਿੰਗਜ਼", addNewChallenge: "ਨਵੀਂ ਚੁਣੌਤੀ ਸ਼ਾਮਲ ਕਰੋ", resetProgress: "ਪ੍ਰਗਤੀ ਰੀਸੈੱਟ ਕਰੋ", changeLanguage: "ਭਾਸ਼ਾ ਬਦਲੋ", selectLanguage: "ਭਾਸ਼ਾ ਚੁਣੋ", cancel: "ਰੱਦ ਕਰੋ", yourName: "Your name" },
     challenge: { newChallenge: "ਨਵੀਂ ਚੁਣੌਤੀ", editChallenge: "ਚੁਣੌਤੀ ਸੰਪਾਦਿਤ ਕਰੋ", challengeName: "ਚੁਣੌਤੀ ਦਾ ਨਾਮ", description: "ਵੇਰਵਾ", reward: "ਇਨਾਮ", startDate: "ਸ਼ੁਰੂ ਮਿਤੀ", save: "ਸੁਰੱਖਿਅਤ ਕਰੋ", cancel: "ਰੱਦ ਕਰੋ", delete: "ਚੁਣੌਤੀ ਮਿਟਾਓ", deleteConfirm: "ਕੀ ਤੁਸੀਂ ਇਹ ਚੁਣੌਤੀ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?", resetConfirm: "ਕੀ ਤੁਸੀਂ ਇਹ ਚੁਣੌਤੀ ਰੀਸੈੱਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ? ਸਾਰੀ ਪ੍ਰਗਤੀ ਖਤਮ ਹੋ ਜਾਵੇਗੀ।", reset: "ਰੀਸੈੱਟ", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "ਦਿਨ", days: "ਦਿਨ", of: "/", completed: "ਪੂਰਾ", remaining: "ਬਾਕੀ" },
-    milestones: { firstWeek: "ਪਹਿਲਾ ਹਫ਼ਤਾ", twoWeeks: "ਦੋ ਹਫ਼ਤੇ", oneMonth: "ਇੱਕ ਮਹੀਨਾ", halfway: "ਅੱਧਾ ਰਸਤਾ", twoMonths: "ਦੋ ਮਹੀਨੇ", complete: "ਚੁਣੌਤੀ ਪੂਰੀ" }
+    milestones: { firstWeek: "ਪਹਿਲਾ ਹਫ਼ਤਾ", twoWeeks: "ਦੋ ਹਫ਼ਤੇ", oneMonth: "ਇੱਕ ਮਹੀਨਾ", halfway: "ਅੱਧਾ ਰਸਤਾ", twoMonths: "ਦੋ ਮਹੀਨੇ", complete: "ਚੁਣੌਤੀ ਪੂਰੀ" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   id: {
     appName: "75 Soft",
@@ -322,7 +450,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profil", milestones: "Pencapaian", settings: "Pengaturan", addNewChallenge: "Tambah Tantangan Baru", resetProgress: "Atur Ulang Kemajuan", changeLanguage: "Ubah Bahasa", selectLanguage: "Pilih Bahasa", cancel: "Batal", yourName: "Your name" },
     challenge: { newChallenge: "Tantangan Baru", editChallenge: "Edit Tantangan", challengeName: "Nama Tantangan", description: "Deskripsi", reward: "Hadiah", startDate: "Tanggal Mulai", save: "Simpan", cancel: "Batal", delete: "Hapus Tantangan", deleteConfirm: "Yakin ingin menghapus tantangan ini?", resetConfirm: "Yakin ingin mengatur ulang tantangan ini? Semua kemajuan akan hilang.", reset: "Atur Ulang", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Hari", days: "Hari", of: "dari", completed: "Selesai", remaining: "Tersisa" },
-    milestones: { firstWeek: "Minggu Pertama", twoWeeks: "Dua Minggu", oneMonth: "Satu Bulan", halfway: "Setengah Jalan", twoMonths: "Dua Bulan", complete: "Tantangan Selesai" }
+    milestones: { firstWeek: "Minggu Pertama", twoWeeks: "Dua Minggu", oneMonth: "Satu Bulan", halfway: "Setengah Jalan", twoMonths: "Dua Bulan", complete: "Tantangan Selesai" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   ms: {
     appName: "75 Soft",
@@ -333,7 +469,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profil", milestones: "Pencapaian", settings: "Tetapan", addNewChallenge: "Tambah Cabaran Baru", resetProgress: "Set Semula Kemajuan", changeLanguage: "Tukar Bahasa", selectLanguage: "Pilih Bahasa", cancel: "Batal", yourName: "Your name" },
     challenge: { newChallenge: "Cabaran Baru", editChallenge: "Edit Cabaran", challengeName: "Nama Cabaran", description: "Penerangan", reward: "Hadiah", startDate: "Tarikh Mula", save: "Simpan", cancel: "Batal", delete: "Padam Cabaran", deleteConfirm: "Pasti mahu memadam cabaran ini?", resetConfirm: "Pasti mahu set semula cabaran ini? Semua kemajuan akan hilang.", reset: "Set Semula", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Hari", days: "Hari", of: "daripada", completed: "Selesai", remaining: "Berbaki" },
-    milestones: { firstWeek: "Minggu Pertama", twoWeeks: "Dua Minggu", oneMonth: "Satu Bulan", halfway: "Separuh Jalan", twoMonths: "Dua Bulan", complete: "Cabaran Selesai" }
+    milestones: { firstWeek: "Minggu Pertama", twoWeeks: "Dua Minggu", oneMonth: "Satu Bulan", halfway: "Separuh Jalan", twoMonths: "Dua Bulan", complete: "Cabaran Selesai" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   th: {
     appName: "75 Soft",
@@ -344,7 +488,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "โปรไฟล์", milestones: "เป้าหมาย", settings: "การตั้งค่า", addNewChallenge: "เพิ่มความท้าทายใหม่", resetProgress: "รีเซ็ตความคืบหน้า", changeLanguage: "เปลี่ยนภาษา", selectLanguage: "เลือกภาษา", cancel: "ยกเลิก", yourName: "Your name" },
     challenge: { newChallenge: "ความท้าทายใหม่", editChallenge: "แก้ไขความท้าทาย", challengeName: "ชื่อความท้าทาย", description: "รายละเอียด", reward: "รางวัล", startDate: "วันเริ่มต้น", save: "บันทึก", cancel: "ยกเลิก", delete: "ลบความท้าทาย", deleteConfirm: "แน่ใจหรือไม่ว่าต้องการลบความท้าทายนี้?", resetConfirm: "แน่ใจหรือไม่ว่าต้องการรีเซ็ตความท้าทายนี้? ความคืบหน้าทั้งหมดจะหายไป", reset: "รีเซ็ต", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "วัน", days: "วัน", of: "จาก", completed: "สำเร็จ", remaining: "เหลือ" },
-    milestones: { firstWeek: "สัปดาห์แรก", twoWeeks: "สองสัปดาห์", oneMonth: "หนึ่งเดือน", halfway: "ครึ่งทาง", twoMonths: "สองเดือน", complete: "ความท้าทายสำเร็จ" }
+    milestones: { firstWeek: "สัปดาห์แรก", twoWeeks: "สองสัปดาห์", oneMonth: "หนึ่งเดือน", halfway: "ครึ่งทาง", twoMonths: "สองเดือน", complete: "ความท้าทายสำเร็จ" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   vi: {
     appName: "75 Soft",
@@ -355,7 +507,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Hồ sơ", milestones: "Cột mốc", settings: "Cài đặt", addNewChallenge: "Thêm thử thách mới", resetProgress: "Đặt lại tiến độ", changeLanguage: "Đổi ngôn ngữ", selectLanguage: "Chọn ngôn ngữ", cancel: "Hủy", yourName: "Your name" },
     challenge: { newChallenge: "Thử thách mới", editChallenge: "Sửa thử thách", challengeName: "Tên thử thách", description: "Mô tả", reward: "Phần thưởng", startDate: "Ngày bắt đầu", save: "Lưu", cancel: "Hủy", delete: "Xóa thử thách", deleteConfirm: "Bạn có chắc muốn xóa thử thách này?", resetConfirm: "Bạn có chắc muốn đặt lại thử thách này? Tất cả tiến độ sẽ mất.", reset: "Đặt lại", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Ngày", days: "Ngày", of: "/", completed: "Hoàn thành", remaining: "Còn lại" },
-    milestones: { firstWeek: "Tuần đầu tiên", twoWeeks: "Hai tuần", oneMonth: "Một tháng", halfway: "Nửa đường", twoMonths: "Hai tháng", complete: "Thử thách hoàn thành" }
+    milestones: { firstWeek: "Tuần đầu tiên", twoWeeks: "Hai tuần", oneMonth: "Một tháng", halfway: "Nửa đường", twoMonths: "Hai tháng", complete: "Thử thách hoàn thành" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   nl: {
     appName: "75 Soft",
@@ -366,7 +526,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profiel", milestones: "Mijlpalen", settings: "Instellingen", addNewChallenge: "Nieuwe Uitdaging Toevoegen", resetProgress: "Voortgang Resetten", changeLanguage: "Taal Wijzigen", selectLanguage: "Taal Selecteren", cancel: "Annuleren", yourName: "Your name" },
     challenge: { newChallenge: "Nieuwe Uitdaging", editChallenge: "Uitdaging Bewerken", challengeName: "Uitdaging Naam", description: "Beschrijving", reward: "Beloning", startDate: "Startdatum", save: "Opslaan", cancel: "Annuleren", delete: "Uitdaging Verwijderen", deleteConfirm: "Weet je zeker dat je deze uitdaging wilt verwijderen?", resetConfirm: "Weet je zeker dat je deze uitdaging wilt resetten? Alle voortgang gaat verloren.", reset: "Resetten", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Dag", days: "Dagen", of: "van", completed: "Voltooid", remaining: "Over" },
-    milestones: { firstWeek: "Eerste Week", twoWeeks: "Twee Weken", oneMonth: "Een Maand", halfway: "Halverwege", twoMonths: "Twee Maanden", complete: "Uitdaging Voltooid" }
+    milestones: { firstWeek: "Eerste Week", twoWeeks: "Twee Weken", oneMonth: "Een Maand", halfway: "Halverwege", twoMonths: "Twee Maanden", complete: "Uitdaging Voltooid" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   pl: {
     appName: "75 Soft",
@@ -377,7 +545,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profil", milestones: "Kamienie Milowe", settings: "Ustawienia", addNewChallenge: "Dodaj Nowe Wyzwanie", resetProgress: "Zresetuj Postęp", changeLanguage: "Zmień Język", selectLanguage: "Wybierz Język", cancel: "Anuluj", yourName: "Your name" },
     challenge: { newChallenge: "Nowe Wyzwanie", editChallenge: "Edytuj Wyzwanie", challengeName: "Nazwa Wyzwania", description: "Opis", reward: "Nagroda", startDate: "Data Rozpoczęcia", save: "Zapisz", cancel: "Anuluj", delete: "Usuń Wyzwanie", deleteConfirm: "Czy na pewno chcesz usunąć to wyzwanie?", resetConfirm: "Czy na pewno chcesz zresetować to wyzwanie? Cały postęp zostanie utracony.", reset: "Resetuj", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Dzień", days: "Dni", of: "z", completed: "Ukończone", remaining: "Pozostało" },
-    milestones: { firstWeek: "Pierwszy Tydzień", twoWeeks: "Dwa Tygodnie", oneMonth: "Jeden Miesiąc", halfway: "Połowa Drogi", twoMonths: "Dwa Miesiące", complete: "Wyzwanie Ukończone" }
+    milestones: { firstWeek: "Pierwszy Tydzień", twoWeeks: "Dwa Tygodnie", oneMonth: "Jeden Miesiąc", halfway: "Połowa Drogi", twoMonths: "Dwa Miesiące", complete: "Wyzwanie Ukończone" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   uk: {
     appName: "75 Soft",
@@ -388,7 +564,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Профіль", milestones: "Досягнення", settings: "Налаштування", addNewChallenge: "Додати Новий Виклик", resetProgress: "Скинути Прогрес", changeLanguage: "Змінити Мову", selectLanguage: "Вибрати Мову", cancel: "Скасувати", yourName: "Your name" },
     challenge: { newChallenge: "Новий Виклик", editChallenge: "Редагувати Виклик", challengeName: "Назва Виклику", description: "Опис", reward: "Нагорода", startDate: "Дата Початку", save: "Зберегти", cancel: "Скасувати", delete: "Видалити Виклик", deleteConfirm: "Ви впевнені, що хочете видалити цей виклик?", resetConfirm: "Ви впевнені, що хочете скинути цей виклик? Весь прогрес буде втрачено.", reset: "Скинути", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "День", days: "Днів", of: "з", completed: "Завершено", remaining: "Залишилось" },
-    milestones: { firstWeek: "Перший Тиждень", twoWeeks: "Два Тижні", oneMonth: "Один Місяць", halfway: "Половина Шляху", twoMonths: "Два Місяці", complete: "Виклик Завершено" }
+    milestones: { firstWeek: "Перший Тиждень", twoWeeks: "Два Тижні", oneMonth: "Один Місяць", halfway: "Половина Шляху", twoMonths: "Два Місяці", complete: "Виклик Завершено" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   cs: {
     appName: "75 Soft",
@@ -399,7 +583,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profil", milestones: "Milníky", settings: "Nastavení", addNewChallenge: "Přidat Novou Výzvu", resetProgress: "Resetovat Pokrok", changeLanguage: "Změnit Jazyk", selectLanguage: "Vybrat Jazyk", cancel: "Zrušit", yourName: "Your name" },
     challenge: { newChallenge: "Nová Výzva", editChallenge: "Upravit Výzvu", challengeName: "Název Výzvy", description: "Popis", reward: "Odměna", startDate: "Datum Začátku", save: "Uložit", cancel: "Zrušit", delete: "Smazat Výzvu", deleteConfirm: "Opravdu chcete smazat tuto výzvu?", resetConfirm: "Opravdu chcete resetovat tuto výzvu? Veškerý pokrok bude ztracen.", reset: "Resetovat", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Den", days: "Dní", of: "z", completed: "Dokončeno", remaining: "Zbývá" },
-    milestones: { firstWeek: "První Týden", twoWeeks: "Dva Týdny", oneMonth: "Jeden Měsíc", halfway: "Polovina Cesty", twoMonths: "Dva Měsíce", complete: "Výzva Dokončena" }
+    milestones: { firstWeek: "První Týden", twoWeeks: "Dva Týdny", oneMonth: "Jeden Měsíc", halfway: "Polovina Cesty", twoMonths: "Dva Měsíce", complete: "Výzva Dokončena" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   ro: {
     appName: "75 Soft",
@@ -410,7 +602,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profil", milestones: "Realizări", settings: "Setări", addNewChallenge: "Adaugă Provocare Nouă", resetProgress: "Resetează Progres", changeLanguage: "Schimbă Limba", selectLanguage: "Selectează Limba", cancel: "Anulează", yourName: "Your name" },
     challenge: { newChallenge: "Provocare Nouă", editChallenge: "Editează Provocare", challengeName: "Nume Provocare", description: "Descriere", reward: "Recompensă", startDate: "Data de Început", save: "Salvează", cancel: "Anulează", delete: "Șterge Provocare", deleteConfirm: "Sigur vrei să ștergi această provocare?", resetConfirm: "Sigur vrei să resetezi această provocare? Tot progresul va fi pierdut.", reset: "Resetează", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Zi", days: "Zile", of: "din", completed: "Completat", remaining: "Rămas" },
-    milestones: { firstWeek: "Prima Săptămână", twoWeeks: "Două Săptămâni", oneMonth: "O Lună", halfway: "La Jumătate", twoMonths: "Două Luni", complete: "Provocare Completă" }
+    milestones: { firstWeek: "Prima Săptămână", twoWeeks: "Două Săptămâni", oneMonth: "O Lună", halfway: "La Jumătate", twoMonths: "Două Luni", complete: "Provocare Completă" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   hu: {
     appName: "75 Soft",
@@ -421,7 +621,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profil", milestones: "Mérföldkövek", settings: "Beállítások", addNewChallenge: "Új Kihívás Hozzáadása", resetProgress: "Haladás Visszaállítása", changeLanguage: "Nyelv Váltása", selectLanguage: "Nyelv Kiválasztása", cancel: "Mégse", yourName: "Your name" },
     challenge: { newChallenge: "Új Kihívás", editChallenge: "Kihívás Szerkesztése", challengeName: "Kihívás Neve", description: "Leírás", reward: "Jutalom", startDate: "Kezdő Dátum", save: "Mentés", cancel: "Mégse", delete: "Kihívás Törlése", deleteConfirm: "Biztosan törölni szeretnéd ezt a kihívást?", resetConfirm: "Biztosan visszaállítod ezt a kihívást? Minden haladás elvész.", reset: "Visszaállítás", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Nap", days: "Nap", of: "/", completed: "Teljesítve", remaining: "Hátra" },
-    milestones: { firstWeek: "Első Hét", twoWeeks: "Két Hét", oneMonth: "Egy Hónap", halfway: "Félúton", twoMonths: "Két Hónap", complete: "Kihívás Teljesítve" }
+    milestones: { firstWeek: "Első Hét", twoWeeks: "Két Hét", oneMonth: "Egy Hónap", halfway: "Félúton", twoMonths: "Két Hónap", complete: "Kihívás Teljesítve" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   el: {
     appName: "75 Soft",
@@ -432,7 +640,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Προφίλ", milestones: "Ορόσημα", settings: "Ρυθμίσεις", addNewChallenge: "Προσθήκη Νέας Πρόκλησης", resetProgress: "Επαναφορά Προόδου", changeLanguage: "Αλλαγή Γλώσσας", selectLanguage: "Επιλογή Γλώσσας", cancel: "Ακύρωση", yourName: "Your name" },
     challenge: { newChallenge: "Νέα Πρόκληση", editChallenge: "Επεξεργασία Πρόκλησης", challengeName: "Όνομα Πρόκλησης", description: "Περιγραφή", reward: "Ανταμοιβή", startDate: "Ημερομηνία Έναρξης", save: "Αποθήκευση", cancel: "Ακύρωση", delete: "Διαγραφή Πρόκλησης", deleteConfirm: "Είσαι σίγουρος ότι θέλεις να διαγράψεις αυτή την πρόκληση;", resetConfirm: "Είσαι σίγουρος ότι θέλεις να επαναφέρεις αυτή την πρόκληση; Όλη η πρόοδος θα χαθεί.", reset: "Επαναφορά", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Μέρα", days: "Μέρες", of: "από", completed: "Ολοκληρώθηκε", remaining: "Υπόλοιπο" },
-    milestones: { firstWeek: "Πρώτη Εβδομάδα", twoWeeks: "Δύο Εβδομάδες", oneMonth: "Ένας Μήνας", halfway: "Στη Μέση", twoMonths: "Δύο Μήνες", complete: "Πρόκληση Ολοκληρώθηκε" }
+    milestones: { firstWeek: "Πρώτη Εβδομάδα", twoWeeks: "Δύο Εβδομάδες", oneMonth: "Ένας Μήνας", halfway: "Στη Μέση", twoMonths: "Δύο Μήνες", complete: "Πρόκληση Ολοκληρώθηκε" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   sv: {
     appName: "75 Soft",
@@ -443,7 +659,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profil", milestones: "Milstolpar", settings: "Inställningar", addNewChallenge: "Lägg Till Ny Utmaning", resetProgress: "Återställ Framsteg", changeLanguage: "Ändra Språk", selectLanguage: "Välj Språk", cancel: "Avbryt", yourName: "Your name" },
     challenge: { newChallenge: "Ny Utmaning", editChallenge: "Redigera Utmaning", challengeName: "Utmaningens Namn", description: "Beskrivning", reward: "Belöning", startDate: "Startdatum", save: "Spara", cancel: "Avbryt", delete: "Ta Bort Utmaning", deleteConfirm: "Är du säker på att du vill ta bort denna utmaning?", resetConfirm: "Är du säker på att du vill återställa denna utmaning? Alla framsteg går förlorade.", reset: "Återställ", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Dag", days: "Dagar", of: "av", completed: "Slutförd", remaining: "Kvar" },
-    milestones: { firstWeek: "Första Veckan", twoWeeks: "Två Veckor", oneMonth: "En Månad", halfway: "Halvvägs", twoMonths: "Två Månader", complete: "Utmaning Slutförd" }
+    milestones: { firstWeek: "Första Veckan", twoWeeks: "Två Veckor", oneMonth: "En Månad", halfway: "Halvvägs", twoMonths: "Två Månader", complete: "Utmaning Slutförd" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   no: {
     appName: "75 Soft",
@@ -454,7 +678,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profil", milestones: "Milepæler", settings: "Innstillinger", addNewChallenge: "Legg Til Ny Utfordring", resetProgress: "Tilbakestill Fremgang", changeLanguage: "Endre Språk", selectLanguage: "Velg Språk", cancel: "Avbryt", yourName: "Your name" },
     challenge: { newChallenge: "Ny Utfordring", editChallenge: "Rediger Utfordring", challengeName: "Utfordringens Navn", description: "Beskrivelse", reward: "Belønning", startDate: "Startdato", save: "Lagre", cancel: "Avbryt", delete: "Slett Utfordring", deleteConfirm: "Er du sikker på at du vil slette denne utfordringen?", resetConfirm: "Er du sikker på at du vil tilbakestille denne utfordringen? All fremgang går tapt.", reset: "Tilbakestill", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Dag", days: "Dager", of: "av", completed: "Fullført", remaining: "Igjen" },
-    milestones: { firstWeek: "Første Uke", twoWeeks: "To Uker", oneMonth: "En Måned", halfway: "Halvveis", twoMonths: "To Måneder", complete: "Utfordring Fullført" }
+    milestones: { firstWeek: "Første Uke", twoWeeks: "To Uker", oneMonth: "En Måned", halfway: "Halvveis", twoMonths: "To Måneder", complete: "Utfordring Fullført" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   da: {
     appName: "75 Soft",
@@ -465,7 +697,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profil", milestones: "Milepæle", settings: "Indstillinger", addNewChallenge: "Tilføj Ny Udfordring", resetProgress: "Nulstil Fremgang", changeLanguage: "Skift Sprog", selectLanguage: "Vælg Sprog", cancel: "Annuller", yourName: "Your name" },
     challenge: { newChallenge: "Ny Udfordring", editChallenge: "Rediger Udfordring", challengeName: "Udfordringens Navn", description: "Beskrivelse", reward: "Belønning", startDate: "Startdato", save: "Gem", cancel: "Annuller", delete: "Slet Udfordring", deleteConfirm: "Er du sikker på, at du vil slette denne udfordring?", resetConfirm: "Er du sikker på, at du vil nulstille denne udfordring? Al fremgang går tabt.", reset: "Nulstil", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Dag", days: "Dage", of: "af", completed: "Fuldført", remaining: "Tilbage" },
-    milestones: { firstWeek: "Første Uge", twoWeeks: "To Uger", oneMonth: "En Måned", halfway: "Halvvejs", twoMonths: "To Måneder", complete: "Udfordring Fuldført" }
+    milestones: { firstWeek: "Første Uge", twoWeeks: "To Uger", oneMonth: "En Måned", halfway: "Halvvejs", twoMonths: "To Måneder", complete: "Udfordring Fuldført" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   fi: {
     appName: "75 Soft",
@@ -476,7 +716,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profiili", milestones: "Virstanpylväät", settings: "Asetukset", addNewChallenge: "Lisää Uusi Haaste", resetProgress: "Nollaa Edistyminen", changeLanguage: "Vaihda Kieli", selectLanguage: "Valitse Kieli", cancel: "Peruuta", yourName: "Your name" },
     challenge: { newChallenge: "Uusi Haaste", editChallenge: "Muokkaa Haastetta", challengeName: "Haasteen Nimi", description: "Kuvaus", reward: "Palkinto", startDate: "Aloituspäivä", save: "Tallenna", cancel: "Peruuta", delete: "Poista Haaste", deleteConfirm: "Haluatko varmasti poistaa tämän haasteen?", resetConfirm: "Haluatko varmasti nollata tämän haasteen? Kaikki edistyminen menetetään.", reset: "Nollaa", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Päivä", days: "Päivää", of: "/", completed: "Suoritettu", remaining: "Jäljellä" },
-    milestones: { firstWeek: "Ensimmäinen Viikko", twoWeeks: "Kaksi Viikkoa", oneMonth: "Yksi Kuukausi", halfway: "Puolivälissä", twoMonths: "Kaksi Kuukautta", complete: "Haaste Suoritettu" }
+    milestones: { firstWeek: "Ensimmäinen Viikko", twoWeeks: "Kaksi Viikkoa", oneMonth: "Yksi Kuukausi", halfway: "Puolivälissä", twoMonths: "Kaksi Kuukautta", complete: "Haaste Suoritettu" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   he: {
     appName: "75 Soft",
@@ -487,7 +735,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "פרופיל", milestones: "אבני דרך", settings: "הגדרות", addNewChallenge: "הוסף אתגר חדש", resetProgress: "אפס התקדמות", changeLanguage: "שנה שפה", selectLanguage: "בחר שפה", cancel: "בטל", yourName: "Your name" },
     challenge: { newChallenge: "אתגר חדש", editChallenge: "ערוך אתגר", challengeName: "שם האתגר", description: "תיאור", reward: "פרס", startDate: "תאריך התחלה", save: "שמור", cancel: "בטל", delete: "מחק אתגר", deleteConfirm: "בטוח שאתה רוצה למחוק את האתגר הזה?", resetConfirm: "בטוח שאתה רוצה לאפס את האתגר הזה? כל ההתקדמות תאבד.", reset: "אפס", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "יום", days: "ימים", of: "מתוך", completed: "הושלם", remaining: "נותר" },
-    milestones: { firstWeek: "שבוע ראשון", twoWeeks: "שבועיים", oneMonth: "חודש אחד", halfway: "באמצע הדרך", twoMonths: "חודשיים", complete: "אתגר הושלם" }
+    milestones: { firstWeek: "שבוע ראשון", twoWeeks: "שבועיים", oneMonth: "חודש אחד", halfway: "באמצע הדרך", twoMonths: "חודשיים", complete: "אתגר הושלם" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   fa: {
     appName: "75 Soft",
@@ -498,7 +754,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "پروفایل", milestones: "نقاط عطف", settings: "تنظیمات", addNewChallenge: "افزودن چالش جدید", resetProgress: "بازنشانی پیشرفت", changeLanguage: "تغییر زبان", selectLanguage: "انتخاب زبان", cancel: "لغو", yourName: "Your name" },
     challenge: { newChallenge: "چالش جدید", editChallenge: "ویرایش چالش", challengeName: "نام چالش", description: "توضیحات", reward: "پاداش", startDate: "تاریخ شروع", save: "ذخیره", cancel: "لغو", delete: "حذف چالش", deleteConfirm: "آیا مطمئنید که می‌خواهید این چالش را حذف کنید؟", resetConfirm: "آیا مطمئنید که می‌خواهید این چالش را بازنشانی کنید؟ تمام پیشرفت از بین خواهد رفت.", reset: "بازنشانی", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "روز", days: "روز", of: "از", completed: "تکمیل شده", remaining: "باقیمانده" },
-    milestones: { firstWeek: "هفته اول", twoWeeks: "دو هفته", oneMonth: "یک ماه", halfway: "نیمه راه", twoMonths: "دو ماه", complete: "چالش تکمیل شد" }
+    milestones: { firstWeek: "هفته اول", twoWeeks: "دو هفته", oneMonth: "یک ماه", halfway: "نیمه راه", twoMonths: "دو ماه", complete: "چالش تکمیل شد" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   ur: {
     appName: "75 Soft",
@@ -509,7 +773,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "پروفائل", milestones: "سنگ میل", settings: "سیٹنگز", addNewChallenge: "نیا چیلنج شامل کریں", resetProgress: "پیشرفت ری سیٹ کریں", changeLanguage: "زبان بدلیں", selectLanguage: "زبان منتخب کریں", cancel: "منسوخ", yourName: "Your name" },
     challenge: { newChallenge: "نیا چیلنج", editChallenge: "چیلنج میں ترمیم کریں", challengeName: "چیلنج کا نام", description: "تفصیل", reward: "انعام", startDate: "شروع کی تاریخ", save: "محفوظ کریں", cancel: "منسوخ", delete: "چیلنج حذف کریں", deleteConfirm: "کیا آپ واقعی یہ چیلنج حذف کرنا چاہتے ہیں؟", resetConfirm: "کیا آپ واقعی یہ چیلنج ری سیٹ کرنا چاہتے ہیں؟ ساری پیشرفت ختم ہو جائے گی۔", reset: "ری سیٹ", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "دن", days: "دن", of: "/", completed: "مکمل", remaining: "باقی" },
-    milestones: { firstWeek: "پہلا ہفتہ", twoWeeks: "دو ہفتے", oneMonth: "ایک مہینہ", halfway: "آدھا راستہ", twoMonths: "دو مہینے", complete: "چیلنج مکمل" }
+    milestones: { firstWeek: "پہلا ہفتہ", twoWeeks: "دو ہفتے", oneMonth: "ایک مہینہ", halfway: "آدھا راستہ", twoMonths: "دو مہینے", complete: "چیلنج مکمل" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   ta: {
     appName: "75 Soft",
@@ -520,7 +792,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "சுயவிவரம்", milestones: "சாதனைகள்", settings: "அமைப்புகள்", addNewChallenge: "புதிய சவால் சேர்", resetProgress: "முன்னேற்றத்தை மீட்டமை", changeLanguage: "மொழி மாற்று", selectLanguage: "மொழி தேர்வு", cancel: "ரத்து", yourName: "Your name" },
     challenge: { newChallenge: "புதிய சவால்", editChallenge: "சவால் திருத்து", challengeName: "சவால் பெயர்", description: "விளக்கம்", reward: "வெகுமதி", startDate: "தொடக்க தேதி", save: "சேமி", cancel: "ரத்து", delete: "சவால் நீக்கு", deleteConfirm: "இந்த சவாலை நீக்க விரும்புகிறீர்களா?", resetConfirm: "இந்த சவாலை மீட்டமைக்க விரும்புகிறீர்களா? அனைத்து முன்னேற்றமும் இழக்கப்படும்.", reset: "மீட்டமை", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "நாள்", days: "நாட்கள்", of: "/", completed: "முடிந்தது", remaining: "மீதம்" },
-    milestones: { firstWeek: "முதல் வாரம்", twoWeeks: "இரண்டு வாரங்கள்", oneMonth: "ஒரு மாதம்", halfway: "பாதி வழி", twoMonths: "இரண்டு மாதங்கள்", complete: "சவால் முடிந்தது" }
+    milestones: { firstWeek: "முதல் வாரம்", twoWeeks: "இரண்டு வாரங்கள்", oneMonth: "ஒரு மாதம்", halfway: "பாதி வழி", twoMonths: "இரண்டு மாதங்கள்", complete: "சவால் முடிந்தது" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   te: {
     appName: "75 Soft",
@@ -531,7 +811,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "ప్రొఫైల్", milestones: "మైలురాళ్లు", settings: "సెట్టింగ్‌లు", addNewChallenge: "కొత్త సవాలు జోడించు", resetProgress: "పురోగతి రీసెట్ చేయండి", changeLanguage: "భాష మార్చండి", selectLanguage: "భాష ఎంచుకోండి", cancel: "రద్దు", yourName: "Your name" },
     challenge: { newChallenge: "కొత్త సవాలు", editChallenge: "సవాలు సవరించు", challengeName: "సవాలు పేరు", description: "వివరణ", reward: "బహుమతి", startDate: "ప్రారంభ తేదీ", save: "సేవ్ చేయండి", cancel: "రద్దు", delete: "సవాలు తొలగించు", deleteConfirm: "మీరు ఈ సవాలును తొలగించాలనుకుంటున్నారా?", resetConfirm: "మీరు ఈ సవాలును రీసెట్ చేయాలనుకుంటున్నారా? అన్ని పురోగతి కోల్పోతారు.", reset: "రీసెట్", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "రోజు", days: "రోజులు", of: "/", completed: "పూర్తయింది", remaining: "మిగిలింది" },
-    milestones: { firstWeek: "మొదటి వారం", twoWeeks: "రెండు వారాలు", oneMonth: "ఒక నెల", halfway: "సగం దారి", twoMonths: "రెండు నెలలు", complete: "సవాలు పూర్తయింది" }
+    milestones: { firstWeek: "మొదటి వారం", twoWeeks: "రెండు వారాలు", oneMonth: "ఒక నెల", halfway: "సగం దారి", twoMonths: "రెండు నెలలు", complete: "సవాలు పూర్తయింది" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   mr: {
     appName: "75 Soft",
@@ -542,7 +830,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "प्रोफाइल", milestones: "टप्पे", settings: "सेटिंग्ज", addNewChallenge: "नवीन आव्हान जोडा", resetProgress: "प्रगती रीसेट करा", changeLanguage: "भाषा बदला", selectLanguage: "भाषा निवडा", cancel: "रद्द करा", yourName: "Your name" },
     challenge: { newChallenge: "नवीन आव्हान", editChallenge: "आव्हान संपादित करा", challengeName: "आव्हान नाव", description: "वर्णन", reward: "बक्षीस", startDate: "प्रारंभ तारीख", save: "जतन करा", cancel: "रद्द करा", delete: "आव्हान हटवा", deleteConfirm: "तुम्हाला खात्री आहे का की तुम्ही हे आव्हान हटवू इच्छिता?", resetConfirm: "तुम्हाला खात्री आहे का की तुम्ही हे आव्हान रीसेट करू इच्छिता? सर्व प्रगती गमावली जाईल.", reset: "रीसेट", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "दिवस", days: "दिवस", of: "/", completed: "पूर्ण", remaining: "उर्वरित" },
-    milestones: { firstWeek: "पहिला आठवडा", twoWeeks: "दोन आठवडे", oneMonth: "एक महिना", halfway: "अर्धा मार्ग", twoMonths: "दोन महिने", complete: "आव्हान पूर्ण" }
+    milestones: { firstWeek: "पहिला आठवडा", twoWeeks: "दोन आठवडे", oneMonth: "एक महिना", halfway: "अर्धा मार्ग", twoMonths: "दोन महिने", complete: "आव्हान पूर्ण" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   gu: {
     appName: "75 Soft",
@@ -553,7 +849,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "પ્રોફાઇલ", milestones: "સિદ્ધિઓ", settings: "સેટિંગ્સ", addNewChallenge: "નવો પડકાર ઉમેરો", resetProgress: "પ્રગતિ રીસેટ કરો", changeLanguage: "ભાષા બદલો", selectLanguage: "ભાષા પસંદ કરો", cancel: "રદ કરો", yourName: "Your name" },
     challenge: { newChallenge: "નવો પડકાર", editChallenge: "પડકાર સંપાદિત કરો", challengeName: "પડકાર નામ", description: "વર્ણન", reward: "ઇનામ", startDate: "શરૂઆત તારીખ", save: "સાચવો", cancel: "રદ કરો", delete: "પડકાર કાઢી નાખો", deleteConfirm: "શું તમે ખરેખર આ પડકાર કાઢી નાખવા માંગો છો?", resetConfirm: "શું તમે ખરેખર આ પડકાર રીસેટ કરવા માંગો છો? બધી પ્રગતિ ખોવાઈ જશે.", reset: "રીસેટ", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "દિવસ", days: "દિવસો", of: "/", completed: "પૂર્ણ", remaining: "બાકી" },
-    milestones: { firstWeek: "પહેલું અઠવાડિયું", twoWeeks: "બે અઠવાડિયા", oneMonth: "એક મહિનો", halfway: "અડધો રસ્તો", twoMonths: "બે મહિના", complete: "પડકાર પૂર્ણ" }
+    milestones: { firstWeek: "પહેલું અઠવાડિયું", twoWeeks: "બે અઠવાડિયા", oneMonth: "એક મહિનો", halfway: "અડધો રસ્તો", twoMonths: "બે મહિના", complete: "પડકાર પૂર્ણ" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   kn: {
     appName: "75 Soft",
@@ -564,7 +868,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "ಪ್ರೊಫೈಲ್", milestones: "ಮೈಲಿಗಲ್ಲುಗಳು", settings: "ಸೆಟ್ಟಿಂಗ್‌ಗಳು", addNewChallenge: "ಹೊಸ ಸವಾಲು ಸೇರಿಸಿ", resetProgress: "ಪ್ರಗತಿ ಮರುಹೊಂದಿಸಿ", changeLanguage: "ಭಾಷೆ ಬದಲಿಸಿ", selectLanguage: "ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ", cancel: "ರದ್ದುಮಾಡಿ", yourName: "Your name" },
     challenge: { newChallenge: "ಹೊಸ ಸವಾಲು", editChallenge: "ಸವಾಲು ಸಂಪಾದಿಸಿ", challengeName: "ಸವಾಲು ಹೆಸರು", description: "ವಿವರಣೆ", reward: "ಬಹುಮಾನ", startDate: "ಪ್ರಾರಂಭ ದಿನಾಂಕ", save: "ಉಳಿಸಿ", cancel: "ರದ್ದುಮಾಡಿ", delete: "ಸವಾಲು ಅಳಿಸಿ", deleteConfirm: "ನೀವು ಈ ಸವಾಲನ್ನು ಅಳಿಸಲು ಖಚಿತವಾಗಿದ್ದೀರಾ?", resetConfirm: "ನೀವು ಈ ಸವಾಲನ್ನು ಮರುಹೊಂದಿಸಲು ಖಚಿತವಾಗಿದ್ದೀರಾ? ಎಲ್ಲಾ ಪ್ರಗತಿ ಕಳೆದುಹೋಗುತ್ತದೆ.", reset: "ಮರುಹೊಂದಿಸಿ", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "ದಿನ", days: "ದಿನಗಳು", of: "/", completed: "ಪೂರ್ಣ", remaining: "ಉಳಿದಿದೆ" },
-    milestones: { firstWeek: "ಮೊದಲ ವಾರ", twoWeeks: "ಎರಡು ವಾರಗಳು", oneMonth: "ಒಂದು ತಿಂಗಳು", halfway: "ಅರ್ಧದಾರಿ", twoMonths: "ಎರಡು ತಿಂಗಳು", complete: "ಸವಾಲು ಪೂರ್ಣ" }
+    milestones: { firstWeek: "ಮೊದಲ ವಾರ", twoWeeks: "ಎರಡು ವಾರಗಳು", oneMonth: "ಒಂದು ತಿಂಗಳು", halfway: "ಅರ್ಧದಾರಿ", twoMonths: "ಎರಡು ತಿಂಗಳು", complete: "ಸವಾಲು ಪೂರ್ಣ" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   ml: {
     appName: "75 Soft",
@@ -575,7 +887,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "പ്രൊഫൈൽ", milestones: "നാഴികക്കല്ലുകൾ", settings: "ക്രമീകരണങ്ങൾ", addNewChallenge: "പുതിയ വെല്ലുവിളി ചേർക്കുക", resetProgress: "പുരോഗതി റീസെറ്റ് ചെയ്യുക", changeLanguage: "ഭാഷ മാറ്റുക", selectLanguage: "ഭാഷ തിരഞ്ഞെടുക്കുക", cancel: "റദ്ദാക്കുക", yourName: "Your name" },
     challenge: { newChallenge: "പുതിയ വെല്ലുവിളി", editChallenge: "വെല്ലുവിളി എഡിറ്റ് ചെയ്യുക", challengeName: "വെല്ലുവിളി പേര്", description: "വിവരണം", reward: "സമ്മാനം", startDate: "ആരംഭ തീയതി", save: "സേവ് ചെയ്യുക", cancel: "റദ്ദാക്കുക", delete: "വെല്ലുവിളി ഇല്ലാതാക്കുക", deleteConfirm: "ഈ വെല്ലുവിളി ഇല്ലാതാക്കണമെന്ന് ഉറപ്പാണോ?", resetConfirm: "ഈ വെല്ലുവിളി റീസെറ്റ് ചെയ്യണമെന്ന് ഉറപ്പാണോ? എല്ലാ പുരോഗതിയും നഷ്ടപ്പെടും.", reset: "റീസെറ്റ്", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "ദിവസം", days: "ദിവസങ്ങൾ", of: "/", completed: "പൂർത്തിയായി", remaining: "ബാക്കി" },
-    milestones: { firstWeek: "ഒന്നാം ആഴ്ച", twoWeeks: "രണ്ട് ആഴ്ച", oneMonth: "ഒരു മാസം", halfway: "പകുതി വഴി", twoMonths: "രണ്ട് മാസം", complete: "വെല്ലുവിളി പൂർത്തിയായി" }
+    milestones: { firstWeek: "ഒന്നാം ആഴ്ച", twoWeeks: "രണ്ട് ആഴ്ച", oneMonth: "ഒരു മാസം", halfway: "പകുതി വഴി", twoMonths: "രണ്ട് മാസം", complete: "വെല്ലുവിളി പൂർത്തിയായി" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   si: {
     appName: "75 Soft",
@@ -586,7 +906,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "පැතිකඩ", milestones: "සන්ධිස්ථාන", settings: "සැකසුම්", addNewChallenge: "නව අභියෝගය එකතු කරන්න", resetProgress: "ප්‍රගතිය යළි පිහිටුවන්න", changeLanguage: "භාෂාව වෙනස් කරන්න", selectLanguage: "භාෂාව තෝරන්න", cancel: "අවලංගු කරන්න", yourName: "Your name" },
     challenge: { newChallenge: "නව අභියෝගය", editChallenge: "අභියෝගය සංස්කරණය කරන්න", challengeName: "අභියෝග නාමය", description: "විස්තරය", reward: "ත්‍යාගය", startDate: "ආරම්භක දිනය", save: "සුරකින්න", cancel: "අවලංගු කරන්න", delete: "අභියෝගය මකන්න", deleteConfirm: "මෙම අභියෝගය මැකීමට අවශ්‍ය බව විශ්වාසද?", resetConfirm: "මෙම අභියෝගය යළි පිහිටුවීමට අවශ්‍ය බව විශ්වාසද? සියලු ප්‍රගතිය නැති වේ.", reset: "යළි පිහිටුවන්න", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "දිනය", days: "දින", of: "/", completed: "සම්පූර්ණයි", remaining: "ඉතිරි" },
-    milestones: { firstWeek: "පළමු සතිය", twoWeeks: "සති දෙක", oneMonth: "මාසයක්", halfway: "අඩ මග", twoMonths: "මාස දෙක", complete: "අභියෝගය සම්පූර්ණයි" }
+    milestones: { firstWeek: "පළමු සතිය", twoWeeks: "සති දෙක", oneMonth: "මාසයක්", halfway: "අඩ මග", twoMonths: "මාස දෙක", complete: "අභියෝගය සම්පූර්ණයි" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   my: {
     appName: "75 Soft",
@@ -597,7 +925,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "ပရိုဖိုင်", milestones: "မှတ်တိုင်များ", settings: "ဆက်တင်များ", addNewChallenge: "စိန်ခေါ်မှုအသစ်ထည့်ပါ", resetProgress: "တိုးတက်မှုပြန်စပါ", changeLanguage: "ဘာသာစကားပြောင်းပါ", selectLanguage: "ဘာသာစကားရွေးပါ", cancel: "ပယ်ဖျက်", yourName: "Your name" },
     challenge: { newChallenge: "စိန်ခေါ်မှုအသစ်", editChallenge: "စိန်ခေါ်မှုပြင်ပါ", challengeName: "စိန်ခေါ်မှုအမည်", description: "ဖော်ပြချက်", reward: "ဆုလာဘ်", startDate: "စတင်ရက်", save: "သိမ်းပါ", cancel: "ပယ်ဖျက်", delete: "စိန်ခေါ်မှုဖျက်ပါ", deleteConfirm: "ဤစိန်ခေါ်မှုကိုဖျက်မှာသေချာပါသလား?", resetConfirm: "ဤစိန်ခေါ်မှုကိုပြန်စမှာသေချာပါသလား? တိုးတက်မှုအားလုံးဆုံးရှုံးပါမည်။", reset: "ပြန်စ", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "ရက်", days: "ရက်", of: "/", completed: "ပြီးစီး", remaining: "ကျန်ရှိ" },
-    milestones: { firstWeek: "ပထမအပတ်", twoWeeks: "နှစ်ပတ်", oneMonth: "တစ်လ", halfway: "တစ်ဝက်", twoMonths: "နှစ်လ", complete: "စိန်ခေါ်မှုပြီးဆုံး" }
+    milestones: { firstWeek: "ပထမအပတ်", twoWeeks: "နှစ်ပတ်", oneMonth: "တစ်လ", halfway: "တစ်ဝက်", twoMonths: "နှစ်လ", complete: "စိန်ခေါ်မှုပြီးဆုံး" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   km: {
     appName: "75 Soft",
@@ -608,7 +944,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "ប្រវត្តិរូប", milestones: "សមិទ្ធិផល", settings: "ការកំណត់", addNewChallenge: "បន្ថែមបញ្ហាប្រឈមថ្មី", resetProgress: "កំណត់វឌ្ឍនភាពឡើងវិញ", changeLanguage: "ប្តូរភាសា", selectLanguage: "ជ្រើសភាសា", cancel: "បោះបង់", yourName: "Your name" },
     challenge: { newChallenge: "បញ្ហាប្រឈមថ្មី", editChallenge: "កែសម្រួលបញ្ហាប្រឈម", challengeName: "ឈ្មោះបញ្ហាប្រឈម", description: "ការពិពណ៌នា", reward: "រង្វាន់", startDate: "កាលបរិច្ឆេទចាប់ផ្តើម", save: "រក្សាទុក", cancel: "បោះបង់", delete: "លុបបញ្ហាប្រឈម", deleteConfirm: "អ្នកប្រាកដថាចង់លុបបញ្ហាប្រឈមនេះ?", resetConfirm: "អ្នកប្រាកដថាចង់កំណត់បញ្ហាប្រឈមនេះឡើងវិញ? វឌ្ឍនភាពទាំងអស់នឹងបាត់បង់។", reset: "កំណត់ឡើងវិញ", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "ថ្ងៃ", days: "ថ្ងៃ", of: "/", completed: "បានបញ្ចប់", remaining: "នៅសល់" },
-    milestones: { firstWeek: "សប្តាហ៍ដំបូង", twoWeeks: "ពីរសប្តាហ៍", oneMonth: "មួយខែ", halfway: "ពាក់កណ្តាល", twoMonths: "ពីរខែ", complete: "បញ្ហាប្រឈមបានបញ្ចប់" }
+    milestones: { firstWeek: "សប្តាហ៍ដំបូង", twoWeeks: "ពីរសប្តាហ៍", oneMonth: "មួយខែ", halfway: "ពាក់កណ្តាល", twoMonths: "ពីរខែ", complete: "បញ្ហាប្រឈមបានបញ្ចប់" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   lo: {
     appName: "75 Soft",
@@ -619,7 +963,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "ໂປຣໄຟລ໌", milestones: "ເປົ້າໝາຍ", settings: "ການຕັ້ງຄ່າ", addNewChallenge: "ເພີ່ມສິ່ງທ້າທາຍໃໝ່", resetProgress: "ຕັ້ງຄວາມກ້າວໜ້າໃໝ່", changeLanguage: "ປ່ຽນພາສາ", selectLanguage: "ເລືອກພາສາ", cancel: "ຍົກເລີກ", yourName: "Your name" },
     challenge: { newChallenge: "ສິ່ງທ້າທາຍໃໝ່", editChallenge: "ແກ້ໄຂສິ່ງທ້າທາຍ", challengeName: "ຊື່ສິ່ງທ້າທາຍ", description: "ຄຳອະທິບາຍ", reward: "ລາງວັນ", startDate: "ວັນເລີ່ມຕົ້ນ", save: "ບັນທຶກ", cancel: "ຍົກເລີກ", delete: "ລຶບສິ່ງທ້າທາຍ", deleteConfirm: "ແນ່ໃຈບໍ່ວ່າຕ້ອງການລຶບສິ່ງທ້າທາຍນີ້?", resetConfirm: "ແນ່ໃຈບໍ່ວ່າຕ້ອງການຕັ້ງສິ່ງທ້າທາຍນີ້ໃໝ່? ຄວາມກ້າວໜ້າທັງໝົດຈະເສຍໄປ.", reset: "ຕັ້ງໃໝ່", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "ມື້", days: "ມື້", of: "/", completed: "ສຳເລັດ", remaining: "ເຫຼືອ" },
-    milestones: { firstWeek: "ອາທິດທຳອິດ", twoWeeks: "ສອງອາທິດ", oneMonth: "ໜຶ່ງເດືອນ", halfway: "ເຄິ່ງທາງ", twoMonths: "ສອງເດືອນ", complete: "ສິ່ງທ້າທາຍສຳເລັດ" }
+    milestones: { firstWeek: "ອາທິດທຳອິດ", twoWeeks: "ສອງອາທິດ", oneMonth: "ໜຶ່ງເດືອນ", halfway: "ເຄິ່ງທາງ", twoMonths: "ສອງເດືອນ", complete: "ສິ່ງທ້າທາຍສຳເລັດ" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   fil: {
     appName: "75 Soft",
@@ -630,7 +982,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profile", milestones: "Mga Milestone", settings: "Mga Setting", addNewChallenge: "Magdagdag ng Bagong Hamon", resetProgress: "I-reset ang Progreso", changeLanguage: "Palitan ang Wika", selectLanguage: "Pumili ng Wika", cancel: "Kanselahin", yourName: "Your name" },
     challenge: { newChallenge: "Bagong Hamon", editChallenge: "I-edit ang Hamon", challengeName: "Pangalan ng Hamon", description: "Paglalarawan", reward: "Gantimpala", startDate: "Petsa ng Pagsisimula", save: "I-save", cancel: "Kanselahin", delete: "Burahin ang Hamon", deleteConfirm: "Sigurado ka bang gusto mong burahin ang hamon na ito?", resetConfirm: "Sigurado ka bang gusto mong i-reset ang hamon na ito? Mawawala ang lahat ng progreso.", reset: "I-reset", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Araw", days: "Araw", of: "ng", completed: "Natapos", remaining: "Natitira" },
-    milestones: { firstWeek: "Unang Linggo", twoWeeks: "Dalawang Linggo", oneMonth: "Isang Buwan", halfway: "Kalahati na", twoMonths: "Dalawang Buwan", complete: "Natapos ang Hamon" }
+    milestones: { firstWeek: "Unang Linggo", twoWeeks: "Dalawang Linggo", oneMonth: "Isang Buwan", halfway: "Kalahati na", twoMonths: "Dalawang Buwan", complete: "Natapos ang Hamon" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   sw: {
     appName: "75 Soft",
@@ -641,7 +1001,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Wasifu", milestones: "Mawe ya Mipaka", settings: "Mipangilio", addNewChallenge: "Ongeza Changamoto Mpya", resetProgress: "Weka Upya Maendeleo", changeLanguage: "Badilisha Lugha", selectLanguage: "Chagua Lugha", cancel: "Ghairi", yourName: "Your name" },
     challenge: { newChallenge: "Changamoto Mpya", editChallenge: "Hariri Changamoto", challengeName: "Jina la Changamoto", description: "Maelezo", reward: "Tuzo", startDate: "Tarehe ya Kuanza", save: "Hifadhi", cancel: "Ghairi", delete: "Futa Changamoto", deleteConfirm: "Una uhakika unataka kufuta changamoto hii?", resetConfirm: "Una uhakika unataka kuweka upya changamoto hii? Maendeleo yote yatapotea.", reset: "Weka Upya", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Siku", days: "Siku", of: "ya", completed: "Imekamilika", remaining: "Imebaki" },
-    milestones: { firstWeek: "Wiki ya Kwanza", twoWeeks: "Wiki Mbili", oneMonth: "Mwezi Mmoja", halfway: "Nusu ya Njia", twoMonths: "Miezi Miwili", complete: "Changamoto Imekamilika" }
+    milestones: { firstWeek: "Wiki ya Kwanza", twoWeeks: "Wiki Mbili", oneMonth: "Mwezi Mmoja", halfway: "Nusu ya Njia", twoMonths: "Miezi Miwili", complete: "Changamoto Imekamilika" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   am: {
     appName: "75 Soft",
@@ -652,7 +1020,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "መገለጫ", milestones: "ምዕራፎች", settings: "ቅንብሮች", addNewChallenge: "አዲስ ፈተና ጨምር", resetProgress: "ሂደት ዳግም አስጀምር", changeLanguage: "ቋንቋ ቀይር", selectLanguage: "ቋንቋ ምረጥ", cancel: "ሰርዝ", yourName: "Your name" },
     challenge: { newChallenge: "አዲስ ፈተና", editChallenge: "ፈተና አርትዕ", challengeName: "የፈተና ስም", description: "መግለጫ", reward: "ሽልማት", startDate: "የመጀመሪያ ቀን", save: "አስቀምጥ", cancel: "ሰርዝ", delete: "ፈተና ሰርዝ", deleteConfirm: "ይህን ፈተና መሰረዝ ትፈልጋለህ?", resetConfirm: "ይህን ፈተና ዳግም ማስጀመር ትፈልጋለህ? ሁሉም ሂደት ይጠፋል።", reset: "ዳግም አስጀምር", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "ቀን", days: "ቀናት", of: "ከ", completed: "ተጠናቀቀ", remaining: "ቀረ" },
-    milestones: { firstWeek: "የመጀመሪያ ሳምንት", twoWeeks: "ሁለት ሳምንት", oneMonth: "አንድ ወር", halfway: "ግማሽ መንገድ", twoMonths: "ሁለት ወራት", complete: "ፈተና ተጠናቀቀ" }
+    milestones: { firstWeek: "የመጀመሪያ ሳምንት", twoWeeks: "ሁለት ሳምንት", oneMonth: "አንድ ወር", halfway: "ግማሽ መንገድ", twoMonths: "ሁለት ወራት", complete: "ፈተና ተጠናቀቀ" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   ha: {
     appName: "75 Soft",
@@ -663,7 +1039,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Bayanin kai", milestones: "Nasarori", settings: "Saituna", addNewChallenge: "Kara Kalubale Sabo", resetProgress: "Sake saita ci gaba", changeLanguage: "Canja harshe", selectLanguage: "Zabi harshe", cancel: "Soke", yourName: "Your name" },
     challenge: { newChallenge: "Kalubale Sabo", editChallenge: "Gyara Kalubale", challengeName: "Sunan Kalubale", description: "Bayani", reward: "Kyauta", startDate: "Ranar farawa", save: "Ajiye", cancel: "Soke", delete: "Share Kalubale", deleteConfirm: "Kuna tabbata kuna son share wannan kalubale?", resetConfirm: "Kuna tabbata kuna son sake saita wannan kalubale? Duk ci gaba za a rasa.", reset: "Sake saita", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Rana", days: "Kwanaki", of: "na", completed: "An gama", remaining: "Ya rage" },
-    milestones: { firstWeek: "Mako na farko", twoWeeks: "Mako biyu", oneMonth: "Wata daya", halfway: "Rabi", twoMonths: "Watanni biyu", complete: "An gama Kalubale" }
+    milestones: { firstWeek: "Mako na farko", twoWeeks: "Mako biyu", oneMonth: "Wata daya", halfway: "Rabi", twoMonths: "Watanni biyu", complete: "An gama Kalubale" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   yo: {
     appName: "75 Soft",
@@ -674,7 +1058,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profaili", milestones: "Awọn aṣeyọri", settings: "Eto", addNewChallenge: "Fi Ipenija Titun kun", resetProgress: "Tun ilọsiwaju bẹrẹ", changeLanguage: "Yi ede pada", selectLanguage: "Yan ede", cancel: "Fagilee", yourName: "Your name" },
     challenge: { newChallenge: "Ipenija Titun", editChallenge: "Satunkọ Ipenija", challengeName: "Orukọ Ipenija", description: "Apejuwe", reward: "Ẹbun", startDate: "Ọjọ ibẹrẹ", save: "Fipamọ", cancel: "Fagilee", delete: "Pa Ipenija rẹ", deleteConfirm: "Ṣe o da ọ loju pe o fẹ pa ipenija yii?", resetConfirm: "Ṣe o da ọ loju pe o fẹ tun ipenija yii bẹrẹ? Gbogbo ilọsiwaju yoo sọnu.", reset: "Tun bẹrẹ", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Ọjọ", days: "Ọjọ", of: "ninu", completed: "Ti pari", remaining: "Ku" },
-    milestones: { firstWeek: "Ọsẹ akọkọ", twoWeeks: "Ọsẹ meji", oneMonth: "Oṣu kan", halfway: "Arin ọna", twoMonths: "Oṣu meji", complete: "Ipenija ti pari" }
+    milestones: { firstWeek: "Ọsẹ akọkọ", twoWeeks: "Ọsẹ meji", oneMonth: "Oṣu kan", halfway: "Arin ọna", twoMonths: "Oṣu meji", complete: "Ipenija ti pari" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   zu: {
     appName: "75 Soft",
@@ -685,7 +1077,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Iphrofayela", milestones: "Izimpumelelo", settings: "Izilungiselelo", addNewChallenge: "Engeza Inselelo Entsha", resetProgress: "Setha kabusha inqubekela phambili", changeLanguage: "Shintsha ulimi", selectLanguage: "Khetha ulimi", cancel: "Khansela", yourName: "Your name" },
     challenge: { newChallenge: "Inselelo Entsha", editChallenge: "Hlela Inselelo", challengeName: "Igama Lenselelo", description: "Incazelo", reward: "Umklomelo", startDate: "Usuku lokuqala", save: "Gcina", cancel: "Khansela", delete: "Susa Inselelo", deleteConfirm: "Uqinisekile ukuthi ufuna ukususa le nselelo?", resetConfirm: "Uqinisekile ukuthi ufuna ukusetha kabusha le nselelo? Yonke inqubekela phambili izoshabalala.", reset: "Setha kabusha", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Usuku", days: "Izinsuku", of: "ka", completed: "Kuphelile", remaining: "Kusele" },
-    milestones: { firstWeek: "Iviki lokuqala", twoWeeks: "Amaviki amabili", oneMonth: "Inyanga eyodwa", halfway: "Phakathi nendawo", twoMonths: "Izinyanga ezimbili", complete: "Inselelo iphelile" }
+    milestones: { firstWeek: "Iviki lokuqala", twoWeeks: "Amaviki amabili", oneMonth: "Inyanga eyodwa", halfway: "Phakathi nendawo", twoMonths: "Izinyanga ezimbili", complete: "Inselelo iphelile" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   },
   af: {
     appName: "75 Soft",
@@ -696,7 +1096,15 @@ const translations: Record<LanguageCode, Translations> = {
     profile: { profile: "Profiel", milestones: "Mylpale", settings: "Instellings", addNewChallenge: "Voeg Nuwe Uitdaging By", resetProgress: "Herstel Vordering", changeLanguage: "Verander Taal", selectLanguage: "Kies Taal", cancel: "Kanselleer", yourName: "Your name" },
     challenge: { newChallenge: "Nuwe Uitdaging", editChallenge: "Wysig Uitdaging", challengeName: "Uitdaging Naam", description: "Beskrywing", reward: "Beloning", startDate: "Begindatum", save: "Stoor", cancel: "Kanselleer", delete: "Verwyder Uitdaging", deleteConfirm: "Is jy seker jy wil hierdie uitdaging verwyder?", resetConfirm: "Is jy seker jy wil hierdie uitdaging herstel? Alle vordering sal verlore gaan.", reset: "Herstel", namePlaceholder: "e.g., 45-minute workout", descriptionPlaceholder: "What does this challenge involve?", rewardPlaceholder: "What will you treat yourself to?" },
     common: { day: "Dag", days: "Dae", of: "van", completed: "Voltooi", remaining: "Oor" },
-    milestones: { firstWeek: "Eerste Week", twoWeeks: "Twee Weke", oneMonth: "Een Maand", halfway: "Halfpad", twoMonths: "Twee Maande", complete: "Uitdaging Voltooi" }
+    milestones: { firstWeek: "Eerste Week", twoWeeks: "Twee Weke", oneMonth: "Een Maand", halfway: "Halfpad", twoMonths: "Twee Maande", complete: "Uitdaging Voltooi" },
+    quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
+    defaultChallenges: {
+      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
+      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
+      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
+      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
+      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+    }
   }
 };
 
