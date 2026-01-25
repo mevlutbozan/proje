@@ -17,15 +17,10 @@ A 75-day wellness tracker mobile application built with React Native and Expo. T
   - Star icon when completed days >= 30
   - Trending-up icon for partial daily completion
   - Heart icon for default state
-- **Partial Completion Tracking**: Quick-add buttons for quantifiable challenges
-  - Water: +250ml, +500ml buttons (target: 3000ml)
-  - Reading: +1 page, +5 pages buttons (target: 10 pages)
-  - Workout: +15min, +45min buttons (target: 45 minutes)
-  - Auto-marks complete when target reached
-- **Today Screen Redesign**: Individual task confirmation with checkboxes
+- **Today Screen**: Simple checkbox confirmation for all challenges
   - Date navigation with previous/next arrows
   - Locale-aware date formatting
-  - Progress bars showing current vs target values
+  - Direct toggle for all challenge types (no incremental progress)
 - **Progress Screen Analytics**:
   - Weekly trend comparison (this week vs last week)
   - Weakest challenge insights with improvement tips

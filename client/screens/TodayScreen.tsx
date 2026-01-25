@@ -16,133 +16,38 @@ import { ThemedText } from "@/components/ThemedText";
 import { EmptyState } from "@/components/EmptyState";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius, Shadows } from "@/constants/theme";
+import { Spacing, BorderRadius } from "@/constants/theme";
 import { AppDataContext } from "@/context/AppDataContext";
 import { LanguageContext } from "@/context/LanguageContext";
-import { getChallengeProgressValue } from "@/lib/storage";
-import { Challenge, DailyLog } from "@/types/challenge";
+import { Challenge } from "@/types/challenge";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 interface ChallengeItemProps {
   challenge: Challenge;
   isCompleted: boolean;
-  currentValue: number;
   onToggle: () => void;
-  onQuickAdd: (amount: number) => void;
   theme: any;
-  t: any;
 }
 
-function ChallengeItem({ challenge, isCompleted, currentValue, onToggle, onQuickAdd, theme, t }: ChallengeItemProps) {
+function ChallengeItem({ challenge, isCompleted, onToggle, theme }: ChallengeItemProps) {
   const scale = useSharedValue(1);
-  const hasProgress = challenge.type === "water" || challenge.type === "reading" || challenge.type === "workout";
-  const progressPercent = hasProgress && challenge.targetValue 
-    ? Math.min(100, (currentValue / challenge.targetValue) * 100) 
-    : isCompleted ? 100 : 0;
 
   const containerStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
   }));
 
   const handlePress = () => {
-    if (!hasProgress) {
-      if (!isCompleted) {
-        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-        scale.value = withSequence(
-          withSpring(1.02, { damping: 10, stiffness: 200 }),
-          withSpring(1, { damping: 15, stiffness: 200 })
-        );
-      } else {
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-      }
-      onToggle();
+    if (!isCompleted) {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      scale.value = withSequence(
+        withSpring(1.02, { damping: 10, stiffness: 200 }),
+        withSpring(1, { damping: 15, stiffness: 200 })
+      );
+    } else {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     }
-  };
-
-  const handleQuickAdd = (amount: number) => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    scale.value = withSequence(
-      withSpring(1.02, { damping: 10, stiffness: 200 }),
-      withSpring(1, { damping: 15, stiffness: 200 })
-    );
-    onQuickAdd(amount);
-  };
-
-  const getQuickAddButtons = () => {
-    switch (challenge.type) {
-      case "water":
-        return (
-          <View style={styles.quickActions}>
-            <Pressable 
-              style={[styles.quickButton, { backgroundColor: theme.primary + "20" }]}
-              onPress={() => handleQuickAdd(250)}
-            >
-              <ThemedText type="small" style={{ color: theme.primary, fontWeight: "600" }}>
-                +250ml
-              </ThemedText>
-            </Pressable>
-            <Pressable 
-              style={[styles.quickButton, { backgroundColor: theme.primary + "20" }]}
-              onPress={() => handleQuickAdd(500)}
-            >
-              <ThemedText type="small" style={{ color: theme.primary, fontWeight: "600" }}>
-                +500ml
-              </ThemedText>
-            </Pressable>
-          </View>
-        );
-      case "reading":
-        return (
-          <View style={styles.quickActions}>
-            <Pressable 
-              style={[styles.quickButton, { backgroundColor: theme.primary + "20" }]}
-              onPress={() => handleQuickAdd(1)}
-            >
-              <ThemedText type="small" style={{ color: theme.primary, fontWeight: "600" }}>
-                +1
-              </ThemedText>
-            </Pressable>
-            <Pressable 
-              style={[styles.quickButton, { backgroundColor: theme.primary + "20" }]}
-              onPress={() => handleQuickAdd(5)}
-            >
-              <ThemedText type="small" style={{ color: theme.primary, fontWeight: "600" }}>
-                +5
-              </ThemedText>
-            </Pressable>
-          </View>
-        );
-      case "workout":
-        return (
-          <View style={styles.quickActions}>
-            <Pressable 
-              style={[styles.quickButton, { backgroundColor: theme.primary + "20" }]}
-              onPress={() => handleQuickAdd(15)}
-            >
-              <ThemedText type="small" style={{ color: theme.primary, fontWeight: "600" }}>
-                +15dk
-              </ThemedText>
-            </Pressable>
-            <Pressable 
-              style={[styles.quickButton, { backgroundColor: theme.primary + "20" }]}
-              onPress={() => handleQuickAdd(45)}
-            >
-              <ThemedText type="small" style={{ color: theme.primary, fontWeight: "600" }}>
-                +45dk
-              </ThemedText>
-            </Pressable>
-          </View>
-        );
-      default:
-        return null;
-    }
-  };
-
-  const getProgressText = () => {
-    if (!hasProgress || !challenge.targetValue) return null;
-    const unit = challenge.unit || "";
-    return `${currentValue}/${challenge.targetValue} ${unit}`;
+    onToggle();
   };
 
   return (
@@ -157,7 +62,6 @@ function ChallengeItem({ challenge, isCompleted, currentValue, onToggle, onQuick
         },
         containerStyle,
       ]}
-      disabled={hasProgress}
     >
       <View style={styles.challengeHeader}>
         <View style={[
@@ -181,31 +85,11 @@ function ChallengeItem({ challenge, isCompleted, currentValue, onToggle, onQuick
           >
             {challenge.name}
           </ThemedText>
-          {hasProgress ? (
-            <View style={styles.progressRow}>
-              <View style={[styles.progressBar, { backgroundColor: theme.cardBorder }]}>
-                <View 
-                  style={[
-                    styles.progressFill, 
-                    { 
-                      backgroundColor: isCompleted ? theme.success : theme.primary,
-                      width: `${progressPercent}%` 
-                    }
-                  ]} 
-                />
-              </View>
-              <ThemedText type="small" style={{ color: theme.textSecondary }}>
-                {getProgressText()}
-              </ThemedText>
-            </View>
-          ) : (
-            <ThemedText type="small" style={{ color: theme.textSecondary }}>
-              {challenge.description}
-            </ThemedText>
-          )}
+          <ThemedText type="small" style={{ color: theme.textSecondary }}>
+            {challenge.description}
+          </ThemedText>
         </View>
       </View>
-      {hasProgress && !isCompleted ? getQuickAddButtons() : null}
     </AnimatedPressable>
   );
 }
@@ -215,7 +99,7 @@ export default function TodayScreen() {
   const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
   const { theme } = useTheme();
-  const { data, loading, toggleChallengeCompletion, updateChallengeProgress } = useContext(AppDataContext);
+  const { data, loading, toggleChallengeCompletion } = useContext(AppDataContext);
   const { t, language } = useContext(LanguageContext);
   const [selectedDate, setSelectedDate] = useState(
     new Date().toISOString().split("T")[0]
@@ -262,12 +146,6 @@ export default function TodayScreen() {
     await toggleChallengeCompletion(selectedDate, challengeId);
   };
 
-  const handleQuickAdd = async (challenge: Challenge, amount: number) => {
-    const currentValue = getChallengeProgressValue(dailyLog, challenge.id);
-    const newValue = currentValue + amount;
-    await updateChallengeProgress(selectedDate, challenge.id, newValue, challenge.targetValue || 100);
-  };
-
   const handleFinishDay = async () => {
     if (!data) return;
     
@@ -279,11 +157,7 @@ export default function TodayScreen() {
 
     for (const challenge of data.challenges) {
       if (!completedChallenges.includes(challenge.id)) {
-        if (challenge.type === "checkbox") {
-          await toggleChallengeCompletion(selectedDate, challenge.id);
-        } else if (challenge.targetValue) {
-          await updateChallengeProgress(selectedDate, challenge.id, challenge.targetValue, challenge.targetValue);
-        }
+        await toggleChallengeCompletion(selectedDate, challenge.id);
       }
     }
     setShowFinishConfirm(false);
@@ -363,11 +237,8 @@ export default function TodayScreen() {
               key={challenge.id}
               challenge={challenge}
               isCompleted={completedChallenges.includes(challenge.id)}
-              currentValue={getChallengeProgressValue(dailyLog, challenge.id)}
               onToggle={() => handleToggle(challenge.id)}
-              onQuickAdd={(amount) => handleQuickAdd(challenge, amount)}
               theme={theme}
-              t={t}
             />
           ))}
         </View>
@@ -488,31 +359,6 @@ const styles = StyleSheet.create({
   },
   challengeTitle: {
     fontWeight: "500",
-  },
-  progressRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: Spacing.sm,
-  },
-  progressBar: {
-    flex: 1,
-    height: 6,
-    borderRadius: 3,
-    overflow: "hidden",
-  },
-  progressFill: {
-    height: "100%",
-    borderRadius: 3,
-  },
-  quickActions: {
-    flexDirection: "row",
-    gap: Spacing.sm,
-    marginLeft: 44,
-  },
-  quickButton: {
-    paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.sm,
-    borderRadius: BorderRadius.sm,
   },
   successBanner: {
     position: "absolute",
