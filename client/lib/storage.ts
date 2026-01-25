@@ -113,6 +113,62 @@ export const resetAllData = async (): Promise<void> => {
   await AsyncStorage.removeItem(STORAGE_KEY);
 };
 
+export const resetChallenge = async (challengeId: string): Promise<void> => {
+  const data = await loadData();
+  const challenge = data.challenges.find((c) => c.id === challengeId);
+  if (challenge) {
+    challenge.startDate = new Date().toISOString().split("T")[0];
+    data.dailyLogs = data.dailyLogs.map((log) => ({
+      ...log,
+      completedChallenges: log.completedChallenges.filter((cid) => cid !== challengeId),
+    }));
+    await saveData(data);
+  }
+};
+
+export const getChallengeCompletedDays = (dailyLogs: DailyLog[], challengeId: string, startDate: string): number => {
+  const start = new Date(startDate);
+  start.setHours(0, 0, 0, 0);
+  
+  return dailyLogs.filter((log) => {
+    const logDate = new Date(log.date);
+    logDate.setHours(0, 0, 0, 0);
+    return logDate >= start && log.completedChallenges.includes(challengeId);
+  }).length;
+};
+
+export const getChallengeDaysRemaining = (startDate: string): number => {
+  const start = new Date(startDate);
+  start.setHours(0, 0, 0, 0);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const diffTime = today.getTime() - start.getTime();
+  const daysPassed = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+  return Math.max(0, 75 - daysPassed);
+};
+
+export const getChallengeCurrentDay = (startDate: string): number => {
+  const start = new Date(startDate);
+  start.setHours(0, 0, 0, 0);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const diffTime = today.getTime() - start.getTime();
+  const daysPassed = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+  return Math.min(75, Math.max(1, daysPassed + 1));
+};
+
+export const isDateInChallengeRange = (date: string, startDate: string): boolean => {
+  const checkDate = new Date(date);
+  checkDate.setHours(0, 0, 0, 0);
+  const start = new Date(startDate);
+  start.setHours(0, 0, 0, 0);
+  const end = new Date(startDate);
+  end.setDate(end.getDate() + 74);
+  end.setHours(0, 0, 0, 0);
+  
+  return checkDate >= start && checkDate <= end;
+};
+
 export const getCompletedDaysCount = (dailyLogs: DailyLog[], challenges: Challenge[]): number => {
   return dailyLogs.filter((log) => log.completedChallenges.length === challenges.length).length;
 };

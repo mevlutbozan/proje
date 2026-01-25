@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import DashboardScreen from "@/screens/DashboardScreen";
 import { HeaderTitle } from "@/components/HeaderTitle";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type DashboardStackParamList = {
@@ -21,6 +22,7 @@ export default function DashboardStackNavigator() {
         component={DashboardScreen}
         options={{
           headerTitle: () => <HeaderTitle title="75 Soft" />,
+          headerRight: () => <LanguageSwitcher />,
         }}
       />
     </Stack.Navigator>

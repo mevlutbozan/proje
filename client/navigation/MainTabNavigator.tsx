@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
@@ -9,6 +9,7 @@ import TodayStackNavigator from "@/navigation/TodayStackNavigator";
 import ProgressStackNavigator from "@/navigation/ProgressStackNavigator";
 import ProfileStackNavigator from "@/navigation/ProfileStackNavigator";
 import { useTheme } from "@/hooks/useTheme";
+import { LanguageContext } from "@/context/LanguageContext";
 
 export type MainTabParamList = {
   DashboardTab: undefined;
@@ -21,6 +22,7 @@ const Tab = createBottomTabNavigator<MainTabParamList>();
 
 export default function MainTabNavigator() {
   const { theme, isDark } = useTheme();
+  const { t } = useContext(LanguageContext);
 
   return (
     <Tab.Navigator
@@ -52,7 +54,7 @@ export default function MainTabNavigator() {
         name="DashboardTab"
         component={DashboardStackNavigator}
         options={{
-          title: "Dashboard",
+          title: t.tabs.dashboard,
           tabBarIcon: ({ color, size }) => (
             <Feather name="home" size={size} color={color} />
           ),
@@ -62,7 +64,7 @@ export default function MainTabNavigator() {
         name="TodayTab"
         component={TodayStackNavigator}
         options={{
-          title: "Today",
+          title: t.tabs.today,
           tabBarIcon: ({ color, size }) => (
             <Feather name="check-square" size={size} color={color} />
           ),
@@ -72,7 +74,7 @@ export default function MainTabNavigator() {
         name="ProgressTab"
         component={ProgressStackNavigator}
         options={{
-          title: "Progress",
+          title: t.tabs.progress,
           tabBarIcon: ({ color, size }) => (
             <Feather name="bar-chart-2" size={size} color={color} />
           ),
@@ -82,7 +84,7 @@ export default function MainTabNavigator() {
         name="ProfileTab"
         component={ProfileStackNavigator}
         options={{
-          title: "Profile",
+          title: t.tabs.profile,
           tabBarIcon: ({ color, size }) => (
             <Feather name="user" size={size} color={color} />
           ),
