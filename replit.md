@@ -10,6 +10,9 @@ A 75-day wellness tracker mobile application built with React Native and Expo. T
   - Language switcher in header (globe icon on Dashboard)
   - Languages displayed with native names (e.g., "Türkçe", "日本語", "العربية")
   - Language preference persisted with AsyncStorage
+  - Translated motivational quotes: 10 quotes per language that change with language selection
+  - Translated default challenges: workout, water, reading, diet, alcohol challenges with localized names
+  - `useLanguage` hook exported from LanguageContext for easy access to translations
 - **Per-challenge 75-day timelines**: Each challenge now has its own independent start date and 75-day period
   - New utility functions: `getChallengeCompletedDays`, `getChallengeDaysRemaining`, `getChallengeCurrentDay`, `isDateInChallengeRange`
 - **Challenge reset functionality**: Users can reset individual challenge counters from the edit screen
