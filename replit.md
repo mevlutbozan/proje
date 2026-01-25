@@ -6,6 +6,14 @@ A 75-day wellness tracker mobile application built with React Native and Expo. T
 
 ## Recent Changes (January 2026)
 
+- **Dark/Light Theme Toggle**: Full theme switching support
+  - Theme toggle button in left header (sun/moon icon)
+  - Theme persists in AsyncStorage under `@75soft_theme` key
+  - Uses `ThemeContext` for global theme state
+- **Profile Photo Upload**: Camera badge on avatar for photo selection
+  - Uses `expo-image-picker` for media library access
+  - Permission handling with user-friendly alerts
+  - Photo URI stored in profile data
 - **75 Soft Preset Button**: One-tap to add all 5 default challenges (workout, water, reading, diet, no alcohol)
   - Displayed on empty state Dashboard for quick start
 - **Streak Badges System**: Visual badges showing current streaks for each challenge
@@ -26,7 +34,8 @@ A 75-day wellness tracker mobile application built with React Native and Expo. T
   - Weakest challenge insights with improvement tips
   - Interactive calendar with day detail modal
 - **Multi-language support**: Full i18n with 50 languages
-  - Language switcher in header (globe icon)
+  - Language switcher in header (globe icon - right position)
+  - Transparent overlay modal for language selection
   - Translated quotes, challenges, and UI elements
   - `useLanguage` hook for easy access
 - **Per-challenge 75-day timelines**: Independent start date per challenge
