@@ -1,6 +1,7 @@
 import React, { useState, useContext } from "react";
 import { View, Modal, FlatList, Pressable, StyleSheet } from "react-native";
 import { Feather } from "@expo/vector-icons";
+import { HeaderButton } from "@react-navigation/elements";
 import * as Haptics from "expo-haptics";
 
 import { ThemedText } from "@/components/ThemedText";
@@ -54,12 +55,11 @@ export function LanguageSwitcher() {
 
   return (
     <>
-      <Pressable onPress={handleOpenModal} style={styles.button}>
-        <Feather name="globe" size={22} color={theme.primary} />
-        <ThemedText type="small" style={{ color: theme.primary, marginLeft: 4 }}>
-          {currentLanguage?.code.toUpperCase()}
-        </ThemedText>
-      </Pressable>
+      <HeaderButton onPress={handleOpenModal}>
+        <View style={styles.button}>
+          <Feather name="globe" size={24} color={theme.primary} />
+        </View>
+      </HeaderButton>
 
       <Modal
         visible={modalVisible}
@@ -71,7 +71,7 @@ export function LanguageSwitcher() {
           <View style={[styles.modalHeader, { borderBottomColor: theme.cardBorder }]}>
             <ThemedText type="h3">{t.profile.selectLanguage}</ThemedText>
             <Pressable onPress={() => setModalVisible(false)}>
-              <Feather name="x" size={24} color={theme.textPrimary} />
+              <Feather name="x" size={24} color={theme.text} />
             </Pressable>
           </View>
           <FlatList
@@ -89,10 +89,7 @@ export function LanguageSwitcher() {
 
 const styles = StyleSheet.create({
   button: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: Spacing.xs,
+    padding: Spacing.xs,
   },
   modalContainer: {
     flex: 1,
