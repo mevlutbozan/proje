@@ -12,6 +12,7 @@ import { LoadingScreen } from "@/components/LoadingScreen";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { AppDataContext } from "@/context/AppDataContext";
+import { LanguageContext } from "@/context/LanguageContext";
 import {
   getCompletedDaysCount,
   getCurrentStreak,
@@ -24,6 +25,7 @@ export default function ProgressScreen() {
   const tabBarHeight = useBottomTabBarHeight();
   const { theme } = useTheme();
   const { data, loading } = useContext(AppDataContext);
+  const { t } = useContext(LanguageContext);
 
   if (loading || !data) {
     return <LoadingScreen />;
@@ -36,8 +38,8 @@ export default function ProgressScreen() {
       <View style={[styles.emptyContainer, { backgroundColor: theme.backgroundRoot }]}>
         <EmptyState
           image={require("../../assets/images/empty-progress.png")}
-          title="Track Your Progress"
-          description="Start adding challenges to see your 75-day journey unfold"
+          title={t.progress.yourProgress}
+          description={t.dashboard.addFirstChallenge}
         />
       </View>
     );
@@ -66,13 +68,13 @@ export default function ProgressScreen() {
       <View style={styles.statsRow}>
         <StatCard
           icon="zap"
-          label="Current Streak"
+          label={t.progress.currentStreak}
           value={currentStreak}
           color={theme.primary}
         />
         <StatCard
           icon="award"
-          label="Longest Streak"
+          label={t.progress.longestStreak}
           value={longestStreak}
           color={theme.accent}
         />
@@ -81,13 +83,13 @@ export default function ProgressScreen() {
       <View style={styles.statsRow}>
         <StatCard
           icon="check-circle"
-          label="Days Complete"
+          label={t.progress.daysComplete}
           value={completedDays}
           color={theme.success}
         />
         <StatCard
           icon="percent"
-          label="Completion Rate"
+          label={t.progress.completionRate}
           value={`${completionRate}%`}
           color={theme.primary}
         />
@@ -95,7 +97,7 @@ export default function ProgressScreen() {
 
       <View style={styles.section}>
         <ThemedText type="h4" style={styles.sectionTitle}>
-          75-Day Calendar
+          {t.progress.calendarView}
         </ThemedText>
         <View
           style={[
@@ -116,7 +118,7 @@ export default function ProgressScreen() {
 
       <View style={styles.section}>
         <ThemedText type="h4" style={styles.sectionTitle}>
-          Per-Challenge Progress
+          {t.progress.challengeProgress}
         </ThemedText>
         <View style={styles.challengeBreakdown}>
           {challenges.map((challenge) => {

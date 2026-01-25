@@ -12,7 +12,9 @@ import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { AppDataContext } from "@/context/AppDataContext";
+import { LanguageContext } from "@/context/LanguageContext";
 import { RootStackParamList } from "@/navigation/RootStackNavigator";
+import { resetChallenge } from "@/lib/storage";
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList, "ChallengeEditor">;
 type RouteProps = RouteProp<RootStackParamList, "ChallengeEditor">;
@@ -22,8 +24,9 @@ export default function ChallengeEditorScreen() {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute<RouteProps>();
-  const { data, addChallenge, updateChallenge, deleteChallenge } =
+  const { data, addChallenge, updateChallenge, deleteChallenge, refreshData } =
     useContext(AppDataContext);
+  const { t } = useContext(LanguageContext);
 
   const challengeId = route.params?.challengeId;
   const existingChallenge = challengeId
@@ -68,12 +71,12 @@ export default function ChallengeEditorScreen() {
     if (!isEditing || !challengeId) return;
 
     Alert.alert(
-      "Delete Challenge",
-      "Are you sure you want to delete this challenge? All progress for this challenge will be lost.",
+      t.challenge.delete,
+      t.challenge.deleteConfirm,
       [
-        { text: "Cancel", style: "cancel" },
+        { text: t.challenge.cancel, style: "cancel" },
         {
-          text: "Delete",
+          text: t.challenge.delete,
           style: "destructive",
           onPress: async () => {
             Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
@@ -85,12 +88,34 @@ export default function ChallengeEditorScreen() {
     );
   };
 
+  const handleReset = () => {
+    if (!isEditing || !challengeId) return;
+
+    Alert.alert(
+      t.challenge.reset,
+      t.challenge.resetConfirm,
+      [
+        { text: t.challenge.cancel, style: "cancel" },
+        {
+          text: t.challenge.reset,
+          style: "destructive",
+          onPress: async () => {
+            Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+            await resetChallenge(challengeId);
+            await refreshData();
+            setStartDate(new Date().toISOString().split("T")[0]);
+          },
+        },
+      ]
+    );
+  };
+
   useLayoutEffect(() => {
     navigation.setOptions({
-      headerTitle: isEditing ? "Edit Challenge" : "New Challenge",
+      headerTitle: isEditing ? t.challenge.editChallenge : t.challenge.newChallenge,
       headerLeft: () => (
         <HeaderButton onPress={() => navigation.goBack()}>
-          <ThemedText style={{ color: theme.primary }}>Cancel</ThemedText>
+          <ThemedText style={{ color: theme.primary }}>{t.challenge.cancel}</ThemedText>
         </HeaderButton>
       ),
       headerRight: () => (
@@ -101,12 +126,12 @@ export default function ChallengeEditorScreen() {
               fontWeight: "600",
             }}
           >
-            Save
+            {t.challenge.save}
           </ThemedText>
         </HeaderButton>
       ),
     });
-  }, [navigation, isEditing, canSave, name, description, reward, startDate]);
+  }, [navigation, isEditing, canSave, name, description, reward, startDate, t]);
 
   return (
     <KeyboardAwareScrollViewCompat
@@ -119,7 +144,7 @@ export default function ChallengeEditorScreen() {
     >
       <View style={styles.formGroup}>
         <ThemedText type="body" style={[styles.label, { color: theme.textSecondary }]}>
-          Challenge Name *
+          {t.challenge.challengeName} *
         </ThemedText>
         <TextInput
           value={name}
@@ -139,7 +164,7 @@ export default function ChallengeEditorScreen() {
 
       <View style={styles.formGroup}>
         <ThemedText type="body" style={[styles.label, { color: theme.textSecondary }]}>
-          Description
+          {t.challenge.description}
         </ThemedText>
         <TextInput
           value={description}
@@ -161,7 +186,7 @@ export default function ChallengeEditorScreen() {
 
       <View style={styles.formGroup}>
         <ThemedText type="body" style={[styles.label, { color: theme.textSecondary }]}>
-          Reward (Optional)
+          {t.challenge.reward}
         </ThemedText>
         <View style={styles.rewardInputRow}>
           <Feather
@@ -189,7 +214,7 @@ export default function ChallengeEditorScreen() {
 
       <View style={styles.formGroup}>
         <ThemedText type="body" style={[styles.label, { color: theme.textSecondary }]}>
-          Start Date
+          {t.challenge.startDate}
         </ThemedText>
         <View
           style={[
@@ -203,13 +228,25 @@ export default function ChallengeEditorScreen() {
           <Feather name="calendar" size={20} color={theme.primary} />
           <ThemedText type="body">{startDate}</ThemedText>
         </View>
-        <ThemedText type="small" style={{ color: theme.textSecondary, marginTop: Spacing.xs }}>
-          End date will be 75 days from start
-        </ThemedText>
       </View>
 
       {isEditing ? (
         <View style={styles.deleteSection}>
+          <Pressable
+            onPress={handleReset}
+            style={[
+              styles.resetButton,
+              {
+                backgroundColor: theme.backgroundDefault,
+                borderColor: theme.accent,
+              },
+            ]}
+          >
+            <Feather name="refresh-cw" size={20} color={theme.accent} />
+            <ThemedText type="body" style={{ color: theme.accent }}>
+              {t.challenge.reset}
+            </ThemedText>
+          </Pressable>
           <Pressable
             onPress={handleDelete}
             style={[
@@ -222,7 +259,7 @@ export default function ChallengeEditorScreen() {
           >
             <Feather name="trash-2" size={20} color="#FF6B6B" />
             <ThemedText type="body" style={{ color: "#FF6B6B" }}>
-              Delete Challenge
+              {t.challenge.delete}
             </ThemedText>
           </Pressable>
         </View>
@@ -287,6 +324,16 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.xl,
     borderTopWidth: 1,
     borderTopColor: "rgba(0,0,0,0.05)",
+    gap: Spacing.md,
+  },
+  resetButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: Spacing.sm,
+    padding: Spacing.lg,
+    borderRadius: BorderRadius.md,
+    borderWidth: 1,
   },
   deleteButton: {
     flexDirection: "row",

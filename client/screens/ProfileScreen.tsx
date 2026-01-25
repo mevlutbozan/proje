@@ -15,6 +15,7 @@ import { LoadingScreen } from "@/components/LoadingScreen";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { AppDataContext } from "@/context/AppDataContext";
+import { LanguageContext } from "@/context/LanguageContext";
 import { RootStackParamList } from "@/navigation/RootStackNavigator";
 import { getCompletedDaysCount } from "@/lib/storage";
 
@@ -73,6 +74,7 @@ export default function ProfileScreen() {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp>();
   const { data, loading, updateProfile, resetAllData } = useContext(AppDataContext);
+  const { t } = useContext(LanguageContext);
   const [isEditing, setIsEditing] = useState(false);
   const [displayName, setDisplayName] = useState("");
 
@@ -89,12 +91,12 @@ export default function ProfileScreen() {
   const completedDays = getCompletedDaysCount(data.dailyLogs, data.challenges);
 
   const milestones = [
-    { day: 7, title: "First Week" },
-    { day: 14, title: "Two Weeks Strong" },
-    { day: 30, title: "One Month" },
-    { day: 45, title: "Halfway There" },
-    { day: 60, title: "Almost Done" },
-    { day: 75, title: "Challenge Complete!" },
+    { day: 7, title: t.milestones.firstWeek },
+    { day: 14, title: t.milestones.twoWeeks },
+    { day: 30, title: t.milestones.oneMonth },
+    { day: 45, title: t.milestones.halfway },
+    { day: 60, title: t.milestones.twoMonths },
+    { day: 75, title: t.milestones.complete },
   ];
 
   const handleSaveName = async () => {
@@ -107,12 +109,12 @@ export default function ProfileScreen() {
 
   const handleResetData = () => {
     Alert.alert(
-      "Reset All Data",
-      "This will delete all your challenges and progress. This action cannot be undone.",
+      t.profile.resetProgress,
+      t.challenge.resetConfirm,
       [
-        { text: "Cancel", style: "cancel" },
+        { text: t.profile.cancel, style: "cancel" },
         {
-          text: "Reset",
+          text: t.challenge.reset,
           style: "destructive",
           onPress: async () => {
             await resetAllData();
@@ -166,13 +168,13 @@ export default function ProfileScreen() {
           </Pressable>
         )}
         <ThemedText type="small" style={{ color: theme.textSecondary }}>
-          {completedDays} days completed
+          {completedDays} {t.common.days} {t.common.completed.toLowerCase()}
         </ThemedText>
       </View>
 
       <View style={styles.section}>
         <ThemedText type="h4" style={styles.sectionTitle}>
-          Milestones
+          {t.profile.milestones}
         </ThemedText>
         <View style={styles.milestonesList}>
           {milestones.map((milestone) => (
@@ -188,17 +190,14 @@ export default function ProfileScreen() {
 
       <View style={styles.section}>
         <ThemedText type="h4" style={styles.sectionTitle}>
-          Manage Challenges
+          {t.profile.settings}
         </ThemedText>
         <Button onPress={() => navigation.navigate("ChallengeEditor", {})}>
-          Add New Challenge
+          {t.profile.addNewChallenge}
         </Button>
       </View>
 
       <View style={styles.section}>
-        <ThemedText type="h4" style={styles.sectionTitle}>
-          Data
-        </ThemedText>
         <Pressable
           onPress={handleResetData}
           style={[
@@ -211,7 +210,7 @@ export default function ProfileScreen() {
         >
           <Feather name="trash-2" size={20} color="#FF6B6B" />
           <ThemedText type="body" style={{ color: "#FF6B6B" }}>
-            Reset All Data
+            {t.profile.resetProgress}
           </ThemedText>
         </Pressable>
       </View>

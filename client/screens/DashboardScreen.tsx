@@ -18,7 +18,8 @@ import { LoadingScreen } from "@/components/LoadingScreen";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, Shadows } from "@/constants/theme";
 import { AppDataContext } from "@/context/AppDataContext";
-import { getCompletedDaysCount, getDaysRemaining } from "@/lib/storage";
+import { LanguageContext } from "@/context/LanguageContext";
+import { getCompletedDaysCount, getDaysRemaining, getChallengeCompletedDays as getChallengeDaysCount } from "@/lib/storage";
 import { RootStackParamList } from "@/navigation/RootStackNavigator";
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
@@ -30,6 +31,7 @@ export default function DashboardScreen() {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp>();
   const { data, loading } = useContext(AppDataContext);
+  const { t } = useContext(LanguageContext);
 
   const handleAddChallenge = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -57,8 +59,8 @@ export default function DashboardScreen() {
   const startDate = challenges.length > 0 ? challenges[0].startDate : new Date().toISOString().split("T")[0];
   const daysRemaining = getDaysRemaining(startDate);
 
-  const getChallengeCompletedDays = (challengeId: string): number => {
-    return dailyLogs.filter((log) => log.completedChallenges.includes(challengeId)).length;
+  const getChallengeCompletedDays = (challengeId: string, startDate: string): number => {
+    return getChallengeDaysCount(dailyLogs, challengeId, startDate);
   };
 
   if (hasNoChallenges) {
@@ -66,9 +68,9 @@ export default function DashboardScreen() {
       <View style={[styles.emptyContainer, { backgroundColor: theme.backgroundRoot }]}>
         <EmptyState
           image={require("../../assets/images/empty-dashboard.png")}
-          title="Start Your Journey"
-          description="Add your first challenge to begin your 75-day transformation"
-          actionLabel="Add Challenge"
+          title={t.dashboard.startYourJourney}
+          description={t.dashboard.addFirstChallenge}
+          actionLabel={t.dashboard.addChallenge}
           onAction={() => navigation.navigate("ChallengeEditor", {})}
         />
       </View>
@@ -106,7 +108,7 @@ export default function DashboardScreen() {
               {daysRemaining}
             </ThemedText>
             <ThemedText type="small" style={{ color: theme.textSecondary }}>
-              Days Remaining
+              {t.dashboard.daysRemaining}
             </ThemedText>
           </View>
           <View style={[styles.divider, { backgroundColor: theme.cardBorder }]} />
@@ -115,7 +117,7 @@ export default function DashboardScreen() {
               {completedDays}
             </ThemedText>
             <ThemedText type="small" style={{ color: theme.textSecondary }}>
-              Days Complete
+              {t.dashboard.daysComplete}
             </ThemedText>
           </View>
         </View>
@@ -125,14 +127,14 @@ export default function DashboardScreen() {
 
       <View style={styles.section}>
         <View style={styles.sectionHeader}>
-          <ThemedText type="h4">Your Challenges</ThemedText>
+          <ThemedText type="h4">{t.dashboard.yourChallenges}</ThemedText>
           <Pressable
             onPress={handleAddChallenge}
             style={[styles.addButton, { backgroundColor: theme.primary + "15" }]}
           >
             <Feather name="plus" size={18} color={theme.primary} />
             <ThemedText type="small" style={{ color: theme.primary, fontWeight: "600" }}>
-              Add
+              {t.dashboard.add}
             </ThemedText>
           </Pressable>
         </View>
@@ -141,7 +143,7 @@ export default function DashboardScreen() {
             <ChallengeCard
               key={challenge.id}
               challenge={challenge}
-              completedDays={getChallengeCompletedDays(challenge.id)}
+              completedDays={getChallengeCompletedDays(challenge.id, challenge.startDate)}
               onPress={() =>
                 navigation.navigate("ChallengeEditor", { challengeId: challenge.id })
               }

@@ -19,6 +19,7 @@ import { LoadingScreen } from "@/components/LoadingScreen";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, Shadows } from "@/constants/theme";
 import { AppDataContext } from "@/context/AppDataContext";
+import { LanguageContext } from "@/context/LanguageContext";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -28,6 +29,7 @@ export default function TodayScreen() {
   const tabBarHeight = useBottomTabBarHeight();
   const { theme } = useTheme();
   const { data, loading, toggleChallengeCompletion } = useContext(AppDataContext);
+  const { t, language } = useContext(LanguageContext);
   const [selectedDate, setSelectedDate] = useState(
     new Date().toISOString().split("T")[0]
   );
@@ -35,7 +37,14 @@ export default function TodayScreen() {
 
   const formatDate = (dateStr: string): string => {
     const date = new Date(dateStr);
-    return date.toLocaleDateString("en-US", {
+    const localeMap: Record<string, string> = {
+      en: "en-US", tr: "tr-TR", es: "es-ES", fr: "fr-FR", de: "de-DE",
+      it: "it-IT", pt: "pt-BR", ru: "ru-RU", zh: "zh-CN", ja: "ja-JP",
+      ko: "ko-KR", ar: "ar-SA", hi: "hi-IN", bn: "bn-BD", id: "id-ID",
+      nl: "nl-NL", pl: "pl-PL", uk: "uk-UA", th: "th-TH", vi: "vi-VN",
+    };
+    const locale = localeMap[language] || "en-US";
+    return date.toLocaleDateString(locale, {
       weekday: "long",
       month: "long",
       day: "numeric",
@@ -97,8 +106,8 @@ export default function TodayScreen() {
       <View style={[styles.emptyContainer, { backgroundColor: theme.backgroundRoot }]}>
         <EmptyState
           image={require("../../assets/images/empty-today.png")}
-          title="No Challenges Yet"
-          description="Add some challenges to start tracking your daily progress"
+          title={t.dashboard.startYourJourney}
+          description={t.dashboard.addFirstChallenge}
         />
       </View>
     );
@@ -129,7 +138,7 @@ export default function TodayScreen() {
             {isToday ? (
               <View style={[styles.todayBadge, { backgroundColor: theme.primary }]}>
                 <ThemedText type="small" style={{ color: "#FFFFFF" }}>
-                  Today
+                  {t.tabs.today}
                 </ThemedText>
               </View>
             ) : null}
@@ -145,7 +154,7 @@ export default function TodayScreen() {
 
         <View style={styles.progressInfo}>
           <ThemedText type="body" style={{ color: theme.textSecondary }}>
-            {completedChallenges.length} of {challenges.length} completed
+            {completedChallenges.length} {t.common.of} {challenges.length} {t.today.completed}
           </ThemedText>
         </View>
 
@@ -176,7 +185,7 @@ export default function TodayScreen() {
         >
           <Feather name="check-circle" size={20} color="#FFFFFF" />
           <ThemedText type="body" style={{ color: "#FFFFFF", fontWeight: "600" }}>
-            Complete All
+            {t.today.completeAll}
           </ThemedText>
         </AnimatedPressable>
       ) : null}
@@ -193,7 +202,7 @@ export default function TodayScreen() {
         >
           <Feather name="award" size={20} color="#FFFFFF" />
           <ThemedText type="body" style={{ color: "#FFFFFF", fontWeight: "600" }}>
-            Day Complete!
+            {t.today.greatJob}
           </ThemedText>
         </View>
       ) : null}
