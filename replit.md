@@ -6,28 +6,39 @@ A 75-day wellness tracker mobile application built with React Native and Expo. T
 
 ## Recent Changes (January 2026)
 
-- **Multi-language support**: Added full internationalization (i18n) with 50 languages
-  - Language switcher in header (globe icon on Dashboard)
-  - Languages displayed with native names (e.g., "Türkçe", "日本語", "العربية")
-  - Language preference persisted with AsyncStorage
-  - Translated motivational quotes: 10 quotes per language that change with language selection
-  - Translated default challenges: workout, water, reading, diet, alcohol challenges with localized names
-  - `useLanguage` hook exported from LanguageContext for easy access to translations
-- **Per-challenge 75-day timelines**: Each challenge now has its own independent start date and 75-day period
-  - New utility functions: `getChallengeCompletedDays`, `getChallengeDaysRemaining`, `getChallengeCurrentDay`, `isDateInChallengeRange`
-- **Challenge reset functionality**: Users can reset individual challenge counters from the edit screen
-  - Resets start date to today and clears all progress for that challenge
-- **Date navigation in Today screen**: Users can browse previous/future dates with arrow buttons
-  - Locale-aware date formatting based on selected language
-- Implemented full 75 Soft Challenge tracker with 4-tab navigation
-- Added custom challenge creation, editing, and deletion
-- Built progress ring with animated SVG
-- Created 75-day calendar grid for progress visualization
-- Added streak tracking and completion statistics
-- Implemented daily habit checkboxes with haptic feedback
-- Added motivational quote rotation
-- Created milestone badges system
-- Floating action button for quick challenge creation
+- **75 Soft Preset Button**: One-tap to add all 5 default challenges (workout, water, reading, diet, no alcohol)
+  - Displayed on empty state Dashboard for quick start
+- **Streak Badges System**: Visual badges showing current streaks for each challenge
+  - Displayed on Dashboard with zap icon and streak count
+  - Badges calculated using `getChallengeStreakBadges` function
+- **Personalized Motivational Quotes**: QuoteCard adapts based on user progress
+  - Award icon + success color when all tasks completed
+  - Zap icon when streak >= 7 days
+  - Star icon when completed days >= 30
+  - Trending-up icon for partial daily completion
+  - Heart icon for default state
+- **Partial Completion Tracking**: Quick-add buttons for quantifiable challenges
+  - Water: +250ml, +500ml buttons (target: 3000ml)
+  - Reading: +1 page, +5 pages buttons (target: 10 pages)
+  - Workout: +15min, +45min buttons (target: 45 minutes)
+  - Auto-marks complete when target reached
+- **Today Screen Redesign**: Individual task confirmation with checkboxes
+  - Date navigation with previous/next arrows
+  - Locale-aware date formatting
+  - Progress bars showing current vs target values
+- **Progress Screen Analytics**:
+  - Weekly trend comparison (this week vs last week)
+  - Weakest challenge insights with improvement tips
+  - Interactive calendar with day detail modal
+- **Multi-language support**: Full i18n with 50 languages
+  - Language switcher in header (globe icon)
+  - Translated quotes, challenges, and UI elements
+  - `useLanguage` hook for easy access
+- **Per-challenge 75-day timelines**: Independent start date per challenge
+- **Challenge reset**: Reset individual challenge progress from edit screen
+- Full 4-tab navigation: Dashboard, Today, Progress, Profile
+- Progress ring with animated SVG visualization
+- Haptic feedback on interactions
 
 ## User Preferences
 
