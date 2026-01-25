@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect, useCallback, ReactNode } from "react";
+import React, { createContext, useState, useEffect, useCallback, useContext, ReactNode } from "react";
 import { LanguageCode, Translations, getTranslation, loadLanguage, saveLanguage, languages, Language } from "@/lib/i18n";
 
 interface LanguageContextType {
@@ -46,4 +46,8 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
       {children}
     </LanguageContext.Provider>
   );
+}
+
+export function useLanguage() {
+  return useContext(LanguageContext);
 }

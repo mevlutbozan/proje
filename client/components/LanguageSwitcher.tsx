@@ -59,6 +59,7 @@ export function LanguageSwitcher() {
         style={styles.button}
         activeOpacity={0.7}
         hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }}
+        testID="button-language-switcher"
       >
         <Feather name="globe" size={24} color={theme.primary} />
       </TouchableOpacity>
