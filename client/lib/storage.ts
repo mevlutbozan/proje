@@ -75,6 +75,7 @@ export const deleteChallenge = async (id: string): Promise<void> => {
   data.dailyLogs = data.dailyLogs.map((log) => ({
     ...log,
     completedChallenges: log.completedChallenges.filter((cid) => cid !== id),
+    progress: log.progress?.filter((p) => p.challengeId !== id),
   }));
   await saveData(data);
 };
@@ -121,6 +122,7 @@ export const resetChallenge = async (challengeId: string): Promise<void> => {
     data.dailyLogs = data.dailyLogs.map((log) => ({
       ...log,
       completedChallenges: log.completedChallenges.filter((cid) => cid !== challengeId),
+      progress: log.progress?.filter((p) => p.challengeId !== challengeId),
     }));
     await saveData(data);
   }
@@ -185,8 +187,12 @@ export const getCurrentStreak = (dailyLogs: DailyLog[], challenges: Challenge[])
   let streak = 0;
   const today = new Date();
   today.setHours(0, 0, 0, 0);
+  const todayStr = today.toISOString().split("T")[0];
+  
+  const todayComplete = sortedLogs.some((l) => l.date === todayStr);
+  const startOffset = todayComplete ? 0 : 1;
 
-  for (let i = 0; i < 75; i++) {
+  for (let i = startOffset; i < 75 + startOffset; i++) {
     const checkDate = new Date(today);
     checkDate.setDate(checkDate.getDate() - i);
     const dateStr = checkDate.toISOString().split("T")[0];
@@ -194,7 +200,7 @@ export const getCurrentStreak = (dailyLogs: DailyLog[], challenges: Challenge[])
     const log = sortedLogs.find((l) => l.date === dateStr);
     if (log) {
       streak++;
-    } else if (i > 0) {
+    } else {
       break;
     }
   }
@@ -342,8 +348,12 @@ export const getChallengeStreak = (dailyLogs: DailyLog[], challengeId: string): 
   let streak = 0;
   const today = new Date();
   today.setHours(0, 0, 0, 0);
+  const todayStr = today.toISOString().split("T")[0];
+  
+  const todayComplete = sortedLogs.some((l) => l.date === todayStr);
+  const startOffset = todayComplete ? 0 : 1;
 
-  for (let i = 0; i < 75; i++) {
+  for (let i = startOffset; i < 75 + startOffset; i++) {
     const checkDate = new Date(today);
     checkDate.setDate(checkDate.getDate() - i);
     const dateStr = checkDate.toISOString().split("T")[0];
@@ -351,7 +361,7 @@ export const getChallengeStreak = (dailyLogs: DailyLog[], challengeId: string): 
     const log = sortedLogs.find((l) => l.date === dateStr);
     if (log) {
       streak++;
-    } else if (i > 0) {
+    } else {
       break;
     }
   }

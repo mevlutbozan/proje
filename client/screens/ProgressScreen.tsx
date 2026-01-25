@@ -85,11 +85,18 @@ export default function ProgressScreen() {
   const completedDays = getCompletedDaysCount(dailyLogs, challenges);
   const currentStreak = getCurrentStreak(dailyLogs, challenges);
   const longestStreak = getLongestStreak(dailyLogs, challenges);
-  const completionRate =
-    dailyLogs.length > 0
-      ? Math.round((completedDays / dailyLogs.length) * 100)
-      : 0;
+  
   const startDate = challenges[0].startDate;
+  const start = new Date(startDate);
+  start.setHours(0, 0, 0, 0);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const daysSinceStart = Math.max(1, Math.floor((today.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1);
+  const totalDays = Math.min(daysSinceStart, 75);
+  
+  const completionRate = totalDays > 0
+    ? Math.round((completedDays / totalDays) * 100)
+    : 0;
 
   const getTrendIcon = () => {
     if (!weeklyStats) return "minus";

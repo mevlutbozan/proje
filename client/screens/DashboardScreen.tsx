@@ -21,7 +21,6 @@ import { AppDataContext } from "@/context/AppDataContext";
 import { LanguageContext } from "@/context/LanguageContext";
 import { getCompletedDaysCount, getDaysRemaining, getChallengeCompletedDays as getChallengeDaysCount, getChallengeStreakBadges } from "@/lib/storage";
 import { RootStackParamList } from "@/navigation/RootStackNavigator";
-import { DEFAULT_CHALLENGES } from "@/types/challenge";
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
@@ -43,25 +42,51 @@ export default function DashboardScreen() {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     const today = new Date().toISOString().split("T")[0];
     
-    const challengeConfigs = [
-      { ...t.defaultChallenges.workout, type: "workout" as const, targetValue: 45, unit: "dk" },
-      { ...t.defaultChallenges.water, type: "water" as const, targetValue: 3000, unit: "ml" },
-      { ...t.defaultChallenges.reading, type: "reading" as const, targetValue: 10, unit: "sayfa" },
-      { ...t.defaultChallenges.diet, type: "checkbox" as const },
-      { ...t.defaultChallenges.alcohol, type: "checkbox" as const },
-    ];
-
-    for (const config of challengeConfigs) {
-      await addChallenge({
-        name: config.name,
-        description: config.description,
-        reward: config.reward,
-        startDate: today,
-        type: config.type,
-        targetValue: config.targetValue,
-        unit: config.unit,
-      });
-    }
+    await addChallenge({
+      name: t.defaultChallenges.workout.name,
+      description: t.defaultChallenges.workout.description,
+      reward: t.defaultChallenges.workout.reward,
+      startDate: today,
+      type: "workout",
+      targetValue: 45,
+      unit: "min",
+    });
+    
+    await addChallenge({
+      name: t.defaultChallenges.water.name,
+      description: t.defaultChallenges.water.description,
+      reward: t.defaultChallenges.water.reward,
+      startDate: today,
+      type: "water",
+      targetValue: 3000,
+      unit: "ml",
+    });
+    
+    await addChallenge({
+      name: t.defaultChallenges.reading.name,
+      description: t.defaultChallenges.reading.description,
+      reward: t.defaultChallenges.reading.reward,
+      startDate: today,
+      type: "reading",
+      targetValue: 10,
+      unit: "pages",
+    });
+    
+    await addChallenge({
+      name: t.defaultChallenges.diet.name,
+      description: t.defaultChallenges.diet.description,
+      reward: t.defaultChallenges.diet.reward,
+      startDate: today,
+      type: "checkbox",
+    });
+    
+    await addChallenge({
+      name: t.defaultChallenges.alcohol.name,
+      description: t.defaultChallenges.alcohol.description,
+      reward: t.defaultChallenges.alcohol.reward,
+      startDate: today,
+      type: "checkbox",
+    });
   };
 
   const streakBadges = useMemo(() => {
