@@ -1,7 +1,6 @@
 import React, { useState, useContext } from "react";
-import { View, Modal, FlatList, Pressable, StyleSheet } from "react-native";
+import { View, Modal, FlatList, Pressable, StyleSheet, TouchableOpacity } from "react-native";
 import { Feather } from "@expo/vector-icons";
-import { HeaderButton } from "@react-navigation/elements";
 import * as Haptics from "expo-haptics";
 
 import { ThemedText } from "@/components/ThemedText";
@@ -55,11 +54,14 @@ export function LanguageSwitcher() {
 
   return (
     <>
-      <HeaderButton onPress={handleOpenModal}>
-        <View style={styles.button}>
-          <Feather name="globe" size={24} color={theme.primary} />
-        </View>
-      </HeaderButton>
+      <TouchableOpacity
+        onPress={handleOpenModal}
+        style={styles.button}
+        activeOpacity={0.7}
+        hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }}
+      >
+        <Feather name="globe" size={24} color={theme.primary} />
+      </TouchableOpacity>
 
       <Modal
         visible={modalVisible}
@@ -89,7 +91,8 @@ export function LanguageSwitcher() {
 
 const styles = StyleSheet.create({
   button: {
-    padding: Spacing.xs,
+    padding: Spacing.sm,
+    marginRight: Spacing.sm,
   },
   modalContainer: {
     flex: 1,
