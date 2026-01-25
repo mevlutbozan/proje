@@ -24,7 +24,7 @@ export default function ChallengeEditorScreen() {
   const { theme } = useTheme();
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute<RouteProps>();
-  const { data, addChallenge, updateChallenge, deleteChallenge, refreshData } =
+  const { data, addChallenge, updateChallenge, deleteChallenge, reload } =
     useContext(AppDataContext);
   const { t } = useContext(LanguageContext);
 
@@ -102,7 +102,7 @@ export default function ChallengeEditorScreen() {
           onPress: async () => {
             Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
             await resetChallenge(challengeId);
-            await refreshData();
+            await reload();
             setStartDate(new Date().toISOString().split("T")[0]);
           },
         },
@@ -149,7 +149,7 @@ export default function ChallengeEditorScreen() {
         <TextInput
           value={name}
           onChangeText={setName}
-          placeholder="e.g., 45-minute workout"
+          placeholder={t.challenge.namePlaceholder}
           placeholderTextColor={theme.textSecondary}
           style={[
             styles.input,
@@ -169,7 +169,7 @@ export default function ChallengeEditorScreen() {
         <TextInput
           value={description}
           onChangeText={setDescription}
-          placeholder="What does this challenge involve?"
+          placeholder={t.challenge.descriptionPlaceholder}
           placeholderTextColor={theme.textSecondary}
           multiline
           numberOfLines={3}
@@ -198,7 +198,7 @@ export default function ChallengeEditorScreen() {
           <TextInput
             value={reward}
             onChangeText={setReward}
-            placeholder="What will you treat yourself to?"
+            placeholder={t.challenge.rewardPlaceholder}
             placeholderTextColor={theme.textSecondary}
             style={[
               styles.rewardInput,

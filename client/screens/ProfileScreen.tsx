@@ -25,9 +25,10 @@ interface MilestoneProps {
   day: number;
   title: string;
   isUnlocked: boolean;
+  dayLabel: string;
 }
 
-function MilestoneBadge({ day, title, isUnlocked }: MilestoneProps) {
+function MilestoneBadge({ day, title, isUnlocked, dayLabel }: MilestoneProps) {
   const { theme } = useTheme();
 
   return (
@@ -49,7 +50,7 @@ function MilestoneBadge({ day, title, isUnlocked }: MilestoneProps) {
           type="body"
           style={{ fontWeight: "600", opacity: isUnlocked ? 1 : 0.5 }}
         >
-          Day {day}
+          {dayLabel} {day}
         </ThemedText>
         <ThemedText
           type="small"
@@ -153,7 +154,7 @@ export default function ProfileScreen() {
                   borderColor: theme.primary,
                 },
               ]}
-              placeholder="Your name"
+              placeholder={t.profile.yourName}
               placeholderTextColor={theme.textSecondary}
               autoFocus
             />
@@ -183,6 +184,7 @@ export default function ProfileScreen() {
               day={milestone.day}
               title={milestone.title}
               isUnlocked={completedDays >= milestone.day}
+              dayLabel={t.common.day}
             />
           ))}
         </View>
