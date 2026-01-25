@@ -4,10 +4,13 @@ import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius, MOTIVATIONAL_QUOTES } from "@/constants/theme";
+import { useLanguage } from "@/context/LanguageContext";
+import { Spacing, BorderRadius } from "@/constants/theme";
 
 export function QuoteCard() {
   const { theme } = useTheme();
+  const { t } = useLanguage();
+  const quotes = t.quotes;
 
   const quote = useMemo(() => {
     const today = new Date();
@@ -15,8 +18,8 @@ export function QuoteCard() {
       (today.getTime() - new Date(today.getFullYear(), 0, 0).getTime()) /
         (1000 * 60 * 60 * 24)
     );
-    return MOTIVATIONAL_QUOTES[dayOfYear % MOTIVATIONAL_QUOTES.length];
-  }, []);
+    return quotes[dayOfYear % quotes.length];
+  }, [quotes]);
 
   return (
     <View
