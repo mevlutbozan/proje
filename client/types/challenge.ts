@@ -1,4 +1,4 @@
-export type ChallengeType = "checkbox" | "water" | "reading" | "workout" | "custom";
+export type ChallengeType = "checkbox" | "water" | "reading" | "workout" | "diet" | "alcohol" | "custom";
 
 export interface Challenge {
   id: string;
@@ -64,12 +64,12 @@ export const DEFAULT_CHALLENGES: Omit<Challenge, "id" | "startDate" | "createdAt
     name: "Follow a diet",
     description: "Stick to your chosen healthy eating plan",
     reward: "Favorite restaurant dinner",
-    type: "checkbox",
+    type: "diet",
   },
   {
     name: "No alcohol",
     description: "Avoid alcoholic beverages (1 day off per week allowed)",
     reward: "Weekend getaway",
-    type: "checkbox",
+    type: "alcohol",
   },
 ];

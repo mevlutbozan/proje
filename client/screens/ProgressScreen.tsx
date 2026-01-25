@@ -65,12 +65,21 @@ export default function ProgressScreen() {
   }, [data]);
 
   const getTranslatedName = (challenge: Challenge): string => {
-    if (challenge.type === "workout") return t.defaultChallenges.workout.name;
-    if (challenge.type === "water") return t.defaultChallenges.water.name;
-    if (challenge.type === "reading") return t.defaultChallenges.reading.name;
+    const typeMap: Record<string, keyof typeof t.defaultChallenges> = {
+      workout: "workout",
+      water: "water",
+      reading: "reading",
+      diet: "diet",
+      alcohol: "alcohol",
+    };
+
+    if (typeMap[challenge.type]) {
+      return t.defaultChallenges[typeMap[challenge.type]].name;
+    }
+
     if (challenge.type === "checkbox") {
-      const dietKeywords = ["diet", "diyet", "eating", "food", "yemek", "follow"];
-      const alcoholKeywords = ["alcohol", "alkol", "no alcohol"];
+      const dietKeywords = ["diet", "diyet", "eating", "food", "yemek", "follow", "healthy"];
+      const alcoholKeywords = ["alcohol", "alkol", "no alcohol", "drink"];
       const nameLower = challenge.name.toLowerCase();
       if (dietKeywords.some((kw) => nameLower.includes(kw))) return t.defaultChallenges.diet.name;
       if (alcoholKeywords.some((kw) => nameLower.includes(kw))) return t.defaultChallenges.alcohol.name;

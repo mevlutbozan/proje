@@ -145,27 +145,25 @@ export default function TodayScreen() {
   }, [data, completedChallenges]);
 
   const getTranslatedChallenge = (challenge: Challenge) => {
-    if (challenge.type === "workout") {
+    const typeMap: Record<string, keyof typeof t.defaultChallenges> = {
+      workout: "workout",
+      water: "water",
+      reading: "reading",
+      diet: "diet",
+      alcohol: "alcohol",
+    };
+
+    if (typeMap[challenge.type]) {
+      const key = typeMap[challenge.type];
       return {
-        name: t.defaultChallenges.workout.name,
-        description: t.defaultChallenges.workout.description,
+        name: t.defaultChallenges[key].name,
+        description: t.defaultChallenges[key].description,
       };
     }
-    if (challenge.type === "water") {
-      return {
-        name: t.defaultChallenges.water.name,
-        description: t.defaultChallenges.water.description,
-      };
-    }
-    if (challenge.type === "reading") {
-      return {
-        name: t.defaultChallenges.reading.name,
-        description: t.defaultChallenges.reading.description,
-      };
-    }
+
     if (challenge.type === "checkbox") {
-      const dietKeywords = ["diet", "diyet", "eating", "food", "yemek", "follow"];
-      const alcoholKeywords = ["alcohol", "alkol", "no alcohol"];
+      const dietKeywords = ["diet", "diyet", "eating", "food", "yemek", "follow", "healthy"];
+      const alcoholKeywords = ["alcohol", "alkol", "no alcohol", "drink"];
       const nameLower = challenge.name.toLowerCase();
       
       if (dietKeywords.some((kw) => nameLower.includes(kw))) {

@@ -35,33 +35,26 @@ export function ChallengeCard({
   const progress = completedDays / totalDays;
 
   const translatedChallenge = useMemo(() => {
-    if (challenge.type === "workout") {
+    const typeMap: Record<string, keyof typeof t.defaultChallenges> = {
+      workout: "workout",
+      water: "water",
+      reading: "reading",
+      diet: "diet",
+      alcohol: "alcohol",
+    };
+
+    if (typeMap[challenge.type]) {
+      const key = typeMap[challenge.type];
       return {
-        name: t.defaultChallenges.workout.name,
-        description: t.defaultChallenges.workout.description,
-        reward: t.defaultChallenges.workout.reward,
-      };
-    }
-    
-    if (challenge.type === "water") {
-      return {
-        name: t.defaultChallenges.water.name,
-        description: t.defaultChallenges.water.description,
-        reward: t.defaultChallenges.water.reward,
-      };
-    }
-    
-    if (challenge.type === "reading") {
-      return {
-        name: t.defaultChallenges.reading.name,
-        description: t.defaultChallenges.reading.description,
-        reward: t.defaultChallenges.reading.reward,
+        name: t.defaultChallenges[key].name,
+        description: t.defaultChallenges[key].description,
+        reward: t.defaultChallenges[key].reward,
       };
     }
 
     if (challenge.type === "checkbox") {
-      const dietKeywords = ["diet", "diyet", "eating", "food", "yemek", "follow"];
-      const alcoholKeywords = ["alcohol", "alkol", "no alcohol"];
+      const dietKeywords = ["diet", "diyet", "eating", "food", "yemek", "follow", "healthy"];
+      const alcoholKeywords = ["alcohol", "alkol", "no alcohol", "drink"];
       
       const nameLower = challenge.name.toLowerCase();
       

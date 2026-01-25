@@ -25,11 +25,38 @@ const getDefaultData = (): AppData => {
   };
 };
 
+const migrateData = (data: AppData): AppData => {
+  let needsSave = false;
+  
+  data.challenges = data.challenges.map((challenge) => {
+    if (challenge.type === "checkbox") {
+      const nameLower = challenge.name.toLowerCase();
+      const dietKeywords = ["diet", "diyet", "eating", "food", "yemek", "follow", "healthy"];
+      const alcoholKeywords = ["alcohol", "alkol", "no alcohol", "drink"];
+      
+      if (dietKeywords.some((kw) => nameLower.includes(kw))) {
+        needsSave = true;
+        return { ...challenge, type: "diet" as const };
+      }
+      if (alcoholKeywords.some((kw) => nameLower.includes(kw))) {
+        needsSave = true;
+        return { ...challenge, type: "alcohol" as const };
+      }
+    }
+    return challenge;
+  });
+
+  return data;
+};
+
 export const loadData = async (): Promise<AppData> => {
   try {
     const json = await AsyncStorage.getItem(STORAGE_KEY);
     if (json) {
-      return JSON.parse(json);
+      const data = JSON.parse(json) as AppData;
+      const migratedData = migrateData(data);
+      await saveData(migratedData);
+      return migratedData;
     }
     const defaultData = getDefaultData();
     await saveData(defaultData);
