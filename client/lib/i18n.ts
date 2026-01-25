@@ -216,11 +216,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Primera Semana", twoWeeks: "Dos Semanas", oneMonth: "Un Mes", halfway: "A Mitad de Camino", twoMonths: "Dos Meses", complete: "Desafío Completado" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 minutos de ejercicio", description: "Completa 45 minutos de ejercicio cada día", reward: "Ropa deportiva nueva" },
+      water: { name: "Beber 3L de agua", description: "Mantente hidratado con al menos 3 litros de agua", reward: "Día de spa" },
+      reading: { name: "Leer 10 páginas", description: "Lee al menos 10 páginas de un libro de no ficción", reward: "Libro nuevo" },
+      diet: { name: "Seguir una dieta", description: "Sigue tu plan de alimentación saludable elegido", reward: "Cena en tu restaurante favorito" },
+      alcohol: { name: "Sin alcohol", description: "Evita las bebidas alcohólicas (1 día libre por semana permitido)", reward: "Escapada de fin de semana" }
     }
   },
   fr: {
@@ -235,11 +235,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Première Semaine", twoWeeks: "Deux Semaines", oneMonth: "Un Mois", halfway: "À Mi-Chemin", twoMonths: "Deux Mois", complete: "Défi Terminé" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 minutes d'exercice", description: "Effectue 45 minutes d'exercice chaque jour", reward: "Nouvel équipement sportif" },
+      water: { name: "Boire 3L d'eau", description: "Reste hydraté avec au moins 3 litres d'eau", reward: "Journée spa" },
+      reading: { name: "Lire 10 pages", description: "Lis au moins 10 pages d'un livre de non-fiction", reward: "Nouveau livre" },
+      diet: { name: "Suivre un régime", description: "Respecte ton plan alimentaire sain choisi", reward: "Dîner dans ton restaurant préféré" },
+      alcohol: { name: "Pas d'alcool", description: "Évite les boissons alcoolisées (1 jour de repos par semaine autorisé)", reward: "Week-end évasion" }
     }
   },
   de: {
@@ -254,11 +254,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Erste Woche", twoWeeks: "Zwei Wochen", oneMonth: "Ein Monat", halfway: "Halbzeit", twoMonths: "Zwei Monate", complete: "Herausforderung Abgeschlossen" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 Minuten Training", description: "Absolviere jeden Tag ein 45-minütiges Training", reward: "Neue Sportausrüstung" },
+      water: { name: "3L Wasser trinken", description: "Bleibe mit mindestens 3 Litern Wasser hydriert", reward: "Spa-Tag" },
+      reading: { name: "10 Seiten lesen", description: "Lies mindestens 10 Seiten eines Sachbuchs", reward: "Neues Buch" },
+      diet: { name: "Diät einhalten", description: "Halte dich an deinen gewählten gesunden Ernährungsplan", reward: "Abendessen im Lieblingsrestaurant" },
+      alcohol: { name: "Kein Alkohol", description: "Vermeide alkoholische Getränke (1 freier Tag pro Woche erlaubt)", reward: "Wochenendausflug" }
     }
   },
   it: {
@@ -273,11 +273,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Prima Settimana", twoWeeks: "Due Settimane", oneMonth: "Un Mese", halfway: "A Metà Strada", twoMonths: "Due Mesi", complete: "Sfida Completata" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 minuti di allenamento", description: "Completa 45 minuti di allenamento ogni giorno", reward: "Nuovo abbigliamento sportivo" },
+      water: { name: "Bere 3L di acqua", description: "Resta idratato con almeno 3 litri di acqua", reward: "Giornata spa" },
+      reading: { name: "Leggere 10 pagine", description: "Leggi almeno 10 pagine di un libro di saggistica", reward: "Nuovo libro" },
+      diet: { name: "Seguire una dieta", description: "Attieniti al tuo piano alimentare sano scelto", reward: "Cena nel ristorante preferito" },
+      alcohol: { name: "Niente alcol", description: "Evita le bevande alcoliche (1 giorno libero a settimana consentito)", reward: "Weekend fuori porta" }
     }
   },
   pt: {
@@ -292,11 +292,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Primeira Semana", twoWeeks: "Duas Semanas", oneMonth: "Um Mês", halfway: "Metade do Caminho", twoMonths: "Dois Meses", complete: "Desafio Concluído" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 minutos de exercício", description: "Complete 45 minutos de exercício todos os dias", reward: "Nova roupa de treino" },
+      water: { name: "Beber 3L de água", description: "Mantenha-se hidratado com pelo menos 3 litros de água", reward: "Dia de spa" },
+      reading: { name: "Ler 10 páginas", description: "Leia pelo menos 10 páginas de um livro de não-ficção", reward: "Livro novo" },
+      diet: { name: "Seguir uma dieta", description: "Siga o seu plano de alimentação saudável escolhido", reward: "Jantar no restaurante favorito" },
+      alcohol: { name: "Sem álcool", description: "Evite bebidas alcoólicas (1 dia de folga por semana permitido)", reward: "Escapadinha de fim de semana" }
     }
   },
   ru: {
@@ -311,11 +311,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Первая Неделя", twoWeeks: "Две Недели", oneMonth: "Один Месяц", halfway: "Половина Пути", twoMonths: "Два Месяца", complete: "Испытание Завершено" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45-минутная тренировка", description: "Выполняйте 45-минутную тренировку каждый день", reward: "Новая спортивная одежда" },
+      water: { name: "Пить 3 литра воды", description: "Поддерживайте водный баланс, выпивая минимум 3 литра воды", reward: "Спа-день" },
+      reading: { name: "Читать 10 страниц", description: "Читайте минимум 10 страниц научно-популярной книги", reward: "Новая книга" },
+      diet: { name: "Соблюдать диету", description: "Придерживайтесь выбранного плана здорового питания", reward: "Ужин в любимом ресторане" },
+      alcohol: { name: "Без алкоголя", description: "Избегайте алкогольных напитков (1 выходной день в неделю разрешён)", reward: "Поездка на выходные" }
     }
   },
   zh: {
@@ -330,11 +330,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "第一周", twoWeeks: "两周", oneMonth: "一个月", halfway: "过半", twoMonths: "两个月", complete: "挑战完成" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45分钟锻炼", description: "每天完成45分钟的锻炼", reward: "新运动装备" },
+      water: { name: "喝3升水", description: "每天至少喝3升水保持水分", reward: "水疗日" },
+      reading: { name: "阅读10页", description: "每天至少阅读10页非虚构类书籍", reward: "新书" },
+      diet: { name: "遵循饮食计划", description: "坚持你选择的健康饮食计划", reward: "最爱餐厅晚餐" },
+      alcohol: { name: "不喝酒", description: "避免饮酒（每周允许1天休息）", reward: "周末度假" }
     }
   },
   ja: {
@@ -349,11 +349,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "1週間", twoWeeks: "2週間", oneMonth: "1ヶ月", halfway: "折り返し", twoMonths: "2ヶ月", complete: "チャレンジ完了" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45分間のワークアウト", description: "毎日45分間のワークアウトを完了する", reward: "新しいトレーニングウェア" },
+      water: { name: "3リットルの水を飲む", description: "毎日少なくとも3リットルの水で水分補給する", reward: "スパデー" },
+      reading: { name: "10ページ読む", description: "毎日ノンフィクションの本を少なくとも10ページ読む", reward: "新しい本" },
+      diet: { name: "食事制限を守る", description: "選んだ健康的な食事プランを続ける", reward: "お気に入りのレストランでディナー" },
+      alcohol: { name: "禁酒", description: "アルコール飲料を避ける（週1日の休みは可）", reward: "週末旅行" }
     }
   },
   ko: {
@@ -368,11 +368,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "첫 주", twoWeeks: "2주", oneMonth: "1개월", halfway: "절반", twoMonths: "2개월", complete: "챌린지 완료" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45분 운동", description: "매일 45분 운동을 완료하세요", reward: "새 운동복" },
+      water: { name: "물 3리터 마시기", description: "하루 최소 3리터의 물로 수분을 유지하세요", reward: "스파 데이" },
+      reading: { name: "10페이지 읽기", description: "매일 비소설 책을 최소 10페이지 읽으세요", reward: "새 책" },
+      diet: { name: "식단 지키기", description: "선택한 건강한 식단을 유지하세요", reward: "좋아하는 레스토랑에서 저녁 식사" },
+      alcohol: { name: "금주", description: "술을 피하세요 (주 1일 휴식 허용)", reward: "주말 여행" }
     }
   },
   ar: {
@@ -387,11 +387,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "الأسبوع الأول", twoWeeks: "أسبوعان", oneMonth: "شهر واحد", halfway: "نصف الطريق", twoMonths: "شهران", complete: "التحدي مكتمل" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "تمرين 45 دقيقة", description: "أكمل تمريناً لمدة 45 دقيقة كل يوم", reward: "ملابس رياضية جديدة" },
+      water: { name: "شرب 3 لتر ماء", description: "حافظ على ترطيبك بشرب 3 لترات ماء على الأقل", reward: "يوم سبا" },
+      reading: { name: "قراءة 10 صفحات", description: "اقرأ 10 صفحات على الأقل من كتاب غير خيالي", reward: "كتاب جديد" },
+      diet: { name: "اتباع نظام غذائي", description: "التزم بخطة الأكل الصحي التي اخترتها", reward: "عشاء في مطعمك المفضل" },
+      alcohol: { name: "بدون كحول", description: "تجنب المشروبات الكحولية (يوم إجازة واحد أسبوعياً مسموح)", reward: "رحلة نهاية الأسبوع" }
     }
   },
   hi: {
@@ -406,11 +406,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "पहला सप्ताह", twoWeeks: "दो सप्ताह", oneMonth: "एक महीना", halfway: "आधा रास्ता", twoMonths: "दो महीने", complete: "चुनौती पूर्ण" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 मिनट व्यायाम", description: "हर दिन 45 मिनट का व्यायाम पूरा करें", reward: "नए व्यायाम कपड़े" },
+      water: { name: "3 लीटर पानी पिएं", description: "कम से कम 3 लीटर पानी पीकर हाइड्रेटेड रहें", reward: "स्पा दिन" },
+      reading: { name: "10 पन्ने पढ़ें", description: "गैर-काल्पनिक किताब के कम से कम 10 पन्ने पढ़ें", reward: "नई किताब" },
+      diet: { name: "डाइट का पालन करें", description: "अपनी चुनी हुई स्वस्थ खाने की योजना पर टिके रहें", reward: "पसंदीदा रेस्तरां में डिनर" },
+      alcohol: { name: "शराब नहीं", description: "शराब से बचें (सप्ताह में 1 दिन छूट है)", reward: "वीकेंड ट्रिप" }
     }
   },
   bn: {
@@ -425,11 +425,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "প্রথম সপ্তাহ", twoWeeks: "দুই সপ্তাহ", oneMonth: "এক মাস", halfway: "অর্ধেক পথ", twoMonths: "দুই মাস", complete: "চ্যালেঞ্জ সম্পন্ন" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "৪৫ মিনিট ব্যায়াম", description: "প্রতিদিন ৪৫ মিনিট ব্যায়াম সম্পন্ন করুন", reward: "নতুন ব্যায়ামের পোশাক" },
+      water: { name: "৩ লিটার পানি পান", description: "কমপক্ষে ৩ লিটার পানি পান করে হাইড্রেটেড থাকুন", reward: "স্পা দিন" },
+      reading: { name: "১০ পৃষ্ঠা পড়ুন", description: "একটি নন-ফিকশন বইয়ের কমপক্ষে ১০ পৃষ্ঠা পড়ুন", reward: "নতুন বই" },
+      diet: { name: "ডায়েট মেনে চলুন", description: "আপনার নির্বাচিত স্বাস্থ্যকর খাদ্য পরিকল্পনা অনুসরণ করুন", reward: "প্রিয় রেস্তোরাঁয় ডিনার" },
+      alcohol: { name: "মদ্যপান নয়", description: "মদ্যপান এড়িয়ে চলুন (সপ্তাহে ১ দিন ছুটি অনুমোদিত)", reward: "সাপ্তাহিক ছুটির ভ্রমণ" }
     }
   },
   pa: {
@@ -444,11 +444,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "ਪਹਿਲਾ ਹਫ਼ਤਾ", twoWeeks: "ਦੋ ਹਫ਼ਤੇ", oneMonth: "ਇੱਕ ਮਹੀਨਾ", halfway: "ਅੱਧਾ ਰਸਤਾ", twoMonths: "ਦੋ ਮਹੀਨੇ", complete: "ਚੁਣੌਤੀ ਪੂਰੀ" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 ਮਿੰਟ ਕਸਰਤ", description: "ਹਰ ਰੋਜ਼ 45 ਮਿੰਟ ਕਸਰਤ ਪੂਰੀ ਕਰੋ", reward: "ਨਵੇਂ ਕਸਰਤ ਕੱਪੜੇ" },
+      water: { name: "3 ਲੀਟਰ ਪਾਣੀ ਪੀਓ", description: "ਘੱਟੋ-ਘੱਟ 3 ਲੀਟਰ ਪਾਣੀ ਪੀ ਕੇ ਹਾਈਡ੍ਰੇਟਿਡ ਰਹੋ", reward: "ਸਪਾ ਦਿਨ" },
+      reading: { name: "10 ਪੰਨੇ ਪੜ੍ਹੋ", description: "ਗੈਰ-ਕਲਪਿਤ ਕਿਤਾਬ ਦੇ ਘੱਟੋ-ਘੱਟ 10 ਪੰਨੇ ਪੜ੍ਹੋ", reward: "ਨਵੀਂ ਕਿਤਾਬ" },
+      diet: { name: "ਖੁਰਾਕ ਦੀ ਪਾਲਣਾ ਕਰੋ", description: "ਆਪਣੀ ਚੁਣੀ ਹੋਈ ਸਿਹਤਮੰਦ ਖੁਰਾਕ ਯੋਜਨਾ 'ਤੇ ਕਾਇਮ ਰਹੋ", reward: "ਮਨਪਸੰਦ ਰੈਸਟੋਰੈਂਟ ਵਿੱਚ ਡਿਨਰ" },
+      alcohol: { name: "ਸ਼ਰਾਬ ਨਹੀਂ", description: "ਸ਼ਰਾਬ ਤੋਂ ਬਚੋ (ਹਫ਼ਤੇ ਵਿੱਚ 1 ਦਿਨ ਛੁੱਟੀ ਮਿਲੀ ਹੈ)", reward: "ਹਫ਼ਤੇ ਦੇ ਅੰਤ ਦੀ ਯਾਤਰਾ" }
     }
   },
   id: {
@@ -463,11 +463,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Minggu Pertama", twoWeeks: "Dua Minggu", oneMonth: "Satu Bulan", halfway: "Setengah Jalan", twoMonths: "Dua Bulan", complete: "Tantangan Selesai" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "Olahraga 45 menit", description: "Selesaikan olahraga 45 menit setiap hari", reward: "Pakaian olahraga baru" },
+      water: { name: "Minum 3L air", description: "Tetap terhidrasi dengan minum minimal 3 liter air", reward: "Hari spa" },
+      reading: { name: "Baca 10 halaman", description: "Baca minimal 10 halaman buku non-fiksi", reward: "Buku baru" },
+      diet: { name: "Ikuti diet", description: "Patuhi rencana makan sehat yang kamu pilih", reward: "Makan malam di restoran favorit" },
+      alcohol: { name: "Tanpa alkohol", description: "Hindari minuman beralkohol (1 hari libur per minggu diperbolehkan)", reward: "Liburan akhir pekan" }
     }
   },
   ms: {
@@ -482,11 +482,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Minggu Pertama", twoWeeks: "Dua Minggu", oneMonth: "Satu Bulan", halfway: "Separuh Jalan", twoMonths: "Dua Bulan", complete: "Cabaran Selesai" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "Senaman 45 minit", description: "Lengkapkan senaman 45 minit setiap hari", reward: "Pakaian sukan baharu" },
+      water: { name: "Minum 3L air", description: "Kekal terhidrat dengan minum sekurang-kurangnya 3 liter air", reward: "Hari spa" },
+      reading: { name: "Baca 10 muka surat", description: "Baca sekurang-kurangnya 10 muka surat buku bukan fiksyen", reward: "Buku baharu" },
+      diet: { name: "Ikut diet", description: "Patuhi rancangan pemakanan sihat pilihan anda", reward: "Makan malam di restoran kegemaran" },
+      alcohol: { name: "Tiada alkohol", description: "Elak minuman beralkohol (1 hari cuti seminggu dibenarkan)", reward: "Percutian hujung minggu" }
     }
   },
   th: {
@@ -501,11 +501,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "สัปดาห์แรก", twoWeeks: "สองสัปดาห์", oneMonth: "หนึ่งเดือน", halfway: "ครึ่งทาง", twoMonths: "สองเดือน", complete: "ความท้าทายสำเร็จ" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "ออกกำลังกาย 45 นาที", description: "ออกกำลังกาย 45 นาทีทุกวัน", reward: "ชุดออกกำลังกายใหม่" },
+      water: { name: "ดื่มน้ำ 3 ลิตร", description: "ดื่มน้ำอย่างน้อย 3 ลิตรเพื่อความชุ่มชื้น", reward: "วันสปา" },
+      reading: { name: "อ่าน 10 หน้า", description: "อ่านหนังสือสารคดีอย่างน้อย 10 หน้า", reward: "หนังสือเล่มใหม่" },
+      diet: { name: "ทำตามอาหาร", description: "ยึดมั่นในแผนการกินอาหารที่ดีต่อสุขภาพที่คุณเลือก", reward: "มื้อเย็นที่ร้านอาหารโปรด" },
+      alcohol: { name: "งดแอลกอฮอล์", description: "หลีกเลี่ยงเครื่องดื่มแอลกอฮอล์ (หยุดได้ 1 วันต่อสัปดาห์)", reward: "ทริปสุดสัปดาห์" }
     }
   },
   vi: {
@@ -520,11 +520,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Tuần đầu tiên", twoWeeks: "Hai tuần", oneMonth: "Một tháng", halfway: "Nửa đường", twoMonths: "Hai tháng", complete: "Thử thách hoàn thành" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "Tập luyện 45 phút", description: "Hoàn thành bài tập 45 phút mỗi ngày", reward: "Đồ tập mới" },
+      water: { name: "Uống 3 lít nước", description: "Duy trì độ ẩm với ít nhất 3 lít nước", reward: "Ngày spa" },
+      reading: { name: "Đọc 10 trang", description: "Đọc ít nhất 10 trang sách phi hư cấu", reward: "Sách mới" },
+      diet: { name: "Theo chế độ ăn", description: "Tuân thủ kế hoạch ăn uống lành mạnh bạn chọn", reward: "Bữa tối tại nhà hàng yêu thích" },
+      alcohol: { name: "Không rượu bia", description: "Tránh đồ uống có cồn (được nghỉ 1 ngày mỗi tuần)", reward: "Chuyến đi cuối tuần" }
     }
   },
   nl: {
@@ -539,11 +539,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Eerste Week", twoWeeks: "Twee Weken", oneMonth: "Een Maand", halfway: "Halverwege", twoMonths: "Twee Maanden", complete: "Uitdaging Voltooid" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 minuten workout", description: "Voltooi elke dag een workout van 45 minuten", reward: "Nieuwe sportkleding" },
+      water: { name: "Drink 3L water", description: "Blijf gehydrateerd met minimaal 3 liter water", reward: "Spadag" },
+      reading: { name: "Lees 10 pagina's", description: "Lees dagelijks minimaal 10 pagina's non-fictie", reward: "Nieuw boek" },
+      diet: { name: "Volg een dieet", description: "Houd je aan je gekozen gezonde eetplan", reward: "Etentje bij je favoriete restaurant" },
+      alcohol: { name: "Geen alcohol", description: "Vermijd alcoholische dranken (1 vrije dag per week toegestaan)", reward: "Weekendje weg" }
     }
   },
   pl: {
@@ -558,11 +558,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Pierwszy Tydzień", twoWeeks: "Dwa Tygodnie", oneMonth: "Jeden Miesiąc", halfway: "Połowa Drogi", twoMonths: "Dwa Miesiące", complete: "Wyzwanie Ukończone" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 minut ćwiczeń", description: "Wykonaj 45 minut ćwiczeń każdego dnia", reward: "Nowy strój sportowy" },
+      water: { name: "Pij 3L wody", description: "Utrzymuj nawodnienie, pijąc minimum 3 litry wody", reward: "Dzień spa" },
+      reading: { name: "Przeczytaj 10 stron", description: "Czytaj codziennie minimum 10 stron książki non-fiction", reward: "Nowa książka" },
+      diet: { name: "Przestrzegaj diety", description: "Trzymaj się wybranego planu zdrowego odżywiania", reward: "Kolacja w ulubionej restauracji" },
+      alcohol: { name: "Bez alkoholu", description: "Unikaj napojów alkoholowych (1 dzień wolny w tygodniu dozwolony)", reward: "Weekendowy wypad" }
     }
   },
   uk: {
@@ -577,11 +577,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Перший Тиждень", twoWeeks: "Два Тижні", oneMonth: "Один Місяць", halfway: "Половина Шляху", twoMonths: "Два Місяці", complete: "Виклик Завершено" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45-хвилинне тренування", description: "Виконуйте 45-хвилинне тренування щодня", reward: "Новий спортивний одяг" },
+      water: { name: "Пийте 3 літри води", description: "Підтримуйте водний баланс, випиваючи мінімум 3 літри води", reward: "Спа-день" },
+      reading: { name: "Читайте 10 сторінок", description: "Читайте мінімум 10 сторінок науково-популярної книги", reward: "Нова книга" },
+      diet: { name: "Дотримуйтесь дієти", description: "Дотримуйтесь обраного плану здорового харчування", reward: "Вечеря в улюбленому ресторані" },
+      alcohol: { name: "Без алкоголю", description: "Уникайте алкогольних напоїв (1 вихідний день на тиждень дозволено)", reward: "Поїздка на вихідні" }
     }
   },
   cs: {
@@ -596,11 +596,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "První Týden", twoWeeks: "Dva Týdny", oneMonth: "Jeden Měsíc", halfway: "Polovina Cesty", twoMonths: "Dva Měsíce", complete: "Výzva Dokončena" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45minutové cvičení", description: "Dokončete každý den 45minutové cvičení", reward: "Nové sportovní oblečení" },
+      water: { name: "Vypijte 3l vody", description: "Udržujte hydrataci pitím alespoň 3 litrů vody", reward: "Spa den" },
+      reading: { name: "Přečtěte 10 stran", description: "Přečtěte si denně alespoň 10 stran naučné literatury", reward: "Nová kniha" },
+      diet: { name: "Dodržujte dietu", description: "Držte se zvoleného plánu zdravého stravování", reward: "Večeře v oblíbené restauraci" },
+      alcohol: { name: "Bez alkoholu", description: "Vyhýbejte se alkoholickým nápojům (1 den volna týdně povolen)", reward: "Víkendový výlet" }
     }
   },
   ro: {
@@ -615,11 +615,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Prima Săptămână", twoWeeks: "Două Săptămâni", oneMonth: "O Lună", halfway: "La Jumătate", twoMonths: "Două Luni", complete: "Provocare Completă" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "Antrenament de 45 minute", description: "Completează un antrenament de 45 de minute în fiecare zi", reward: "Echipament sportiv nou" },
+      water: { name: "Bea 3L de apă", description: "Menține-te hidratat cu cel puțin 3 litri de apă", reward: "Zi de spa" },
+      reading: { name: "Citește 10 pagini", description: "Citește zilnic cel puțin 10 pagini dintr-o carte non-ficțiune", reward: "Carte nouă" },
+      diet: { name: "Urmează o dietă", description: "Respectă planul de alimentație sănătoasă ales", reward: "Cină la restaurantul preferat" },
+      alcohol: { name: "Fără alcool", description: "Evită băuturile alcoolice (o zi liberă pe săptămână permisă)", reward: "Escapadă de weekend" }
     }
   },
   hu: {
@@ -634,11 +634,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Első Hét", twoWeeks: "Két Hét", oneMonth: "Egy Hónap", halfway: "Félúton", twoMonths: "Két Hónap", complete: "Kihívás Teljesítve" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 perces edzés", description: "Végezz el minden nap egy 45 perces edzést", reward: "Új edzőruha" },
+      water: { name: "Igyál 3 liter vizet", description: "Maradj hidratált legalább 3 liter vízzel", reward: "Spa nap" },
+      reading: { name: "Olvass 10 oldalt", description: "Olvass naponta legalább 10 oldalt ismeretterjesztő könyvből", reward: "Új könyv" },
+      diet: { name: "Tartsd a diétát", description: "Tartsd be a választott egészséges étkezési tervet", reward: "Vacsora a kedvenc étteremben" },
+      alcohol: { name: "Nincs alkohol", description: "Kerüld az alkoholos italokat (heti 1 szabadnap engedélyezett)", reward: "Hétvégi kirándulás" }
     }
   },
   el: {
@@ -653,11 +653,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Πρώτη Εβδομάδα", twoWeeks: "Δύο Εβδομάδες", oneMonth: "Ένας Μήνας", halfway: "Στη Μέση", twoMonths: "Δύο Μήνες", complete: "Πρόκληση Ολοκληρώθηκε" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "Προπόνηση 45 λεπτών", description: "Ολοκλήρωσε μια προπόνηση 45 λεπτών κάθε μέρα", reward: "Νέα αθλητικά ρούχα" },
+      water: { name: "Πιες 3 λίτρα νερό", description: "Μείνε ενυδατωμένος με τουλάχιστον 3 λίτρα νερό", reward: "Ημέρα spa" },
+      reading: { name: "Διάβασε 10 σελίδες", description: "Διάβασε τουλάχιστον 10 σελίδες από βιβλίο μη μυθιστορηματικό", reward: "Νέο βιβλίο" },
+      diet: { name: "Ακολούθησε δίαιτα", description: "Τήρησε το επιλεγμένο πρόγραμμα υγιεινής διατροφής", reward: "Δείπνο στο αγαπημένο εστιατόριο" },
+      alcohol: { name: "Χωρίς αλκοόλ", description: "Απόφυγε τα αλκοολούχα ποτά (1 ρεπό την εβδομάδα επιτρέπεται)", reward: "Απόδραση Σαββατοκύριακου" }
     }
   },
   sv: {
@@ -672,11 +672,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Första Veckan", twoWeeks: "Två Veckor", oneMonth: "En Månad", halfway: "Halvvägs", twoMonths: "Två Månader", complete: "Utmaning Slutförd" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 minuters träning", description: "Genomför ett 45 minuters träningspass varje dag", reward: "Nya träningskläder" },
+      water: { name: "Drick 3L vatten", description: "Håll dig hydrerad med minst 3 liter vatten", reward: "Spadag" },
+      reading: { name: "Läs 10 sidor", description: "Läs minst 10 sidor från en faktabok dagligen", reward: "Ny bok" },
+      diet: { name: "Följ en diet", description: "Håll dig till din valda hälsosamma kostplan", reward: "Middag på favoritrestaurangen" },
+      alcohol: { name: "Ingen alkohol", description: "Undvik alkoholhaltiga drycker (1 ledig dag per vecka tillåten)", reward: "Helgutflykt" }
     }
   },
   no: {
@@ -691,11 +691,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Første Uke", twoWeeks: "To Uker", oneMonth: "En Måned", halfway: "Halvveis", twoMonths: "To Måneder", complete: "Utfordring Fullført" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 minutters trening", description: "Fullfør en 45 minutters treningsøkt hver dag", reward: "Nytt treningstøy" },
+      water: { name: "Drikk 3L vann", description: "Hold deg hydrert med minst 3 liter vann", reward: "Spa-dag" },
+      reading: { name: "Les 10 sider", description: "Les minst 10 sider fra en sakprosabok daglig", reward: "Ny bok" },
+      diet: { name: "Følg en diett", description: "Hold deg til den valgte sunne kostplanen", reward: "Middag på favorittrestauranten" },
+      alcohol: { name: "Ingen alkohol", description: "Unngå alkoholholdige drikker (1 fridag per uke tillatt)", reward: "Helgetur" }
     }
   },
   da: {
@@ -710,11 +710,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Første Uge", twoWeeks: "To Uger", oneMonth: "En Måned", halfway: "Halvvejs", twoMonths: "To Måneder", complete: "Udfordring Fuldført" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 minutters træning", description: "Gennemfør en 45 minutters træning hver dag", reward: "Nyt træningstøj" },
+      water: { name: "Drik 3L vand", description: "Hold dig hydreret med mindst 3 liter vand", reward: "Spa-dag" },
+      reading: { name: "Læs 10 sider", description: "Læs mindst 10 sider fra en fagbog dagligt", reward: "Ny bog" },
+      diet: { name: "Følg en diæt", description: "Hold dig til din valgte sunde kostplan", reward: "Middag på din yndlingsrestaurant" },
+      alcohol: { name: "Ingen alkohol", description: "Undgå alkoholholdige drikke (1 fridag om ugen tilladt)", reward: "Weekendtur" }
     }
   },
   fi: {
@@ -729,11 +729,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Ensimmäinen Viikko", twoWeeks: "Kaksi Viikkoa", oneMonth: "Yksi Kuukausi", halfway: "Puolivälissä", twoMonths: "Kaksi Kuukautta", complete: "Haaste Suoritettu" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 minuutin harjoitus", description: "Suorita 45 minuutin harjoitus joka päivä", reward: "Uudet treenivaatteet" },
+      water: { name: "Juo 3 litraa vettä", description: "Pysy nesteytettynä juomalla vähintään 3 litraa vettä", reward: "Kylpyläpäivä" },
+      reading: { name: "Lue 10 sivua", description: "Lue päivittäin vähintään 10 sivua tietokirjallisuutta", reward: "Uusi kirja" },
+      diet: { name: "Noudata ruokavaliota", description: "Pysy valitsemassasi terveellisessä ruokavaliossa", reward: "Illallinen suosikkiravintolassa" },
+      alcohol: { name: "Ei alkoholia", description: "Vältä alkoholijuomia (1 vapaapäivä viikossa sallittu)", reward: "Viikonloppumatka" }
     }
   },
   he: {
@@ -748,11 +748,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "שבוע ראשון", twoWeeks: "שבועיים", oneMonth: "חודש אחד", halfway: "באמצע הדרך", twoMonths: "חודשיים", complete: "אתגר הושלם" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "אימון 45 דקות", description: "השלם אימון של 45 דקות בכל יום", reward: "ביגוד ספורט חדש" },
+      water: { name: "שתה 3 ליטר מים", description: "שמור על לחות עם לפחות 3 ליטר מים", reward: "יום ספא" },
+      reading: { name: "קרא 10 עמודים", description: "קרא לפחות 10 עמודים מספר עיון", reward: "ספר חדש" },
+      diet: { name: "עקוב אחר דיאטה", description: "הישאר נאמן לתוכנית התזונה הבריאה שבחרת", reward: "ארוחת ערב במסעדה האהובה" },
+      alcohol: { name: "ללא אלכוהול", description: "הימנע ממשקאות אלכוהוליים (יום חופשי אחד בשבוע מותר)", reward: "חופשת סוף שבוע" }
     }
   },
   fa: {
@@ -767,11 +767,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "هفته اول", twoWeeks: "دو هفته", oneMonth: "یک ماه", halfway: "نیمه راه", twoMonths: "دو ماه", complete: "چالش تکمیل شد" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "ورزش ۴۵ دقیقه‌ای", description: "هر روز یک ورزش ۴۵ دقیقه‌ای انجام دهید", reward: "لباس ورزشی جدید" },
+      water: { name: "۳ لیتر آب بنوشید", description: "با نوشیدن حداقل ۳ لیتر آب هیدراته بمانید", reward: "روز اسپا" },
+      reading: { name: "۱۰ صفحه بخوانید", description: "روزانه حداقل ۱۰ صفحه کتاب غیرداستانی بخوانید", reward: "کتاب جدید" },
+      diet: { name: "رژیم را دنبال کنید", description: "به برنامه غذایی سالم انتخابی خود پایبند باشید", reward: "شام در رستوران مورد علاقه" },
+      alcohol: { name: "بدون الکل", description: "از نوشیدنی‌های الکلی خودداری کنید (یک روز مرخصی در هفته مجاز است)", reward: "سفر آخر هفته" }
     }
   },
   ur: {
@@ -786,11 +786,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "پہلا ہفتہ", twoWeeks: "دو ہفتے", oneMonth: "ایک مہینہ", halfway: "آدھا راستہ", twoMonths: "دو مہینے", complete: "چیلنج مکمل" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 منٹ ورزش", description: "ہر روز 45 منٹ کی ورزش مکمل کریں", reward: "نئے ورزشی کپڑے" },
+      water: { name: "3 لیٹر پانی پئیں", description: "کم از کم 3 لیٹر پانی پی کر ہائیڈریٹ رہیں", reward: "سپا دن" },
+      reading: { name: "10 صفحات پڑھیں", description: "روزانہ غیر افسانوی کتاب کے کم از کم 10 صفحات پڑھیں", reward: "نئی کتاب" },
+      diet: { name: "ڈائٹ پر عمل کریں", description: "اپنی منتخب صحت مند غذائی منصوبہ بندی پر قائم رہیں", reward: "پسندیدہ ریستوران میں رات کا کھانا" },
+      alcohol: { name: "شراب نہیں", description: "شراب سے پرہیز کریں (ہفتے میں 1 دن چھٹی کی اجازت)", reward: "ویک اینڈ ٹرپ" }
     }
   },
   ta: {
@@ -805,11 +805,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "முதல் வாரம்", twoWeeks: "இரண்டு வாரங்கள்", oneMonth: "ஒரு மாதம்", halfway: "பாதி வழி", twoMonths: "இரண்டு மாதங்கள்", complete: "சவால் முடிந்தது" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 நிமிட உடற்பயிற்சி", description: "ஒவ்வொரு நாளும் 45 நிமிட உடற்பயிற்சியை முடிக்கவும்", reward: "புதிய உடற்பயிற்சி உடை" },
+      water: { name: "3 லிட்டர் தண்ணீர் குடிக்கவும்", description: "குறைந்தது 3 லிட்டர் தண்ணீர் குடித்து நீரேற்றமாக இருங்கள்", reward: "ஸ்பா நாள்" },
+      reading: { name: "10 பக்கங்கள் படிக்கவும்", description: "தினமும் குறைந்தது 10 பக்கங்கள் அறிவியல் புத்தகம் படிக்கவும்", reward: "புதிய புத்தகம்" },
+      diet: { name: "உணவுமுறையைப் பின்பற்றுங்கள்", description: "நீங்கள் தேர்ந்தெடுத்த ஆரோக்கியமான உணவு திட்டத்தைப் பின்பற்றுங்கள்", reward: "பிடித்த உணவகத்தில் இரவு உணவு" },
+      alcohol: { name: "மது இல்லை", description: "மது பானங்களைத் தவிர்க்கவும் (வாரத்தில் 1 நாள் விடுப்பு அனுமதிக்கப்படுகிறது)", reward: "வார இறுதி பயணம்" }
     }
   },
   te: {
@@ -824,11 +824,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "మొదటి వారం", twoWeeks: "రెండు వారాలు", oneMonth: "ఒక నెల", halfway: "సగం దారి", twoMonths: "రెండు నెలలు", complete: "సవాలు పూర్తయింది" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 నిమిషాల వ్యాయామం", description: "ప్రతి రోజు 45 నిమిషాల వ్యాయామాన్ని పూర్తి చేయండి", reward: "కొత్త వ్యాయామ దుస్తులు" },
+      water: { name: "3 లీటర్ల నీరు త్రాగండి", description: "కనీసం 3 లీటర్ల నీరు త్రాగి హైడ్రేటెడ్‌గా ఉండండి", reward: "స్పా రోజు" },
+      reading: { name: "10 పేజీలు చదవండి", description: "రోజూ కనీసం 10 పేజీలు నాన్-ఫిక్షన్ పుస్తకం చదవండి", reward: "కొత్త పుస్తకం" },
+      diet: { name: "ఆహారాన్ని అనుసరించండి", description: "మీరు ఎంచుకున్న ఆరోగ్యకరమైన ఆహార ప్రణాళికను పాటించండి", reward: "ఇష్టమైన రెస్టారెంట్‌లో డిన్నర్" },
+      alcohol: { name: "మద్యం వద్దు", description: "మద్యం పానీయాలను నివారించండి (వారానికి 1 రోజు సెలవు అనుమతించబడుతుంది)", reward: "వారాంతపు ట్రిప్" }
     }
   },
   mr: {
@@ -843,11 +843,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "पहिला आठवडा", twoWeeks: "दोन आठवडे", oneMonth: "एक महिना", halfway: "अर्धा मार्ग", twoMonths: "दोन महिने", complete: "आव्हान पूर्ण" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 मिनिटे व्यायाम", description: "दररोज 45 मिनिटांचा व्यायाम पूर्ण करा", reward: "नवीन व्यायामाचे कपडे" },
+      water: { name: "3 लिटर पाणी प्या", description: "किमान 3 लिटर पाणी पिऊन हायड्रेटेड रहा", reward: "स्पा दिवस" },
+      reading: { name: "10 पाने वाचा", description: "दररोज किमान 10 पाने नॉन-फिक्शन पुस्तक वाचा", reward: "नवीन पुस्तक" },
+      diet: { name: "आहाराचे पालन करा", description: "तुम्ही निवडलेल्या आरोग्यदायी खाण्याच्या योजनेवर टिका", reward: "आवडत्या रेस्टॉरंटमध्ये रात्रीचे जेवण" },
+      alcohol: { name: "दारू नाही", description: "मद्यपान टाळा (आठवड्यातून 1 दिवस सुटी मिळाली)", reward: "वीकेंड ट्रिप" }
     }
   },
   gu: {
@@ -862,11 +862,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "પહેલું અઠવાડિયું", twoWeeks: "બે અઠવાડિયા", oneMonth: "એક મહિનો", halfway: "અડધો રસ્તો", twoMonths: "બે મહિના", complete: "પડકાર પૂર્ણ" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 મિનિટ કસરત", description: "દરરોજ 45 મિનિટની કસરત પૂર્ણ કરો", reward: "નવા કસરતના કપડાં" },
+      water: { name: "3 લિટર પાણી પીવો", description: "ઓછામાં ઓછા 3 લિટર પાણી પીને હાઇડ્રેટેડ રહો", reward: "સ્પા દિવસ" },
+      reading: { name: "10 પાના વાંચો", description: "દરરોજ ઓછામાં ઓછા 10 પાના નોન-ફિક્શન પુસ્તક વાંચો", reward: "નવું પુસ્તક" },
+      diet: { name: "આહારનું પાલન કરો", description: "તમે પસંદ કરેલી સ્વસ્થ ખાવાની યોજના પર ટકી રહો", reward: "પ્રિય રેસ્ટોરન્ટમાં રાત્રિભોજન" },
+      alcohol: { name: "દારૂ નહીં", description: "દારૂથી દૂર રહો (અઠવાડિયામાં 1 દિવસ રજા મળી)", reward: "વીકએન્ડ ટ્રિપ" }
     }
   },
   kn: {
@@ -881,11 +881,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "ಮೊದಲ ವಾರ", twoWeeks: "ಎರಡು ವಾರಗಳು", oneMonth: "ಒಂದು ತಿಂಗಳು", halfway: "ಅರ್ಧದಾರಿ", twoMonths: "ಎರಡು ತಿಂಗಳು", complete: "ಸವಾಲು ಪೂರ್ಣ" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 ನಿಮಿಷ ವ್ಯಾಯಾಮ", description: "ಪ್ರತಿ ದಿನ 45 ನಿಮಿಷ ವ್ಯಾಯಾಮ ಮುಗಿಸಿ", reward: "ಹೊಸ ವ್ಯಾಯಾಮ ಬಟ್ಟೆ" },
+      water: { name: "3 ಲೀಟರ್ ನೀರು ಕುಡಿಯಿರಿ", description: "ಕನಿಷ್ಠ 3 ಲೀಟರ್ ನೀರು ಕುಡಿದು ಹೈಡ್ರೇಟ್ ಆಗಿರಿ", reward: "ಸ್ಪಾ ದಿನ" },
+      reading: { name: "10 ಪುಟಗಳು ಓದಿ", description: "ಪ್ರತಿ ದಿನ ಕನಿಷ್ಠ 10 ಪುಟ ನಾನ್-ಫಿಕ್ಷನ್ ಪುಸ್ತಕ ಓದಿ", reward: "ಹೊಸ ಪುಸ್ತಕ" },
+      diet: { name: "ಡಯಟ್ ಅನುಸರಿಸಿ", description: "ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಆರೋಗ್ಯಕರ ಆಹಾರ ಯೋಜನೆಯನ್ನು ಅನುಸರಿಸಿ", reward: "ಇಷ್ಟವಾದ ರೆಸ್ಟೋರೆಂಟ್‌ನಲ್ಲಿ ಡಿನ್ನರ್" },
+      alcohol: { name: "ಮದ್ಯ ಬೇಡ", description: "ಮದ್ಯಪಾನವನ್ನು ತಪ್ಪಿಸಿ (ವಾರದಲ್ಲಿ 1 ದಿನ ರಜೆ ಅನುಮತಿಸಲಾಗಿದೆ)", reward: "ವಾರಾಂತ್ಯ ಪ್ರವಾಸ" }
     }
   },
   ml: {
@@ -900,11 +900,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "ഒന്നാം ആഴ്ച", twoWeeks: "രണ്ട് ആഴ്ച", oneMonth: "ഒരു മാസം", halfway: "പകുതി വഴി", twoMonths: "രണ്ട് മാസം", complete: "വെല്ലുവിളി പൂർത്തിയായി" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45 മിനിറ്റ് വ്യായാമം", description: "ഓരോ ദിവസവും 45 മിനിറ്റ് വ്യായാമം പൂർത്തിയാക്കുക", reward: "പുതിയ വ്യായാമ വസ്ത്രം" },
+      water: { name: "3 ലിറ്റർ വെള്ളം കുടിക്കുക", description: "കുറഞ്ഞത് 3 ലിറ്റർ വെള്ളം കുടിച്ച് ഹൈഡ്രേറ്റഡ് ആയിരിക്കുക", reward: "സ്പാ ദിനം" },
+      reading: { name: "10 പേജുകൾ വായിക്കുക", description: "ദിവസേന കുറഞ്ഞത് 10 പേജ് നോൺ-ഫിക്ഷൻ പുസ്തകം വായിക്കുക", reward: "പുതിയ പുസ്തകം" },
+      diet: { name: "ഭക്ഷണക്രമം പിന്തുടരുക", description: "നിങ്ങൾ തിരഞ്ഞെടുത്ത ആരോഗ്യകരമായ ഭക്ഷണ പദ്ധതി പിന്തുടരുക", reward: "പ്രിയപ്പെട്ട റെസ്റ്റോറന്റിൽ അത്താഴം" },
+      alcohol: { name: "മദ്യം വേണ്ട", description: "മദ്യപാനം ഒഴിവാക്കുക (ആഴ്ചയിൽ 1 ദിവസം അവധി അനുവദനീയം)", reward: "വാരാന്ത്യ യാത്ര" }
     }
   },
   si: {
@@ -919,11 +919,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "පළමු සතිය", twoWeeks: "සති දෙක", oneMonth: "මාසයක්", halfway: "අඩ මග", twoMonths: "මාස දෙක", complete: "අභියෝගය සම්පූර්ණයි" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "මිනිත්තු 45 ව්‍යායාමය", description: "සෑම දිනකම මිනිත්තු 45 ව්‍යායාමයක් සම්පූර්ණ කරන්න", reward: "නව ක්‍රීඩා ඇඳුම්" },
+      water: { name: "ලීටර් 3ක් වතුර බොන්න", description: "අවම වශයෙන් ලීටර් 3ක් වතුර බීමෙන් ජලහරණය වන්න", reward: "ස්පා දිනය" },
+      reading: { name: "පිටු 10ක් කියවන්න", description: "දිනපතා අවම වශයෙන් පිටු 10ක් නොන්-ෆික්ෂන් පොතක් කියවන්න", reward: "නව පොතක්" },
+      diet: { name: "ආහාර වේලාව අනුගමනය කරන්න", description: "ඔබ තෝරාගත් සෞඛ්‍ය සම්පන්න ආහාර සැලැස්මට අනුගත වන්න", reward: "ප්‍රියතම අවන්හලේ රාත්‍රී ආහාරය" },
+      alcohol: { name: "මත්පැන් නැහැ", description: "මත්පැන් වලින් වළකින්න (සතියකට දින 1ක නිවාඩුවක් අවසර ඇත)", reward: "සති අන්ත සංචාරයක්" }
     }
   },
   my: {
@@ -938,11 +938,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "ပထမအပတ်", twoWeeks: "နှစ်ပတ်", oneMonth: "တစ်လ", halfway: "တစ်ဝက်", twoMonths: "နှစ်လ", complete: "စိန်ခေါ်မှုပြီးဆုံး" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "မိနစ် ၄၅ လေ့ကျင့်ခန်း", description: "နေ့တိုင်း မိနစ် ၄၅ လေ့ကျင့်ခန်းကို ပြီးမြောက်ပါ", reward: "အားကစား အဝတ်အစားအသစ်" },
+      water: { name: "ရေ ၃ လီတာ သောက်ပါ", description: "ရေ ၃ လီတာ အနည်းဆုံး သောက်၍ ရေဓာတ်ပြည့်ဝပါစေ", reward: "စပါးနေ့" },
+      reading: { name: "စာမျက်နှာ ၁၀ ဖတ်ပါ", description: "နေ့တိုင်း အနည်းဆုံး စာမျက်နှာ ၁၀ အမှန်တကယ်ဖြစ်ရပ်စာအုပ် ဖတ်ပါ", reward: "စာအုပ်အသစ်" },
+      diet: { name: "အစားအစာ ထိန်းပါ", description: "သင်ရွေးချယ်ထားသော ကျန်းမာရေးနှင့်ညီသော အစားအသောက် အစီအစဉ်ကို လိုက်နာပါ", reward: "ကြိုက်နှစ်သက်ရာ စားသောက်ဆိုင်တွင် ညစာ" },
+      alcohol: { name: "အရက်မသောက်ပါ", description: "အရက်ကို ရှောင်ပါ (တစ်ပတ်လျှင် ၁ ရက် နားခွင့်ရှိ)", reward: "စနေ-တနင်္ဂနွေ ခရီးထွက်" }
     }
   },
   km: {
@@ -957,11 +957,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "សប្តាហ៍ដំបូង", twoWeeks: "ពីរសប្តាហ៍", oneMonth: "មួយខែ", halfway: "ពាក់កណ្តាល", twoMonths: "ពីរខែ", complete: "បញ្ហាប្រឈមបានបញ្ចប់" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "ហាត់ប្រាណ ៤៥ នាទី", description: "បញ្ចប់ការហាត់ប្រាណ ៤៥ នាទី រៀងរាល់ថ្ងៃ", reward: "សម្លៀកបំពាក់កីឡាថ្មី" },
+      water: { name: "ផឹកទឹក ៣ លីត្រ", description: "រក្សាការជាប់ទឹក ដោយផឹកទឹកយ៉ាងតិច ៣ លីត្រ", reward: "ថ្ងៃស្ប៉ា" },
+      reading: { name: "អាន ១០ ទំព័រ", description: "អានយ៉ាងតិច ១០ ទំព័រពីសៀវភៅមិនមែនរឿងប្រឌិតរៀងរាល់ថ្ងៃ", reward: "សៀវភៅថ្មី" },
+      diet: { name: "អនុវត្តរបបអាហារ", description: "ប្រកាន់ខ្ជាប់នូវផែនការអាហារសុខភាពដែលអ្នកបានជ្រើសរើស", reward: "អាហារពេលល្ងាចនៅភោជនីយដ្ឋានដែលចូលចិត្ត" },
+      alcohol: { name: "គ្មានស្រា", description: "ជៀសវាងភេសជ្ជៈដែលមានជាតិស្រា (អនុញ្ញាតឱ្យសម្រាក ១ ថ្ងៃក្នុងមួយសប្តាហ៍)", reward: "ដំណើរកំសាន្តចុងសប្តាហ៍" }
     }
   },
   lo: {
@@ -976,11 +976,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "ອາທິດທຳອິດ", twoWeeks: "ສອງອາທິດ", oneMonth: "ໜຶ່ງເດືອນ", halfway: "ເຄິ່ງທາງ", twoMonths: "ສອງເດືອນ", complete: "ສິ່ງທ້າທາຍສຳເລັດ" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "ອອກກຳລັງກາຍ 45 ນາທີ", description: "ອອກກຳລັງກາຍ 45 ນາທີໃຫ້ສຳເລັດທຸກມື້", reward: "ເຄື່ອງນຸ່ງກິລາໃໝ່" },
+      water: { name: "ດື່ມນ້ຳ 3 ລິດ", description: "ຮັກສາຄວາມຊຸ່ມດ້ວຍການດື່ມນ້ຳຢ່າງໜ້ອຍ 3 ລິດ", reward: "ມື້ສະປາ" },
+      reading: { name: "ອ່ານ 10 ໜ້າ", description: "ອ່ານໜັງສືບໍ່ແມ່ນນິຍາຍຢ່າງໜ້ອຍ 10 ໜ້າທຸກມື້", reward: "ປຶ້ມໃໝ່" },
+      diet: { name: "ປະຕິບັດຕາມອາຫານ", description: "ປະຕິບັດຕາມແຜນອາຫານທີ່ດີຕໍ່ສຸຂະພາບທີ່ທ່ານເລືອກ", reward: "ອາຫານແລງທີ່ຮ້ານອາຫານທີ່ມັກ" },
+      alcohol: { name: "ບໍ່ມີເຫຼົ້າ", description: "ຫຼີກລ່ຽງເຄື່ອງດື່ມແອນກໍຮໍ (ອະນຸຍາດໃຫ້ພັກ 1 ມື້ຕໍ່ອາທິດ)", reward: "ການເດີນທາງທ້າຍອາທິດ" }
     }
   },
   fil: {
@@ -995,11 +995,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Unang Linggo", twoWeeks: "Dalawang Linggo", oneMonth: "Isang Buwan", halfway: "Kalahati na", twoMonths: "Dalawang Buwan", complete: "Natapos ang Hamon" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45-minutong workout", description: "Kumpletuhin ang 45-minutong workout araw-araw", reward: "Bagong gym outfit" },
+      water: { name: "Uminom ng 3L tubig", description: "Manatiling hydrated na may hindi bababa sa 3 litrong tubig", reward: "Spa day" },
+      reading: { name: "Magbasa ng 10 pahina", description: "Magbasa ng hindi bababa sa 10 pahina ng non-fiction na libro araw-araw", reward: "Bagong libro" },
+      diet: { name: "Sundin ang diet", description: "Sundin ang iyong piniling malusog na plano sa pagkain", reward: "Hapunan sa paboritong restaurant" },
+      alcohol: { name: "Walang alak", description: "Iwasan ang mga inuming may alkohol (1 araw na pahinga sa isang linggo pinapayagan)", reward: "Weekend getaway" }
     }
   },
   sw: {
@@ -1014,11 +1014,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Wiki ya Kwanza", twoWeeks: "Wiki Mbili", oneMonth: "Mwezi Mmoja", halfway: "Nusu ya Njia", twoMonths: "Miezi Miwili", complete: "Changamoto Imekamilika" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "Mazoezi dakika 45", description: "Kamilisha mazoezi ya dakika 45 kila siku", reward: "Nguo mpya za mazoezi" },
+      water: { name: "Kunywa maji lita 3", description: "Kaa na maji kwa kunywa angalau lita 3 za maji", reward: "Siku ya spa" },
+      reading: { name: "Soma kurasa 10", description: "Soma angalau kurasa 10 za kitabu kisichokuwa cha hadithi kila siku", reward: "Kitabu kipya" },
+      diet: { name: "Fuata lishe", description: "Shikamana na mpango wako wa kula vizuri uliouchagua", reward: "Chakula cha jioni katika mkahawa unaoupenda" },
+      alcohol: { name: "Hakuna pombe", description: "Epuka vinywaji vya kilevi (siku 1 ya mapumziko kwa wiki inaruhusiwa)", reward: "Likizo ya wiki" }
     }
   },
   am: {
@@ -1033,11 +1033,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "የመጀመሪያ ሳምንት", twoWeeks: "ሁለት ሳምንት", oneMonth: "አንድ ወር", halfway: "ግማሽ መንገድ", twoMonths: "ሁለት ወራት", complete: "ፈተና ተጠናቀቀ" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "የ45 ደቂቃ ስፖርት", description: "በየቀኑ የ45 ደቂቃ ስፖርት ያጠናቅቁ", reward: "አዲስ የስፖርት ልብስ" },
+      water: { name: "3 ሊትር ውሃ ይጠጡ", description: "ቢያንስ 3 ሊትር ውሃ በመጠጣት ውሃማ ይሁኑ", reward: "የስፓ ቀን" },
+      reading: { name: "10 ገጾች ያንብቡ", description: "በየቀኑ ቢያንስ 10 ገጾች ልቦለድ ያልሆነ መጽሐፍ ያንብቡ", reward: "አዲስ መጽሐፍ" },
+      diet: { name: "አመጋገብን ይከተሉ", description: "የመረጡትን ጤናማ የአመጋገብ እቅድ ይከተሉ", reward: "በሚወዱት ምግብ ቤት እራት" },
+      alcohol: { name: "አልኮል የለም", description: "አልኮሆል ያላቸው መጠጦችን ያስወግዱ (በሳምንት 1 ቀን እረፍት ይፈቀዳል)", reward: "የቅዳሜ-እሁድ ጉዞ" }
     }
   },
   ha: {
@@ -1052,11 +1052,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Mako na farko", twoWeeks: "Mako biyu", oneMonth: "Wata daya", halfway: "Rabi", twoMonths: "Watanni biyu", complete: "An gama Kalubale" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "Motsa jiki na minti 45", description: "Kammala motsa jiki na minti 45 kowace rana", reward: "Sabon kayan motsa jiki" },
+      water: { name: "Sha lita 3 na ruwa", description: "Ka kasance da ruwa ta hanyar shan aƙalla lita 3 na ruwa", reward: "Ranar spa" },
+      reading: { name: "Karanta shafuka 10", description: "Karanta aƙalla shafuka 10 na littafin da ba almara ba kowace rana", reward: "Sabon littafi" },
+      diet: { name: "Bi abincin", description: "Ka ci gaba da tsarin cin abinci mai kyau da ka zaɓa", reward: "Abincin dare a gidan abincin da kake so" },
+      alcohol: { name: "Babu barasa", description: "Guje wa abubuwan sha masu giya (ana ba da izinin hutu rana 1 a mako)", reward: "Baligar karshen mako" }
     }
   },
   yo: {
@@ -1071,11 +1071,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Ọsẹ akọkọ", twoWeeks: "Ọsẹ meji", oneMonth: "Oṣu kan", halfway: "Arin ọna", twoMonths: "Oṣu meji", complete: "Ipenija ti pari" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "Ìdárayá ìṣẹ́jú 45", description: "Pari ìdárayá ìṣẹ́jú 45 ní ọjọ́ kọ̀ọ̀kan", reward: "Aṣọ ìdárayá tuntun" },
+      water: { name: "Mu omi lita 3", description: "Jẹ́ omi tó tó nípa mímu omi lita 3 ó kéré jù", reward: "Ọjọ́ spa" },
+      reading: { name: "Ka ojú-ìwé 10", description: "Ka ojú-ìwé 10 ó kéré jù ti ìwé tí kì í ṣe àròsọ ní ọjọ́ kọ̀ọ̀kan", reward: "Ìwé tuntun" },
+      diet: { name: "Tẹ̀lé oúnjẹ", description: "Dúró sí ètò jíjẹun tí ó dára fún ara rẹ tí o yàn", reward: "Oúnjẹ alẹ́ ní ilé oúnjẹ àyànfẹ́" },
+      alcohol: { name: "Kò sí ọtí", description: "Yàgò fún àwọn ohun mímu tí ó ní ọtí (1 ọjọ́ ìsinmi ní ọ̀sẹ̀ kan jẹ́ ìtẹ̀wọ́gbà)", reward: "Ìrìn àjò ìsinmi ọ̀sẹ̀" }
     }
   },
   zu: {
@@ -1090,11 +1090,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Iviki lokuqala", twoWeeks: "Amaviki amabili", oneMonth: "Inyanga eyodwa", halfway: "Phakathi nendawo", twoMonths: "Izinyanga ezimbili", complete: "Inselelo iphelile" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "Ukuzivocavoca okumaminithi angu-45", description: "Qeda ukuzivocavoca okumaminithi angu-45 nsuku zonke", reward: "Izingubo zokuzivocavoca ezintsha" },
+      water: { name: "Phuza amalitha angu-3 amanzi", description: "Hlala unamanzi ngokuphuza okungenani amalitha angu-3 amanzi", reward: "Usuku lwe-spa" },
+      reading: { name: "Funda amakhasi angu-10", description: "Funda okungenani amakhasi angu-10 encwadi engeyona eyezindaba zonke", reward: "Incwadi entsha" },
+      diet: { name: "Landela ukudla okuthile", description: "Namathela ohlelweni lwakho lokudla okunempilo olikhethe", reward: "Isidlo sakusihlwa esitolo sokudla osithandayo" },
+      alcohol: { name: "Akukho utshwala", description: "Gwema iziphuzo ezinophuzwana (usuku olu-1 lokuphumula ngeviki luvumelekile)", reward: "Uhambo lwempelasonto" }
     }
   },
   af: {
@@ -1109,11 +1109,11 @@ const translations: Record<LanguageCode, Translations> = {
     milestones: { firstWeek: "Eerste Week", twoWeeks: "Twee Weke", oneMonth: "Een Maand", halfway: "Halfpad", twoMonths: "Twee Maande", complete: "Uitdaging Voltooi" },
     quotes: ["Small steps every day lead to big changes.", "Progress, not perfection.", "You are stronger than you think.", "Every day is a fresh start.", "Believe in yourself and all that you are.", "The only bad workout is the one that didn't happen.", "Consistency is the key to success.", "Your future self will thank you.", "One day at a time.", "You've got this!"],
     defaultChallenges: {
-      workout: { name: "45-minute workout", description: "Complete a 45-minute workout each day", reward: "New workout gear" },
-      water: { name: "Drink 3L of water", description: "Stay hydrated with at least 3 liters of water", reward: "Spa day" },
-      reading: { name: "Read 10 pages", description: "Read at least 10 pages of a non-fiction book", reward: "New book" },
-      diet: { name: "Follow a diet", description: "Stick to your chosen healthy eating plan", reward: "Favorite restaurant dinner" },
-      alcohol: { name: "No alcohol", description: "Avoid alcoholic beverages (1 day off per week allowed)", reward: "Weekend getaway" }
+      workout: { name: "45-minuut oefening", description: "Voltooi elke dag 'n 45-minuut oefening", reward: "Nuwe oefenklere" },
+      water: { name: "Drink 3L water", description: "Bly gehidreer deur minstens 3 liter water te drink", reward: "Spa dag" },
+      reading: { name: "Lees 10 bladsye", description: "Lees daagliks minstens 10 bladsye van 'n nie-fiksie boek", reward: "Nuwe boek" },
+      diet: { name: "Volg 'n dieet", description: "Hou by jou gekose gesonde eetplan", reward: "Aandete by gunsteling restaurant" },
+      alcohol: { name: "Geen alkohol", description: "Vermy alkoholiese drankies (1 dag af per week toegelaat)", reward: "Naweek-wegbreek" }
     }
   }
 };
